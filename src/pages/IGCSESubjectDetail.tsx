@@ -4,6 +4,8 @@ import { Link, useParams } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { useSeo } from "@/hooks/use-seo";
+import { getSubjectSeo } from "@/data/subjectSeo";
 
 // Official Pearson specification PDFs (linked straight to qualifications.pearson.com)
 const specPdfs: Record<string, string> = {
@@ -758,6 +760,7 @@ const subjectSpecs: Record<string, { name: string; topics: { unit: string; topic
 const IGCSESubjectDetail = () => {
   const { subject } = useParams<{ subject: string }>();
   const subjectData = subject ? subjectSpecs[subject] : null;
+  useSeo(getSubjectSeo("igcse", subject));
 
   if (!subjectData) {
     return (
