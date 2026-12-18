@@ -82,6 +82,17 @@ const ialUnitNames: Record<string, Record<string, string>> = {
     "2": "Practical Programming and Problem-solving",
     "3": "Advanced Principles of Computer Science",
     "4": "Advanced Practical Programming and Problem-solving",
+  },  "further-mathematics": {
+    "1": "Further Pure Mathematics 1 (FP1)",
+    "2": "Further Pure Mathematics 2 (FP2)",
+    "3": "Further Pure Mathematics 3 (FP3)",
+    "4": "Mechanics 1 (M1)",
+    "5": "Mechanics 2 (M2)",
+    "6": "Mechanics 3 (M3)",
+    "7": "Statistics 1 (S1)",
+    "8": "Statistics 2 (S2)",
+    "9": "Statistics 3 (S3)",
+    "10": "Decision Mathematics 1 (D1)",
   },
 };
 
@@ -92,6 +103,7 @@ const subjectDisplayNames: Record<string, string> = {
   "information-technology": "Information Technology",
   chemistry: "Chemistry",
   "computer-science": "Computer Science",
+  "further-mathematics": "Further Mathematics",
 };
 
 const IALUnitResources = () => {
