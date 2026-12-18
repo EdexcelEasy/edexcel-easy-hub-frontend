@@ -46,12 +46,12 @@ const BuyCourses = () => {
         <div className="container mx-auto px-4">
           
           {/* Back Button */}
-          <Link to="/">
-            <Button variant="ghost" className="mb-8 text-primary hover:text-primary/80 group">
+          <Button asChild variant="ghost" className="mb-8 text-primary hover:text-primary/80 group">
+            <Link to="/">
               <ArrowLeft className="w-4 h-4 mr-2 group-hover:-translate-x-1 transition-transform" />
               Back to Home
-            </Button>
-          </Link>
+            </Link>
+          </Button>
 
           {/* Page Title & Subtitle */}
           <motion.div

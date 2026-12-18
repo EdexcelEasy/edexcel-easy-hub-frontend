@@ -1,8 +1,12 @@
 import { motion } from "framer-motion";
-import { Youtube, ExternalLink } from "lucide-react";
-import instructorMohima from "@/assets/instructor-mohima.png";
-import instructorTabeeb from "@/assets/instructor-tabeeb.png";
-import instructorShamee from "@/assets/instructor-shamee.png";
+import { Youtube, ExternalLink, Globe } from "lucide-react";
+import instructorMohima from "@/assets/instructor-mohima.webp";
+import instructorTabeeb from "@/assets/instructor-tabeeb.webp";
+import instructorShamee from "@/assets/instructor-shamee.webp";
+
+// Mrimmoaee's personal website. Paste the full address here (e.g. "https://example.com")
+// and a "Visit website" link appears on her card. Leave it empty to hide the link.
+const MRIMMOAEE_WEBSITE_URL = "";
 
 const instructors = [
   {
@@ -13,6 +17,7 @@ const instructors = [
       label: "Edexcel Easy",
       url: "https://www.youtube.com/@EdexcelEasy_MohimaAhmedSneha",
     },
+    website: "",
     image: instructorMohima,
   },
   {
@@ -20,6 +25,7 @@ const instructors = [
     role: "Biology Teacher",
     experience: "4+ years of experience",
     youtube: null,
+    website: "",
     image: instructorTabeeb,
   },
   {
@@ -27,6 +33,7 @@ const instructors = [
     role: "ICT & IT Teacher",
     experience: "5+ years of experience",
     youtube: null,
+    website: MRIMMOAEE_WEBSITE_URL,
     image: instructorShamee,
   },
 ];
@@ -78,6 +85,10 @@ const Instructors = () => {
                 <img
                   src={instructor.image}
                   alt={instructor.name}
+                  width={128}
+                  height={128}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover"
                 />
               </motion.div>
@@ -105,6 +116,20 @@ const Instructors = () => {
                 >
                   <Youtube className="w-4 h-4" />
                   <span>View on YouTube - {instructor.youtube.label}</span>
+                  <ExternalLink className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
+                </a>
+              )}
+
+              {/* Personal website link (shown only when an address is set) */}
+              {instructor.website && (
+                <a
+                  href={instructor.website}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-[#1E3A8A] hover:text-[#FACC15] transition-colors group"
+                >
+                  <Globe className="w-4 h-4" />
+                  <span>Visit website</span>
                   <ExternalLink className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
                 </a>
               )}

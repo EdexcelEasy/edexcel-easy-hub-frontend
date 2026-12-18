@@ -89,12 +89,12 @@ const IALUnitResources = () => {
       <Navbar />
       <main className="pt-24 pb-20">
         <div className="container mx-auto px-4">
-          <Link to={`/resources/ial/${subject}/units`}>
-            <Button variant="ghost" className="mb-8 text-primary hover:text-primary/80">
+          <Button asChild variant="ghost" className="mb-8 text-primary hover:text-primary/80">
+            <Link to={`/resources/ial/${subject}/units`}>
               <ArrowLeft className="w-4 h-4 mr-2" />
               Back to IAL {subjectName} Units
-            </Button>
-          </Link>
+            </Link>
+          </Button>
 
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -118,12 +118,24 @@ const IALUnitResources = () => {
 
           <div className="max-w-4xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {resourceFolders.map((folder, index) => {
+              const isCheatsheet = folder.name === "Cheatsheet";
+              const isWorksheetLink = folder.name === "Worksheets" && isWorksheetClickable;
+              const isClickable = isCheatsheet || isWorksheetLink;
+              const labelText = isCheatsheet ? "Paid Only" : isWorksheetLink ? "Click for more" : "Coming Soon";
+
               const cardContent = (
-                <div className="group relative bg-card rounded-xl border-2 border-[#1E3A8A] overflow-hidden hover:shadow-[0_8px_30px_rgba(250,204,21,0.3)] transition-all cursor-pointer h-full">
+                <div
+                  aria-disabled={!isClickable || undefined}
+                  className={`group relative bg-card rounded-xl border-2 border-[#1E3A8A] overflow-hidden transition-all h-full ${
+                    isClickable
+                      ? "hover:shadow-[0_8px_30px_rgba(250,204,21,0.3)] cursor-pointer"
+                      : "opacity-60 cursor-default"
+                  }`}
+                >
                   <div className={`h-2 bg-gradient-to-r ${folder.color}`} />
                   <div className="p-6">
-                    <div className="w-14 h-14 rounded-xl bg-[#1E3A8A]/10 flex items-center justify-center mb-4 group-hover:bg-[#1E3A8A] transition-colors">
-                      <folder.icon className="w-7 h-7 text-[#1E3A8A] group-hover:text-white transition-colors" />
+                    <div className={`w-14 h-14 rounded-xl bg-[#1E3A8A]/10 flex items-center justify-center mb-4 transition-colors ${isClickable ? "group-hover:bg-[#1E3A8A]" : ""}`}>
+                      <folder.icon className={`w-7 h-7 text-[#1E3A8A] transition-colors ${isClickable ? "group-hover:text-white" : ""}`} />
                     </div>
                     <h3 className="font-heading font-bold text-lg text-[#1E3A8A] mb-1">
                       {folder.name}
@@ -131,9 +143,9 @@ const IALUnitResources = () => {
                     <p className="text-muted-foreground text-sm mb-4">
                       {folder.description}
                     </p>
-                    <div className="flex items-center gap-2 text-xs text-[#FACC15] font-semibold">
+                    <div className={`flex items-center gap-2 text-xs font-semibold ${isClickable ? "text-[#FACC15]" : "text-muted-foreground"}`}>
                       <Lock className="w-3.5 h-3.5" />
-                      {folder.name === "Cheatsheet" ? "Paid Only" : "Coming Soon"}
+                      {labelText}
                     </div>
                   </div>
                 </div>
@@ -146,9 +158,9 @@ const IALUnitResources = () => {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: index * 0.1 }}
                 >
-                  {folder.name === "Cheatsheet" ? (
+                  {isCheatsheet ? (
                     <Link to="/cheatsheets">{cardContent}</Link>
-                  ) : folder.name === "Worksheets" && isWorksheetClickable ? (
+                  ) : isWorksheetLink ? (
                     <Link to={`/worksheets/ial/${subject}/unit/${unit}`}>{cardContent}</Link>
                   ) : cardContent}
                 </motion.div>

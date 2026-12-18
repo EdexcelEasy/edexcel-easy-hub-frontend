@@ -67,12 +67,12 @@ const SubjectResources = () => {
 
       <main className="pt-24 pb-20">
         <div className="container mx-auto px-4">
-          <Link to={backPath}>
-            <Button variant="ghost" className="mb-8 text-primary hover:text-primary/80">
+          <Button asChild variant="ghost" className="mb-8 text-primary hover:text-primary/80">
+            <Link to={backPath}>
               <ArrowLeft className="w-4 h-4 mr-2" />
               Back to {curriculumLabel} {subjectName}
-            </Button>
-          </Link>
+            </Link>
+          </Button>
 
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -104,14 +104,23 @@ const SubjectResources = () => {
                 : isWorksheetClickable
                 ? "Click for more"
                 : "Coming Soon";
-              const labelColor = isCheatsheet ? "text-red-600" : "text-[#FACC15]";
+              const labelColor = isCheatsheet ? "text-red-600" : isWorksheetClickable ? "text-[#FACC15]" : "text-muted-foreground";
+
+              const isClickable = isCheatsheet || isWorksheetClickable;
 
               const renderedCard = (
-                <div className="group relative bg-card rounded-xl border-2 border-[#1E3A8A] overflow-hidden hover:shadow-[0_8px_30px_rgba(250,204,21,0.3)] transition-all cursor-pointer">
+                <div
+                  aria-disabled={!isClickable || undefined}
+                  className={`group relative bg-card rounded-xl border-2 border-[#1E3A8A] overflow-hidden transition-all ${
+                    isClickable
+                      ? "hover:shadow-[0_8px_30px_rgba(250,204,21,0.3)] cursor-pointer"
+                      : "opacity-60 cursor-default"
+                  }`}
+                >
                   <div className={`h-2 bg-gradient-to-r ${folder.color}`} />
                   <div className="p-6">
-                    <div className="w-14 h-14 rounded-xl bg-[#1E3A8A]/10 flex items-center justify-center mb-4 group-hover:bg-[#1E3A8A] transition-colors">
-                      <folder.icon className="w-7 h-7 text-[#1E3A8A] group-hover:text-white transition-colors" />
+                    <div className={`w-14 h-14 rounded-xl bg-[#1E3A8A]/10 flex items-center justify-center mb-4 transition-colors ${isClickable ? "group-hover:bg-[#1E3A8A]" : ""}`}>
+                      <folder.icon className={`w-7 h-7 text-[#1E3A8A] transition-colors ${isClickable ? "group-hover:text-white" : ""}`} />
                     </div>
                     <h3 className="font-heading font-bold text-lg text-[#1E3A8A] mb-1">
                       {folder.name}

@@ -1,5 +1,5 @@
 import { Mail, Phone, MapPin, Facebook, Instagram } from "lucide-react";
-import logo from "@/assets/logo.png";
+import logo from "@/assets/logo.webp";
 
 const GoogleIcon = () => (
   <svg viewBox="0 0 24 24" className="w-5 h-5" fill="currentColor">
@@ -25,7 +25,7 @@ const Footer = () => {
         <div className="max-w-2xl mx-auto text-center">
           {/* Brand */}
           <a href="#" className="inline-flex items-center gap-2 mb-6">
-            <img src={logo} alt="Edexcel Easy" className="w-12 h-12 object-contain" />
+            <img src={logo} alt="Edexcel Easy" width={48} height={48} className="w-12 h-12 object-contain" />
             <span className="font-heading text-xl font-bold">
               Edexcel <span className="text-accent">Easy</span>
             </span>

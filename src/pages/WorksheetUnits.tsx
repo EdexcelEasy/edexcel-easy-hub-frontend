@@ -139,12 +139,12 @@ const WorksheetUnits = () => {
       <Navbar />
       <main className="pt-24 pb-20">
         <div className="container mx-auto px-4">
-          <Link to={`/resources/${curriculum}/${subject}`}>
-            <Button variant="ghost" className="mb-8 text-primary hover:text-primary/80">
+          <Button asChild variant="ghost" className="mb-8 text-primary hover:text-primary/80">
+            <Link to={`/resources/${curriculum}/${subject}`}>
               <ArrowLeft className="w-4 h-4 mr-2" />
               Back to {curriculumLabel} {subjectName} Resources
-            </Button>
-          </Link>
+            </Link>
+          </Button>
 
           <motion.div
             initial={{ opacity: 0, y: 20 }}
