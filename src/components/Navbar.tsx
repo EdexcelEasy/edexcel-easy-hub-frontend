@@ -22,6 +22,8 @@ const ialSubjects = [
   { name: "Mathematics", slug: "mathematics" },
   { name: "Further Mathematics", slug: "further-mathematics" },
   { name: "Biology", slug: "biology" },
+  { name: "Information Technology", slug: "information-technology" },
+  { name: "Computer Science", slug: "computer-science" },
 ];
 
 // Subjects with past papers available
