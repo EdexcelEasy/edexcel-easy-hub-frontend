@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowLeft, Atom, Calculator, Code, Dna, FlaskConical, Monitor } from "lucide-react";
+import { ArrowLeft, Atom, Calculator, Code, Dna, FlaskConical, Monitor, Sigma } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import Navbar from "@/components/Navbar";
@@ -23,6 +23,12 @@ const subjects = [
     slug: "mathematics",
     icon: Calculator,
     description: "Pure and applied mathematics for university preparation.",
+  },
+  {
+    name: "Further Mathematics",
+    slug: "further-mathematics",
+    icon: Sigma,
+    description: "Further pure mathematics, plus optional mechanics, statistics and decision units.",
   },
   {
     name: "Biology",

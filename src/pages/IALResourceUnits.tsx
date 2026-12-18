@@ -69,6 +69,21 @@ const ialUnits: Record<string, { subjectName: string; units: string[] }> = {
       "Unit 4: Advanced Practical Programming and Problem-solving",
     ],
   },
+  "further-mathematics": {
+    subjectName: "Further Mathematics",
+    units: [
+      "Unit FP1: Further Pure Mathematics 1",
+      "Unit FP2: Further Pure Mathematics 2",
+      "Unit FP3: Further Pure Mathematics 3",
+      "Unit M1: Mechanics 1",
+      "Unit M2: Mechanics 2",
+      "Unit M3: Mechanics 3",
+      "Unit S1: Statistics 1",
+      "Unit S2: Statistics 2",
+      "Unit S3: Statistics 3",
+      "Unit D1: Decision Mathematics 1",
+    ],
+  },
 };
 
 const IALResourceUnits = () => {
