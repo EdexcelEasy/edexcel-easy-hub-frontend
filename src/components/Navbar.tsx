@@ -88,10 +88,10 @@ const Navbar = () => {
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <div className="flex items-center gap-4">
-            <Link to="/" className="flex items-center gap-2">
+          <div className="flex items-center gap-4 min-w-0">
+            <Link to="/" className="flex items-center gap-2 shrink-0">
               <img src={logo} alt="Edexcel Easy" width={48} height={48} className="w-12 h-12 object-contain" />
-              <span className="font-heading text-xl font-bold text-[#1E3A8A]">
+              <span className="font-heading text-lg sm:text-xl font-bold text-[#1E3A8A] whitespace-nowrap">
                 Edexcel Easy
               </span>
             </Link>
@@ -112,7 +112,7 @@ const Navbar = () => {
           </div>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden lg:flex items-center gap-6 xl:gap-8 whitespace-nowrap">
             {/* Home */}
             <Link
               to="/"
@@ -318,9 +318,10 @@ const Navbar = () => {
 
           {/* Mobile Menu Button */}
           <button
-            className="md:hidden p-2"
+            className="lg:hidden p-2.5 -mr-2.5 rounded-lg"
             onClick={() => setIsOpen(!isOpen)}
             aria-label="Toggle menu"
+            aria-expanded={isOpen}
           >
             {isOpen ? (
               <X className="w-6 h-6 text-foreground" />
@@ -338,9 +339,9 @@ const Navbar = () => {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-card border-b border-border max-h-[calc(100vh-4rem)] overflow-y-auto"
+            className="lg:hidden bg-card border-b border-border max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain"
           >
-            <div className="container mx-auto px-4 py-4 flex flex-col gap-4">
+            <div className="container mx-auto px-4 py-4 flex flex-col gap-3">
               <Link
                 to="/"
                 className="text-sm font-medium text-foreground/80 hover:text-primary transition-colors py-2"
@@ -352,17 +353,17 @@ const Navbar = () => {
               {/* Mobile Subjects */}
               <div className="py-2">
                 <span className="text-sm font-medium text-foreground/80">Subjects</span>
-                <div className="pl-4 mt-2 space-y-2">
+                <div className="pl-4 mt-1 space-y-1">
                   <Link
                     to="/igcse-subjects"
-                    className="block text-sm font-bold text-[#1E3A8A]"
+                    className="block py-1.5 text-sm font-bold text-[#1E3A8A]"
                     onClick={() => setIsOpen(false)}
                   >
                     IGCSE
                   </Link>
                   <Link
                     to="/ial-subjects"
-                    className="block text-sm font-bold text-[#1E3A8A]"
+                    className="block py-1.5 text-sm font-bold text-[#1E3A8A]"
                     onClick={() => setIsOpen(false)}
                   >
                     IAL
@@ -373,41 +374,41 @@ const Navbar = () => {
               {/* Mobile Past Papers */}
               <div className="py-2">
                 <span className="text-sm font-medium text-foreground/80">Past Papers</span>
-                <div className="pl-4 mt-2 space-y-2">
-                  <Link to="/igcse-past-papers" onClick={() => setIsOpen(false)} className="block text-sm font-bold text-[#1E3A8A]">IGCSE</Link>
-                  <div className="pl-3 space-y-1">
+                <div className="pl-4 mt-1 space-y-1">
+                  <Link to="/igcse-past-papers" onClick={() => setIsOpen(false)} className="block py-1.5 text-sm font-bold text-[#1E3A8A]">IGCSE</Link>
+                  <div className="pl-3">
                     {igcsePastPaperSubjects.map((subject) => (
                       <Link
                         key={subject.slug}
                         to={`/igcse-past-papers/${subject.slug}`}
                         onClick={() => setIsOpen(false)}
-                        className="block text-sm text-muted-foreground hover:text-[#1E3A8A]"
+                        className="block py-1.5 text-sm text-muted-foreground hover:text-[#1E3A8A]"
                       >
                         {subject.name}
                       </Link>
                     ))}
                   </div>
-                  <Link to="/ial-past-papers" onClick={() => setIsOpen(false)} className="block text-sm font-bold text-[#1E3A8A]">IAL</Link>
-                  <div className="pl-3 space-y-1">
+                  <Link to="/ial-past-papers" onClick={() => setIsOpen(false)} className="block py-1.5 text-sm font-bold text-[#1E3A8A]">IAL</Link>
+                  <div className="pl-3">
                     {ialPastPaperSubjects.map((subject) => (
                       <Link
                         key={subject.slug}
                         to={`/ial-past-papers/${subject.slug}`}
                         onClick={() => setIsOpen(false)}
-                        className="block text-sm text-muted-foreground hover:text-[#1E3A8A]"
+                        className="block py-1.5 text-sm text-muted-foreground hover:text-[#1E3A8A]"
                       >
                         {subject.name}
                       </Link>
                     ))}
                   </div>
-                  <Link to="/igcse-modular-past-papers" onClick={() => setIsOpen(false)} className="block text-sm font-bold text-[#1E3A8A] mt-2">IGCSE Modular</Link>
-                  <div className="pl-3 space-y-1">
+                  <Link to="/igcse-modular-past-papers" onClick={() => setIsOpen(false)} className="block py-1.5 text-sm font-bold text-[#1E3A8A] mt-2">IGCSE Modular</Link>
+                  <div className="pl-3">
                     {igcseModularPastPaperSubjects.map((subject) => (
                       <Link
                         key={subject.slug}
                         to={`/igcse-modular-past-papers/${subject.slug}`}
                         onClick={() => setIsOpen(false)}
-                        className="block text-sm text-muted-foreground hover:text-[#1E3A8A]"
+                        className="block py-1.5 text-sm text-muted-foreground hover:text-[#1E3A8A]"
                       >
                         {subject.name}
                       </Link>

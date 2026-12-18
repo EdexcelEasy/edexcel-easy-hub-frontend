@@ -100,7 +100,7 @@ const Blog = () => {
                 className="group grid md:grid-cols-2 bg-card rounded-2xl border-2 border-[#1E3A8A] overflow-hidden hover:shadow-[0_8px_30px_rgba(250,204,21,0.35)] transition-all"
               >
                 <BlogCover post={featured} className="h-56 md:h-full min-h-[16rem]" iconSize="w-20 h-20" eager />
-                <div className="p-8 md:p-10 flex flex-col justify-center">
+                <div className="p-6 sm:p-8 md:p-10 flex flex-col justify-center">
                   <div className="flex items-center gap-2 mb-4">
                     <span className="px-3 py-1 text-xs font-bold rounded-full bg-[#FACC15] text-[#1E3A8A]">
                       Latest
@@ -113,7 +113,7 @@ const Blog = () => {
                     {featured.title}
                   </h2>
                   <p className="text-muted-foreground mb-6 leading-relaxed">{featured.excerpt}</p>
-                  <div className="flex items-center justify-between text-sm text-muted-foreground">
+                  <div className="flex flex-wrap items-center justify-between gap-3 text-sm text-muted-foreground">
                     <div className="flex items-center gap-4">
                       <span className="flex items-center gap-1.5">
                         <Calendar className="w-4 h-4" />

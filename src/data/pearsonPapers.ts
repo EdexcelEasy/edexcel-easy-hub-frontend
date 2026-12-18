@@ -3,12 +3,16 @@
 // Paths copied from Pearson's past paper search (checked 18 December 2026).
 // Papers that Pearson keeps locked behind a teacher login are left out on purpose.
 
+import { morePearsonPaperPaths } from "./pearsonPapersMore";
+
 const PEARSON_BASE = "https://qualifications.pearson.com/content/dam/pdf/";
 
 export interface PearsonPaperLinks {
   qp?: string;
   ms?: string;
   data?: string;
+  // Other files for the same paper, such as the 2B and 2C mark schemes for IGCSE Computer Science Paper 2
+  extras?: { label: string; url: string }[];
 }
 
 const toPearsonUrl = (path?: string | null) => (path ? encodeURI(PEARSON_BASE + path) : undefined);
@@ -93,10 +97,24 @@ const pearsonPaperPaths: Record<string, { qp: string; ms: string; data?: string 
 
 export const getPearsonPaperLinks = (key: string): PearsonPaperLinks | null => {
   const entry = pearsonPaperPaths[key];
-  if (!entry) return null;
-  return { qp: toPearsonUrl(entry.qp), ms: toPearsonUrl(entry.ms), data: toPearsonUrl(entry.data) };
+  if (entry) {
+    return { qp: toPearsonUrl(entry.qp), ms: toPearsonUrl(entry.ms), data: toPearsonUrl(entry.data) };
+  }
+  const more = morePearsonPaperPaths[key];
+  if (!more) return null;
+  const [qp, ms, data, extras] = more;
+  return {
+    qp: toPearsonUrl(qp),
+    ms: toPearsonUrl(ms),
+    data: toPearsonUrl(data),
+    extras: (extras || []).map(([label, path]) => ({ label, url: encodeURI(PEARSON_BASE + path) })),
+  };
 };
 
 // All Pearson links, for checking that they still open.
-export const allPearsonPaperUrls = (): string[] =>
-  Object.values(pearsonPaperPaths).flatMap((e) => [e.qp, e.ms, e.data].filter(Boolean).map((p) => encodeURI(PEARSON_BASE + p)));
+export const allPearsonPaperUrls = (): string[] => [
+  ...Object.values(pearsonPaperPaths).flatMap((e) => [e.qp, e.ms, e.data]),
+  ...Object.values(morePearsonPaperPaths).flatMap(([qp, ms, data, extras]) => [qp, ms, data, ...(extras || []).map((x) => x[1])]),
+]
+  .filter((p): p is string => Boolean(p))
+  .map((p) => encodeURI(PEARSON_BASE + p));

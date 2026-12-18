@@ -801,7 +801,7 @@ const IGCSESubjectDetail = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="text-center mb-16"
+            className="text-center mb-10 md:mb-16"
           >
             <span className="inline-block px-4 py-1 rounded-full bg-primary/10 text-primary font-medium text-sm mb-4">
               IGCSE {subjectData.name}
@@ -812,13 +812,13 @@ const IGCSESubjectDetail = () => {
                 Specification
               </span>
             </h1>
-            <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
+            <p className="text-muted-foreground max-w-2xl mx-auto text-base md:text-lg">
               Explore the complete syllabus topics for IGCSE {subjectData.name}.
             </p>
           </motion.div>
 
           {/* Resource Cards */}
-          <div className="max-w-3xl mx-auto grid grid-cols-2 gap-4 mb-8">
+          <div className="max-w-3xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
             <Link to={`/resources/igcse/${subject}`}>
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
@@ -860,7 +860,7 @@ const IGCSESubjectDetail = () => {
               transition={{ duration: 0.5, delay: 0.35 }}
               className="max-w-3xl mx-auto mb-8 block"
             >
-              <div className="bg-card rounded-xl border-2 border-[#FACC15] p-5 flex items-center justify-between hover:shadow-[0_8px_30px_rgba(250,204,21,0.3)] hover:border-[#1E3A8A] transition-all cursor-pointer group">
+              <div className="bg-card rounded-xl border-2 border-[#FACC15] p-4 sm:p-5 flex items-center justify-between gap-4 hover:shadow-[0_8px_30px_rgba(250,204,21,0.3)] hover:border-[#1E3A8A] transition-all cursor-pointer group">
                 <div>
                   <h4 className="font-heading font-bold text-[#1E3A8A] text-base md:text-lg">
                     Download the Official Pearson Specification
@@ -869,7 +869,7 @@ const IGCSESubjectDetail = () => {
                     Complete IGCSE {subjectData?.name} syllabus document (PDF)
                   </p>
                 </div>
-                <div className="w-12 h-12 rounded-lg bg-[#FACC15]/20 flex items-center justify-center group-hover:bg-[#FACC15] transition-colors">
+                <div className="w-12 h-12 shrink-0 rounded-lg bg-[#FACC15]/20 flex items-center justify-center group-hover:bg-[#FACC15] transition-colors">
                   <Download className="w-6 h-6 text-[#1E3A8A]" />
                 </div>
               </div>
@@ -886,16 +886,16 @@ const IGCSESubjectDetail = () => {
                 transition={{ duration: 0.5, delay: index * 0.1 + 0.4 }}
                 className="bg-card rounded-xl border-2 border-[#1E3A8A] overflow-hidden hover:shadow-[0_8px_30px_rgba(250,204,21,0.3)] transition-all"
               >
-                <div className="bg-[#1E3A8A]/5 px-6 py-4 border-b border-[#1E3A8A]">
+                <div className="bg-[#1E3A8A]/5 px-4 sm:px-6 py-4 border-b border-[#1E3A8A]">
                   <h2 className="font-heading font-bold text-lg text-[#1E3A8A]">
                     {unit.unit}
                   </h2>
                 </div>
-                <div className="p-6">
+                <div className="p-4 sm:p-6">
                   <ul className="space-y-2">
                     {unit.topics.map((topic) => (
-                      <li key={topic} className="flex items-center gap-3 text-muted-foreground hover:text-[#1E3A8A] transition-colors cursor-pointer">
-                        <ChevronRight className="w-4 h-4 text-[#FACC15]" />
+                      <li key={topic} className="flex items-start gap-3 text-muted-foreground hover:text-[#1E3A8A] transition-colors cursor-pointer">
+                        <ChevronRight className="w-4 h-4 mt-1 shrink-0 text-[#FACC15]" />
                         <span>{topic}</span>
                       </li>
                     ))}
