@@ -58,7 +58,7 @@ const CheatsheetSubjects = () => {
             <h1 className="font-heading text-4xl md:text-5xl font-bold text-foreground mb-4">
               {data.title}
             </h1>
-            <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
+            <p className="text-muted-foreground text-base md:text-lg max-w-2xl mx-auto">
               Select a subject to view cheatsheets.
             </p>
           </motion.div>

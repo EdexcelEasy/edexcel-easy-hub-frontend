@@ -187,8 +187,8 @@ const BlogPost = () => {
           <h1 className="font-heading text-3xl md:text-5xl font-bold text-white leading-tight mb-5">
             {post.title}
           </h1>
-          <p className="text-white/80 text-lg max-w-3xl mb-6">{post.excerpt}</p>
-          <div className="flex items-center gap-5 text-sm text-white/80">
+          <p className="text-white/80 text-base md:text-lg max-w-3xl mb-6">{post.excerpt}</p>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-white/80">
             <span className="flex items-center gap-1.5">
               <Calendar className="w-4 h-4" />
               {new Date(post.date).toLocaleDateString("en-GB", {
@@ -215,12 +215,12 @@ const BlogPost = () => {
             eager
           />
 
-          <article className="mt-10 bg-card rounded-2xl border border-border shadow-sm px-6 py-8 md:px-12 md:py-12">
-            <div className="prose-custom">{renderMarkdown(post.content)}</div>
+          <article className="mt-10 bg-card rounded-2xl border border-border shadow-sm px-4 py-6 sm:px-6 sm:py-8 md:px-12 md:py-12">
+            <div className="prose-custom break-words">{renderMarkdown(post.content)}</div>
           </article>
 
           {/* Call to action */}
-          <div className="mt-12 rounded-2xl bg-[#FACC15]/15 border-2 border-[#FACC15] p-8 text-center">
+          <div className="mt-12 rounded-2xl bg-[#FACC15]/15 border-2 border-[#FACC15] p-6 sm:p-8 text-center">
             <h2 className="font-heading text-2xl font-bold text-[#1E3A8A] mb-2">Ready to practise?</h2>
             <p className="text-muted-foreground mb-5">Put this into practice with past papers and worksheets.</p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">

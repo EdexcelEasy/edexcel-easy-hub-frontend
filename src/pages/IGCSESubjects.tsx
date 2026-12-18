@@ -82,7 +82,7 @@ const IGCSESubjects = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="text-center mb-16"
+            className="text-center mb-10 md:mb-16"
           >
             <span className="inline-block px-4 py-1 rounded-full bg-primary/10 text-primary font-medium text-sm mb-4">
               IGCSE Programme
@@ -93,13 +93,13 @@ const IGCSESubjects = () => {
                 Subjects
               </span>
             </h1>
-            <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
+            <p className="text-muted-foreground max-w-2xl mx-auto text-base md:text-lg">
               Explore our comprehensive range of IGCSE subjects with expert guidance and resources.
             </p>
           </motion.div>
 
           {/* Subjects Grid */}
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
             {subjects.map((subject, index) => (
               <Link key={subject.name} to={`/igcse/${subject.slug}`}>
                 <motion.div
@@ -117,7 +117,7 @@ const IGCSESubjects = () => {
                   </div>
                   
                   {/* Content */}
-                  <h3 className="relative z-10 font-heading font-bold text-xs md:text-sm lg:text-base text-[#1E3A8A] mb-1">
+                  <h3 className="relative z-10 font-heading font-bold text-sm lg:text-base text-[#1E3A8A] mb-1">
                     {subject.name}
                   </h3>
                   <p className="relative z-10 text-muted-foreground text-[10px] md:text-xs leading-tight hidden sm:block">

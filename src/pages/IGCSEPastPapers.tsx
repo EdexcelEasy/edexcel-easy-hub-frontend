@@ -73,7 +73,7 @@ const IGCSEPastPapers = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="text-center mb-16"
+            className="text-center mb-10 md:mb-16"
           >
             <span className="inline-block px-4 py-1 rounded-full bg-primary/10 text-primary font-medium text-sm mb-4">
               IGCSE Past Papers
@@ -84,7 +84,7 @@ const IGCSEPastPapers = () => {
                 Papers
               </span>
             </h1>
-            <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
+            <p className="text-muted-foreground max-w-2xl mx-auto text-base md:text-lg">
               Access past examination papers and mark schemes for all IGCSE subjects.
             </p>
           </motion.div>
@@ -107,7 +107,7 @@ const IGCSEPastPapers = () => {
                     </span>
                     
                     {/* Icon */}
-                    <div className="w-10 h-10 rounded-lg border-2 border-[#1E3A8A]/20 flex items-center justify-center bg-background group-hover:border-[#1E3A8A]/40 transition-colors">
+                    <div className="w-10 h-10 shrink-0 rounded-lg border-2 border-[#1E3A8A]/20 flex items-center justify-center bg-background group-hover:border-[#1E3A8A]/40 transition-colors">
                       <subject.icon className="w-5 h-5 text-[#1E3A8A]" />
                     </div>
                     

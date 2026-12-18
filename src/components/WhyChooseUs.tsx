@@ -39,7 +39,7 @@ const WhyChooseUs = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          className="text-center mb-10 md:mb-16"
         >
           {/* Badge */}
           <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-[#1E3A8A] text-white font-medium text-sm mb-6">
@@ -53,13 +53,13 @@ const WhyChooseUs = () => {
           </h2>
           
           {/* Subtitle */}
-          <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
+          <p className="text-muted-foreground max-w-2xl mx-auto text-base md:text-lg">
             Our comprehensive learning platform provides all the tools and resources you need to excel in your Edexcel examinations.
           </p>
         </motion.div>
 
         {/* Feature Cards */}
-        <div className="grid grid-cols-4 gap-3">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
           {features.map((feature, index) => {
             const isExternal = feature.link.startsWith("#");
             const Wrapper = isExternal ? "a" : Link;
@@ -82,10 +82,10 @@ const WhyChooseUs = () => {
                   >
                     <feature.icon className="w-4 h-4 md:w-5 md:h-5 text-[#1E3A8A]" />
                   </motion.div>
-                  <h3 className="relative z-10 font-heading font-bold text-xs md:text-sm lg:text-base text-[#1E3A8A] mb-1">
+                  <h3 className="relative z-10 font-heading font-bold text-sm lg:text-base text-[#1E3A8A] mb-1">
                     {feature.title}
                   </h3>
-                  <p className="relative z-10 text-muted-foreground text-[10px] md:text-xs lg:text-sm leading-tight">
+                  <p className="relative z-10 text-muted-foreground text-xs lg:text-sm leading-snug">
                     {feature.description}
                   </p>
                 </motion.div>

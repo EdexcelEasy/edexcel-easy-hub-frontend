@@ -150,7 +150,7 @@ const WorksheetUnits = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="text-center mb-16"
+            className="text-center mb-10 md:mb-16"
           >
             <span className="inline-block px-4 py-1 rounded-full bg-primary/10 text-primary font-medium text-sm mb-4">
               {curriculumLabel} {subjectName}
@@ -161,7 +161,7 @@ const WorksheetUnits = () => {
                 Unit
               </span>
             </h1>
-            <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
+            <p className="text-muted-foreground max-w-2xl mx-auto text-base md:text-lg">
               Practice worksheets with worked solutions for every unit.
             </p>
           </motion.div>

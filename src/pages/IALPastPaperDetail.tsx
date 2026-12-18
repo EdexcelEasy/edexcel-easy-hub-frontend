@@ -185,7 +185,7 @@ const IALPastPaperDetail = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="text-center mb-16"
+            className="text-center mb-10 md:mb-16"
           >
             <span className="inline-block px-4 py-1 rounded-full bg-primary/10 text-primary font-medium text-sm mb-4">
               IAL Past Papers
@@ -196,7 +196,7 @@ const IALPastPaperDetail = () => {
                 Papers
               </span>
             </h1>
-            <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
+            <p className="text-muted-foreground max-w-2xl mx-auto text-base md:text-lg">
               Select a unit to view available past papers for {subjectName}.
             </p>
           </motion.div>
@@ -219,15 +219,15 @@ const IALPastPaperDetail = () => {
                   }`}
                 >
                   {/* Unit Header */}
-                  <div className="flex items-center gap-4 p-4">
-                    <div className="w-12 h-12 rounded-lg bg-[#1E3A8A]/10 flex items-center justify-center">
+                  <div className="flex items-center gap-3 sm:gap-4 p-4">
+                    <div className="w-10 h-10 sm:w-12 sm:h-12 shrink-0 rounded-lg bg-[#1E3A8A]/10 flex items-center justify-center">
                       <FileText className="w-6 h-6 text-[#1E3A8A]" />
                     </div>
-                    <h3 className="font-heading font-bold text-xl text-[#1E3A8A] flex-1">
+                    <h3 className="font-heading font-bold text-lg sm:text-xl text-[#1E3A8A] flex-1 min-w-0">
                       {unit.name}
                     </h3>
                     <ChevronDown
-                      className={`w-5 h-5 text-[#1E3A8A] transition-transform ${
+                      className={`w-5 h-5 shrink-0 text-[#1E3A8A] transition-transform ${
                         expandedUnit === unit.id ? "rotate-180" : ""
                       }`}
                     />

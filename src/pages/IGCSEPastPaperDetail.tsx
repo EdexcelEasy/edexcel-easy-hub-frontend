@@ -235,7 +235,7 @@ const IGCSEPastPaperDetail = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="text-center mb-16"
+            className="text-center mb-10 md:mb-16"
           >
             <span className="inline-block px-4 py-1 rounded-full bg-primary/10 text-primary font-medium text-sm mb-4">
               IGCSE Past Papers
@@ -243,21 +243,21 @@ const IGCSEPastPaperDetail = () => {
             <h1 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-[#1E3A8A] mb-4">
               {subjectName} <span className="inline-block px-3 py-1 border-2 border-[#FACC15] rounded-lg">Papers</span>
             </h1>
-            <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
+            <p className="text-muted-foreground max-w-2xl mx-auto text-base md:text-lg">
               Access past examination papers for {subjectName}.
             </p>
           </motion.div>
 
           {/* Papers Grid */}
-          <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+          <div className="grid md:grid-cols-2 gap-6 md:gap-8 max-w-4xl mx-auto">
             {/* Paper 1 */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
-              className="bg-card rounded-xl p-6 border-2 border-[#1E3A8A]"
+              className="bg-card rounded-xl p-4 sm:p-6 border-2 border-[#1E3A8A]"
             >
-              <h2 className="font-heading font-bold text-2xl text-[#1E3A8A] mb-6 flex items-center gap-3">
+              <h2 className="font-heading font-bold text-xl sm:text-2xl text-[#1E3A8A] mb-4 sm:mb-6 flex items-center gap-3">
                 <div className="w-10 h-10 rounded-lg bg-[#1E3A8A]/10 flex items-center justify-center">
                   <FileText className="w-5 h-5 text-[#1E3A8A]" />
                 </div>
@@ -287,9 +287,9 @@ const IGCSEPastPaperDetail = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.1 }}
-              className="bg-card rounded-xl p-6 border-2 border-[#1E3A8A]"
+              className="bg-card rounded-xl p-4 sm:p-6 border-2 border-[#1E3A8A]"
             >
-              <h2 className="font-heading font-bold text-2xl text-[#1E3A8A] mb-6 flex items-center gap-3">
+              <h2 className="font-heading font-bold text-xl sm:text-2xl text-[#1E3A8A] mb-4 sm:mb-6 flex items-center gap-3">
                 <div className="w-10 h-10 rounded-lg bg-[#1E3A8A]/10 flex items-center justify-center">
                   <FileText className="w-5 h-5 text-[#1E3A8A]" />
                 </div>

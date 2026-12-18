@@ -154,7 +154,7 @@ const PaperOptions = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="text-center mb-16"
+            className="text-center mb-10 md:mb-16"
           >
             <span className="inline-block px-4 py-1 rounded-full bg-primary/10 text-primary font-medium text-sm mb-4">
               {curriculumLabel} {subjectName}
@@ -163,7 +163,7 @@ const PaperOptions = () => {
               {decodedPaper}{" "}
               <span className="inline-block px-3 py-1 border-2 border-[#FACC15] rounded-lg">{decodedYear}</span>
             </h1>
-            <p className="text-muted-foreground max-w-2xl mx-auto text-lg">Choose the document you want to download.</p>
+            <p className="text-muted-foreground max-w-2xl mx-auto text-base md:text-lg">Choose the document you want to download.</p>
             {(paths.qp || paths.ms) && (paths.qp || paths.ms || "").startsWith("https://qualifications.pearson.com") && (
               <p className="text-muted-foreground text-sm mt-2">Files open on Pearson's official website.</p>
             )}
@@ -181,7 +181,7 @@ const PaperOptions = () => {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: index * 0.1 }}
-                  className="bg-card rounded-xl border-2 border-[#1E3A8A] p-6 hover:shadow-[0_8px_30px_rgba(250,204,21,0.3)] hover:border-[#FACC15] transition-all cursor-pointer group"
+                  className="bg-card rounded-xl border-2 border-[#1E3A8A] p-5 sm:p-6 hover:shadow-[0_8px_30px_rgba(250,204,21,0.3)] hover:border-[#FACC15] transition-all cursor-pointer group"
                 >
                   <div className="flex flex-col items-center text-center">
                     <div className="w-16 h-16 rounded-xl bg-[#1E3A8A]/10 flex items-center justify-center mb-4 group-hover:bg-[#FACC15]/20 transition-colors">
@@ -201,7 +201,7 @@ const PaperOptions = () => {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: index * 0.1 }}
-                  className="bg-card rounded-xl border-2 border-border p-6 opacity-60"
+                  className="bg-card rounded-xl border-2 border-border p-5 sm:p-6 opacity-60"
                 >
                   <div className="flex flex-col items-center text-center">
                     <div className="w-16 h-16 rounded-xl bg-muted flex items-center justify-center mb-4">
