@@ -48,12 +48,12 @@ const ialUnitNames: Record<string, Record<string, string>> = {
     "6": "Practical Skills in Physics II",
   },
   biology: {
-    "1": "Lifestyle, Transport, Genes and Health",
-    "2": "Development, Plants and Environment",
-    "3": "Practical Biology and Research Skills I",
-    "4": "Energy, Environment and Microbiology",
-    "5": "Genetics, Evolution and Control",
-    "6": "Practical Biology and Research Skills II",
+    "1": "Molecules, Diet, Transport and Health",
+    "2": "Cells, Development, Biodiversity and Conservation",
+    "3": "Practical Skills in Biology I",
+    "4": "Energy, Environment, Microbiology and Immunity",
+    "5": "Respiration, Internal Environment, Coordination and Gene Technology",
+    "6": "Practical Skills in Biology II",
   },
   mathematics: {
     "1": "Pure Mathematics 1 (P1)",
@@ -64,10 +64,24 @@ const ialUnitNames: Record<string, Record<string, string>> = {
     "6": "Mechanics 1 (M1)",
   },
   "information-technology": {
-    "1": "The Digital World",
-    "2": "Information Systems",
-    "3": "Website Development",
-    "4": "Software Design and Development",
+    "1": "Hardware, Networks, IT Systems and Data",
+    "2": "Website Development (HTML, CSS, JavaScript)",
+    "3": "Data, Enabling Technologies and Systems Development",
+    "4": "Database Solutions",
+  },
+  chemistry: {
+    "1": "Structure, Bonding and Introduction to Organic Chemistry",
+    "2": "Energetics, Group Chemistry, Halogenoalkanes and Alcohols",
+    "3": "Practical Skills in Chemistry I",
+    "4": "Rates, Equilibria and Further Organic Chemistry",
+    "5": "Transition Metals and Organic Nitrogen Chemistry",
+    "6": "Practical Skills in Chemistry II",
+  },
+  "computer-science": {
+    "1": "Principles of Computer Science",
+    "2": "Practical Programming and Problem-solving",
+    "3": "Advanced Principles of Computer Science",
+    "4": "Advanced Practical Programming and Problem-solving",
   },
 };
 
@@ -76,6 +90,8 @@ const subjectDisplayNames: Record<string, string> = {
   biology: "Biology",
   mathematics: "Mathematics",
   "information-technology": "Information Technology",
+  chemistry: "Chemistry",
+  "computer-science": "Computer Science",
 };
 
 const IALUnitResources = () => {

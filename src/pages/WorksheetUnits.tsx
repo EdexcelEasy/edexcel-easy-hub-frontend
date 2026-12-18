@@ -108,21 +108,21 @@ const worksheetData: Record<string, { subjectName: string; units: string[] }> = 
   "ial-biology": {
     subjectName: "Biology",
     units: [
-      "Unit 1: Lifestyle, Transport, Genes and Health",
-      "Unit 2: Development, Plants and Environment",
-      "Unit 3: Practical Biology and Research Skills I",
-      "Unit 4: Energy, Environment and Microbiology",
-      "Unit 5: Genetics, Evolution and Control",
-      "Unit 6: Practical Biology and Research Skills II",
+      "Unit 1: Molecules, Diet, Transport and Health",
+      "Unit 2: Cells, Development, Biodiversity and Conservation",
+      "Unit 3: Practical Skills in Biology I",
+      "Unit 4: Energy, Environment, Microbiology and Immunity",
+      "Unit 5: Respiration, Internal Environment, Coordination and Gene Technology",
+      "Unit 6: Practical Skills in Biology II",
     ],
   },
   "ial-information-technology": {
     subjectName: "Information Technology",
     units: [
-      "Unit 1: The Digital World",
-      "Unit 2: Information Systems",
-      "Unit 3: Website Development",
-      "Unit 4: Software Design and Development",
+      "Unit 1: Hardware, Networks, IT Systems and Data",
+      "Unit 2: Website Development (HTML, CSS, JavaScript)",
+      "Unit 3: Data, Enabling Technologies and Systems Development",
+      "Unit 4: Database Solutions",
     ],
   },
 };

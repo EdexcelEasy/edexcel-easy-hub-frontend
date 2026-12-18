@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowLeft, Atom, Calculator, Dna, Monitor } from "lucide-react";
+import { ArrowLeft, Atom, Calculator, Code, Dna, FlaskConical, Monitor } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import Navbar from "@/components/Navbar";
@@ -11,6 +11,12 @@ const subjects = [
     slug: "physics",
     icon: Atom,
     description: "Advanced study of forces, energy, waves, and particle physics.",
+  },
+  {
+    name: "Chemistry",
+    slug: "chemistry",
+    icon: FlaskConical,
+    description: "Bonding, energetics, equilibria, transition metals and organic chemistry.",
   },
   {
     name: "Mathematics",
@@ -29,6 +35,12 @@ const subjects = [
     slug: "information-technology",
     icon: Monitor,
     description: "Advanced IT concepts and practical applications.",
+  },
+  {
+    name: "Computer Science",
+    slug: "computer-science",
+    icon: Code,
+    description: "Computer systems, programming, algorithms and problem solving.",
   },
 ];
 

@@ -65,18 +65,18 @@ const unitNamesMap: Record<string, Record<string, string>> = {
     "6": "Mechanics 1 (M1)",
   },
   "ial-biology": {
-    "1": "Lifestyle, Transport, Genes and Health",
-    "2": "Development, Plants and Environment",
-    "3": "Practical Biology and Research Skills I",
-    "4": "Energy, Environment and Microbiology",
-    "5": "Genetics, Evolution and Control",
-    "6": "Practical Biology and Research Skills II",
+    "1": "Molecules, Diet, Transport and Health",
+    "2": "Cells, Development, Biodiversity and Conservation",
+    "3": "Practical Skills in Biology I",
+    "4": "Energy, Environment, Microbiology and Immunity",
+    "5": "Respiration, Internal Environment, Coordination and Gene Technology",
+    "6": "Practical Skills in Biology II",
   },
   "ial-information-technology": {
-    "1": "The Digital World",
-    "2": "Information Systems",
-    "3": "Website Development",
-    "4": "Software Design and Development",
+    "1": "Hardware, Networks, IT Systems and Data",
+    "2": "Website Development (HTML, CSS, JavaScript)",
+    "3": "Data, Enabling Technologies and Systems Development",
+    "4": "Database Solutions",
   },
 };
 
