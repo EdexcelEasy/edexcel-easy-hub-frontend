@@ -11,6 +11,9 @@ const specPdfs: Record<string, string> = {
     "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Physics/2018/Specification%20and%20Sample%20Assessment/9781446957783_IAL_Physics_Iss3.pdf",
   mathematics:
     "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Mathematics/2018/Specification-and-Sample-Assessment/international-a-level-maths-spec.pdf",
+  // Pearson publishes Mathematics, Further Mathematics and Pure Mathematics in one specification
+  "further-mathematics":
+    "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Mathematics/2018/Specification-and-Sample-Assessment/international-a-level-maths-spec.pdf",
   chemistry:
     "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Chemistry/2018/Specification-and-Sample-Assessment/International-A-Level-Chemistry-Spec.pdf",
   biology:
@@ -278,6 +281,117 @@ const subjectSpecs: Record<string, { name: string; topics: { unit: string; topic
           "Written paper on the practical skills and techniques from Units 4 and 5",
           "Core practicals 10–18",
           "Planning whole investigations, analysing data and evaluating methods",
+        ],
+      },
+    ],
+  },
+  "further-mathematics": {
+    name: "Further Mathematics",
+    topics: [
+      {
+        unit: "Unit FP1: Further Pure Mathematics 1 (compulsory)",
+        topics: [
+          "1. Complex numbers",
+          "2. Roots of quadratic equations",
+          "3. Numerical solution of equations",
+          "4. Coordinate systems",
+          "5. Matrix algebra",
+          "6. Transformations using matrices",
+          "7. Series",
+          "8. Proof",
+        ],
+      },
+      {
+        unit: "Unit FP2: Further Pure Mathematics 2 (FP2 or FP3 is compulsory for the full IAL)",
+        topics: [
+          "1. Inequalities",
+          "2. Series",
+          "3. Further complex numbers",
+          "4. First order differential equations",
+          "5. Second order differential equations",
+          "6. Maclaurin and Taylor series",
+          "7. Polar coordinates",
+        ],
+      },
+      {
+        unit: "Unit FP3: Further Pure Mathematics 3 (FP2 or FP3 is compulsory for the full IAL)",
+        topics: [
+          "1. Hyperbolic functions",
+          "2. Further coordinate systems",
+          "3. Differentiation",
+          "4. Integration",
+          "5. Vectors",
+          "6. Further matrix algebra",
+        ],
+      },
+      {
+        unit: "Unit M1: Mechanics 1 (optional)",
+        topics: [
+          "1. Mathematical models in mechanics",
+          "2. Vectors in mechanics",
+          "3. Kinematics of a particle moving in a straight line",
+          "4. Dynamics of a particle moving in a straight line or plane",
+          "5. Statics of a particle",
+          "6. Moments",
+        ],
+      },
+      {
+        unit: "Unit M2: Mechanics 2 (optional)",
+        topics: [
+          "1. Kinematics of a particle moving in a straight line or plane",
+          "2. Centres of mass",
+          "3. Work and energy",
+          "4. Collisions",
+          "5. Statics of rigid bodies",
+        ],
+      },
+      {
+        unit: "Unit M3: Mechanics 3 (optional)",
+        topics: [
+          "1. Further kinematics",
+          "2. Elastic strings and springs",
+          "3. Further dynamics",
+          "4. Motion in a circle",
+        ],
+      },
+      {
+        unit: "Unit S1: Statistics 1 (optional)",
+        topics: [
+          "1. Mathematical models in probability and statistics",
+          "2. Representation and summary of data",
+          "3. Probability",
+          "4. Correlation and regression",
+          "5. Discrete random variables",
+          "6. The Normal distribution",
+        ],
+      },
+      {
+        unit: "Unit S2: Statistics 2 (optional)",
+        topics: [
+          "1. The Binomial and Poisson distributions",
+          "2. Continuous random variables",
+          "3. Continuous distributions",
+          "4. Hypothesis tests",
+        ],
+      },
+      {
+        unit: "Unit S3: Statistics 3 (optional)",
+        topics: [
+          "1. Combinations of random variables",
+          "2. Sampling",
+          "3. Estimation, confidence intervals and tests",
+          "4. Goodness of fit and contingency tables",
+          "5. Regression and correlation",
+        ],
+      },
+      {
+        unit: "Unit D1: Decision Mathematics 1 (optional)",
+        topics: [
+          "1. Algorithms",
+          "2. Algorithms on graphs",
+          "3. Algorithms on graphs II (route inspection)",
+          "4. Critical path analysis",
+          "5. Linear programming",
         ],
       },
     ],
