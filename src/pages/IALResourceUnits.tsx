@@ -21,12 +21,12 @@ const ialUnits: Record<string, { subjectName: string; units: string[] }> = {
   biology: {
     subjectName: "Biology",
     units: [
-      "Unit 1: Lifestyle, Transport, Genes and Health",
-      "Unit 2: Development, Plants and Environment",
-      "Unit 3: Practical Biology and Research Skills I",
-      "Unit 4: Energy, Environment and Microbiology",
-      "Unit 5: Genetics, Evolution and Control",
-      "Unit 6: Practical Biology and Research Skills II",
+      "Unit 1: Molecules, Diet, Transport and Health",
+      "Unit 2: Cells, Development, Biodiversity and Conservation",
+      "Unit 3: Practical Skills in Biology I",
+      "Unit 4: Energy, Environment, Microbiology and Immunity",
+      "Unit 5: Respiration, Internal Environment, Coordination and Gene Technology",
+      "Unit 6: Practical Skills in Biology II",
     ],
   },
   mathematics: {
@@ -43,10 +43,30 @@ const ialUnits: Record<string, { subjectName: string; units: string[] }> = {
   "information-technology": {
     subjectName: "Information Technology",
     units: [
-      "Unit 1: The Digital World",
-      "Unit 2: Information Systems",
-      "Unit 3: Website Development",
-      "Unit 4: Software Design and Development",
+      "Unit 1: Hardware, Networks, IT Systems and Data",
+      "Unit 2: Website Development (HTML, CSS, JavaScript)",
+      "Unit 3: Data, Enabling Technologies and Systems Development",
+      "Unit 4: Database Solutions",
+    ],
+  },
+  chemistry: {
+    subjectName: "Chemistry",
+    units: [
+      "Unit 1: Structure, Bonding and Introduction to Organic Chemistry",
+      "Unit 2: Energetics, Group Chemistry, Halogenoalkanes and Alcohols",
+      "Unit 3: Practical Skills in Chemistry I",
+      "Unit 4: Rates, Equilibria and Further Organic Chemistry",
+      "Unit 5: Transition Metals and Organic Nitrogen Chemistry",
+      "Unit 6: Practical Skills in Chemistry II",
+    ],
+  },
+  "computer-science": {
+    subjectName: "Computer Science",
+    units: [
+      "Unit 1: Principles of Computer Science",
+      "Unit 2: Practical Programming and Problem-solving",
+      "Unit 3: Advanced Principles of Computer Science",
+      "Unit 4: Advanced Practical Programming and Problem-solving",
     ],
   },
 };

@@ -28,8 +28,26 @@ const textbookLinks: Record<string, { book1: string; book2: string }> = {
     book1: "",
     book2: "",
   },
+  chemistry: {
+    book1: "",
+    book2: "",
+  },
+  "computer-science": {
+    book1: "",
+    book2: "",
+  },
 };
 // ============================================================
+
+// Official Pearson specification PDFs (served from public/specs)
+const specPdfs: Record<string, string> = {
+  physics: "/specs/ial-physics-specification.pdf",
+  mathematics: "/specs/ial-maths-specification.pdf",
+  biology: "/specs/ial-biology-specification.pdf",
+  chemistry: "/specs/ial-chemistry-specification.pdf",
+  "information-technology": "/specs/ial-it-specification.pdf",
+  "computer-science": "/specs/ial-computer-science-specification.pdf",
+};
 
 // Subject specifications data
 const subjectSpecs: Record<string, { name: string; topics: { unit: string; topics: string[] }[] }> = {
@@ -151,63 +169,143 @@ const subjectSpecs: Record<string, { name: string; topics: { unit: string; topic
       },
     ],
   },
+  chemistry: {
+    name: "Chemistry",
+    topics: [
+      {
+        unit: "Unit 1: Structure, Bonding and Introduction to Organic Chemistry",
+        topics: [
+          "Topic 1: Formulae, Equations and Amount of Substance",
+          "Topic 2: Atomic Structure and the Periodic Table",
+          "Topic 3: Bonding and Structure",
+          "Topic 4: Introductory Organic Chemistry and Alkanes",
+          "Topic 5: Alkenes",
+        ],
+      },
+      {
+        unit: "Unit 2: Energetics, Group Chemistry, Halogenoalkanes and Alcohols",
+        topics: [
+          "Topic 6: Energetics",
+          "Topic 7: Intermolecular Forces",
+          "Topic 8: Redox Chemistry and Groups 1, 2 and 7",
+          "Topic 9: Introduction to Kinetics and Equilibria",
+          "Topic 10: Organic Chemistry: Halogenoalkanes, Alcohols and Spectra",
+        ],
+      },
+      {
+        unit: "Unit 3: Practical Skills in Chemistry I",
+        topics: [
+          "Written paper on the practical skills and techniques from Units 1 and 2",
+          "Core practicals 1–8",
+          "Planning, recording, analysing and evaluating experiments",
+        ],
+      },
+      {
+        unit: "Unit 4: Rates, Equilibria and Further Organic Chemistry",
+        topics: [
+          "Topic 11: Kinetics",
+          "Topic 12: Entropy and Energetics",
+          "Topic 13: Chemical Equilibria",
+          "Topic 14: Acid-base Equilibria",
+          "Topic 15: Organic Chemistry: Carbonyls, Carboxylic Acids and Chirality",
+        ],
+      },
+      {
+        unit: "Unit 5: Transition Metals and Organic Nitrogen Chemistry",
+        topics: [
+          "Topic 16: Redox Equilibria",
+          "Topic 17: Transition Metals and their Chemistry",
+          "Topic 18: Organic Chemistry: Arenes",
+          "Topic 19: Organic Nitrogen Compounds: Amines, Amides, Amino Acids and Proteins",
+          "Topic 20: Organic Synthesis",
+        ],
+      },
+      {
+        unit: "Unit 6: Practical Skills in Chemistry II",
+        topics: [
+          "Written paper on the practical skills and techniques from Units 4 and 5",
+          "Core practicals 9–16",
+          "Planning, recording, analysing and evaluating experiments",
+        ],
+      },
+    ],
+  },
   biology: {
     name: "Biology",
     topics: [
       {
-        unit: "Unit 1: Lifestyle, Transport, Genes and Health",
+        unit: "Unit 1: Molecules, Diet, Transport and Health",
         topics: [
-          "Cardiovascular disease",
-          "Diet and health",
-          "Transport in plants and animals",
-          "DNA and protein synthesis",
-          "Cell division and cancer",
+          "Topic 1: Molecules, Transport and Health",
+          "Water, carbohydrates and lipids",
+          "The heart, blood vessels, cardiac cycle and haemoglobin",
+          "Atherosclerosis, blood clotting and cardiovascular disease (CVD) risk factors",
+          "Diet, energy balance, health risk data and CVD treatments",
+          "Topic 2: Membranes, Proteins, DNA and Gene Expression",
+          "Gas exchange surfaces, cell membranes and transport across membranes",
+          "Proteins and enzymes",
+          "DNA, RNA, replication, the genetic code and protein synthesis",
+          "Mutations, inheritance, cystic fibrosis and genetic screening",
         ],
       },
       {
-        unit: "Unit 2: Development, Plants and Environment",
+        unit: "Unit 2: Cells, Development, Biodiversity and Conservation",
         topics: [
-          "Cell differentiation",
-          "Plant structure and function",
-          "Biodiversity and classification",
-          "Climate change",
-          "Conservation",
+          "Topic 3: Cell Structure, Reproduction and Development",
+          "Eukaryotic and prokaryotic cell ultrastructure and microscopy",
+          "Meiosis, gametes and fertilisation in mammals and flowering plants",
+          "Mitosis, the cell cycle and stem cells",
+          "Differential gene expression, phenotype, genotype and environment",
+          "Topic 4: Plant Structure and Function, Biodiversity and Conservation",
+          "Plant cells, starch, cellulose, xylem and sclerenchyma fibres",
+          "Plant minerals, antimicrobial plant extracts and drug testing",
+          "Classification, biodiversity, niche and Hardy-Weinberg equation",
+          "Conservation by zoos and seed banks",
         ],
       },
       {
-        unit: "Unit 3: Practical Biology and Research Skills I",
+        unit: "Unit 3: Practical Skills in Biology I",
         topics: [
-          "Practical skills",
-          "Research methodology",
-          "Data analysis",
+          "Written paper on the practical skills and techniques from Units 1 and 2",
+          "Core practicals 1–9",
+          "Planning, recording, analysing and evaluating experiments",
         ],
       },
       {
-        unit: "Unit 4: Energy, Environment and Microbiology",
+        unit: "Unit 4: Energy, Environment, Microbiology and Immunity",
         topics: [
-          "Photosynthesis",
-          "Respiration",
-          "Energy and ecosystems",
-          "Microbiology and pathogens",
-          "Immunity",
+          "Topic 5: Energy Flow, Ecosystems and the Environment",
+          "Photosynthesis: light-dependent and light-independent reactions",
+          "Productivity and energy transfer in ecosystems",
+          "Populations, niches and succession",
+          "Climate change, evolution and speciation",
+          "Topic 6: Microbiology, Immunity and Forensics",
+          "Culturing microorganisms and bacterial growth curves",
+          "Bacteria, viruses, TB and HIV",
+          "Immune response, immunity and antibiotics",
+          "PCR, gel electrophoresis, DNA profiling and time of death",
         ],
       },
       {
-        unit: "Unit 5: Genetics, Evolution and Control",
+        unit: "Unit 5: Respiration, Internal Environment, Coordination and Gene Technology",
         topics: [
-          "Genetics",
-          "Evolution",
-          "Nervous system",
-          "Homeostasis",
-          "Gene expression",
+          "Topic 7: Respiration, Muscles and the Internal Environment",
+          "Aerobic and anaerobic respiration and respiratory quotient",
+          "Muscles, the heart and cardiac output",
+          "Homeostasis, the kidney and osmoregulation",
+          "Topic 8: Coordination, Response and Gene Technology",
+          "Neurones, nerve impulses, synapses and drugs",
+          "Sensory receptors, the brain and brain imaging",
+          "Plant responses: phytochrome, auxin and gibberellins",
+          "Gene technology: recombinant DNA, GM organisms, microarrays and bioinformatics",
         ],
       },
       {
-        unit: "Unit 6: Practical Biology and Research Skills II",
+        unit: "Unit 6: Practical Skills in Biology II",
         topics: [
-          "Advanced practical skills",
-          "Investigative biology",
-          "Scientific communication",
+          "Written paper on the practical skills and techniques from Units 4 and 5",
+          "Core practicals 10–18",
+          "Planning whole investigations, analysing data and evaluating methods",
         ],
       },
     ],
@@ -216,39 +314,88 @@ const subjectSpecs: Record<string, { name: string; topics: { unit: string; topic
     name: "Information Technology",
     topics: [
       {
-        unit: "Unit 1: The Digital World",
+        unit: "Unit 1 (WIT11): written exam, 2 hours",
         topics: [
-          "Digital devices and connectivity",
-          "Living in a digital world",
-          "Implications of technology",
-          "IT systems and security",
+          "Topic 1: Hardware and software",
+          "Topic 2: Networks",
+          "Topic 3: The online environment",
+          "Topic 4: IT systems",
+          "Topic 5: Data and databases",
+          "Topic 6: Wider issues",
         ],
       },
       {
-        unit: "Unit 2: Information Systems",
+        unit: "Unit 2 (WIT12): practical exam on a computer, 3 hours",
         topics: [
-          "Spreadsheet modelling",
-          "Database development",
-          "Data analysis and manipulation",
-          "Automated document production",
+          "Topic 7: Understanding the functionality of HTML",
+          "Topic 8: Understanding the functionality of CSS",
+          "Topic 9: Understanding the functions of JavaScript",
+          "Topic 10: Designing web pages",
+          "Topic 11: The semantic web",
         ],
       },
       {
-        unit: "Unit 3: Website Development",
+        unit: "Unit 3 (WIT13): written exam, 2 hours",
         topics: [
-          "Web design principles",
-          "HTML and CSS",
-          "Multimedia content",
-          "Testing and evaluation",
+          "Topic 12: Manipulating data",
+          "Topic 13: Enabling technologies",
+          "Topic 14: Using IT systems in organisations",
+          "Topic 15: Systems development",
+          "Topic 16: Emerging technologies",
         ],
       },
       {
-        unit: "Unit 4: Software Design and Development",
+        unit: "Unit 4 (WIT14): practical exam on a computer, 3 hours",
         topics: [
-          "Programming concepts",
-          "Software development lifecycle",
-          "Testing strategies",
-          "Documentation",
+          "Topic 17: Use of features of database solutions",
+          "Topic 18: Relational database concepts",
+          "Topic 19: Database solutions",
+        ],
+      },
+    ],
+  },
+  "computer-science": {
+    name: "Computer Science",
+    topics: [
+      {
+        unit: "Unit 1: Principles of Computer Science",
+        topics: [
+          "Topic 1: Computer systems",
+          "Topic 2: Data representation",
+          "Topic 3: Networks and encryption",
+          "Topic 4: Structuring data",
+          "Topic 5: Problem solving",
+          "Topic 6: Enabling technologies",
+        ],
+      },
+      {
+        unit: "Unit 2: Practical Programming and Problem-solving",
+        topics: [
+          "Topic 7: Programming",
+          "Topic 8: Organising and handling data",
+          "Topic 9: Best practice",
+          "Topic 10: Computational thinking and algorithms",
+        ],
+      },
+      {
+        unit: "Unit 3: Advanced Principles of Computer Science",
+        topics: [
+          "Topic 11: Computer systems and data representation",
+          "Topic 12: Networks and cybersecurity",
+          "Topic 13: Programming languages",
+          "Topic 14: Structuring data",
+          "Topic 15: Problem solving",
+          "Topic 16: Emerging technologies and professional practice",
+        ],
+      },
+      {
+        unit: "Unit 4: Advanced Practical Programming and Problem-solving",
+        topics: [
+          "Topic 17: Programming",
+          "Topic 18: Representing and handling data",
+          "Topic 19: Best practice",
+          "Topic 20: Additional programming paradigms",
+          "Topic 21: Algorithms",
         ],
       },
     ],
@@ -348,14 +495,9 @@ const IALSubjectDetail = () => {
           </div>
 
           {/* Download Specification Card */}
-          {["physics", "mathematics", "biology", "information-technology"].includes(subject || "") && (
+          {specPdfs[subject || ""] && (
             <motion.a
-              href={
-                subject === "physics" ? "/specs/ial-physics-specification.pdf" :
-                subject === "mathematics" ? "/specs/ial-maths-specification.pdf" :
-                subject === "biology" ? "/specs/ial-biology-specification.pdf" :
-                "/specs/ial-it-specification.pdf"
-              }
+              href={specPdfs[subject || ""]}
               target="_blank"
               rel="noopener noreferrer"
               initial={{ opacity: 0, y: 20 }}
