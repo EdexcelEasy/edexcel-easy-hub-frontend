@@ -1,9 +1,10 @@
 import { motion } from "framer-motion";
-import { ArrowLeft, FileText, CheckSquare, Download } from "lucide-react";
+import { ArrowLeft, FileText, CheckSquare, Download, FolderArchive } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { getPearsonPaperLinks } from "@/data/pearsonPapers";
 
 const igcseSubjectNames: Record<string, string> = {
   physics: "Physics",
@@ -24,90 +25,14 @@ const ialSubjectNames: Record<string, string> = {
   "information-technology": "Information Technology",
 };
 
-// Map year strings to folder names
-const getYearFolder = (year: string): string => {
-  // Handle formats like "2019 - Jun", "2019 - Jun R", "June 2019", etc.
-  const normalized = year.toLowerCase();
-
-  if (normalized.includes("2024") && normalized.includes("jun")) {
-    if (normalized.includes("r")) {
-      return "2024-jun-r";
-    }
-    return "2024-jun";
-  }
-  if (normalized.includes("2019") && normalized.includes("jun")) {
-    if (normalized.includes("r")) {
-      return "2019-jun-r";
-    }
-    return "2019-jun";
-  }
-
-  if (normalized.includes("2024") && normalized.includes("nov")) {
-    return "2024-nov";
-  }
-
-  if (normalized.includes("2023") && normalized.includes("nov")) {
-    return "2023-nov";
-  }
-
-  if (normalized.includes("2023") && normalized.includes("jun")) {
-    if (normalized.includes("r")) {
-      return "2023-jun-r";
-    }
-    return "2023-jun";
-  }
-
-  if (normalized.includes("2023") && normalized.includes("jan")) {
-    if (normalized.includes("r")) {
-      return "2023-jan-r";
-    }
-    return "2023-jan";
-  }
-
-  if (normalized.includes("2022") && normalized.includes("jan")) {
-    if (normalized.includes("r")) {
-      return "2022-jan-r";
-    }
-    return "2022-jan";
-  }
-
-  if (normalized.includes("2022") && normalized.includes("jun")) {
-    if (normalized.includes("r")) {
-      return "2022-jun-r";
-    }
-    return "2022-jun";
-  }
-
-  if (normalized.includes("2021") && normalized.includes("nov")) {
-    return "2021-nov";
-  }
-
-  if (normalized.includes("2021") && normalized.includes("jan")) {
-    if (normalized.includes("r")) {
-      return "2021-jan-r";
-    }
-    return "2021-jan";
-  }
-
-  if (normalized.includes("2021") && normalized.includes("jun")) {
-    return "2021-jun";
-  }
-
-  if (normalized.includes("2020") && normalized.includes("jan")) {
-    if (normalized.includes("r")) {
-      return "2020-jan-r";
-    }
-    return "2020-jan";
-  }
-
-  if (normalized.includes("2020") && normalized.includes("nov")) {
-    if (normalized.includes("r")) {
-      return "2020-nov-r";
-    }
-    return "2020-nov";
-  }
-
-
+// Map year strings to folder names, e.g. "2024 - June R" -> "2024-jun-r", "2025 - Nov" -> "2025-nov"
+const getYearFolder = (year: string): string | undefined => {
+  const normalized = year.toLowerCase().trim();
+  const yearMatch = normalized.match(/\b(20\d{2})\b/);
+  const monthMatch = normalized.match(/\b(jan|jun|nov)/);
+  if (!yearMatch || !monthMatch) return undefined;
+  const isRPaper = /\br$/.test(normalized);
+  return `${yearMatch[1]}-${monthMatch[1]}${isRPaper ? "-r" : ""}`;
 };
 
 // Map paper names to file prefixes
@@ -125,265 +50,6 @@ const getPaperPrefix = (paper: string): string => {
 
 // External URLs for papers (when not stored locally)
 const externalPaperUrls: Record<string, { qp?: string; ms?: string }> = {
-  "igcse/ict/2024-jun/paper1": {
-    qp: "https://rb.gy/uefdwy",
-    ms: "https://shorturl.at/O96Tb",
-  },
-  "igcse/ict/2024-jun/paper2": {
-    qp: "https://drive.google.com/file/d/1YMuWTROhKMkxaKRD68Wr8ilQvMUcuHDE/view",
-  },
-
-
-  // IGCSE Physics Papers: 
-  // IGCSE Physics 2024 June Paper 1  
-  "igcse/physics/2024-jun/paper1": {
-    qp: "https://shorturl.at/JXdDs",
-    ms: "https://url-shortener.me/GJIA",
-  },
-  // IGCSE Physics 2024 June Paper 1R
-  "igcse/physics/2024-jun-r/paper1": {
-    qp: "https://url-shortener.me/GJDA",
-    ms: "https://url-shortener.me/GJIA",
-  },
-  // IGCSE Physics 2024 June Paper 2
-  "igcse/physics/2024-jun/paper2": {
-    qp: "https://url-shortener.me/GJKO",
-    ms: "https://url-shortener.me/GJKT",
-  },
-
-  // IGCSE Physics 2024 June Paper 2R
-  "igcse/physics/2024-jun-r/paper2": {
-    qp: "https://url-shortener.me/GJL4",
-    ms: "https://url-shortener.me/GJL8",
-  },
-
-
-  // IGCSE Physics 2024 Nov Paper 1
-  "igcse/physics/2024-nov/paper1": {
-    qp: "https://url-shortener.me/GJLC",
-    ms: "https://url-shortener.me/GJLD",
-  },
-
-  // IGCSE Physics 2024 Nov Paper 2
-  "igcse/physics/2024-nov/paper2": {
-    qp: "https://url-shortener.me/GJLK",
-    ms: "https://url-shortener.me/GJLP",
-  },
-
-  // IGCSE Physics 2023 Nov Paper 1
-  "igcse/physics/2023-nov/paper1": {
-    qp: "https://url-shortener.me/GJT0",
-    ms: "https://url-shortener.me/GJT3",
-  },
-
-
-  // IGCSE Physics 2023 Nov Paper 2
-  "igcse/physics/2023-nov/paper2": {
-    qp: "https://url-shortener.me/GJT7",
-    ms: "https://url-shortener.me/GJT8",
-  },
-
-  // IGCSE Physics 2023 Jun Paper 1
-  "igcse/physics/2023-jun/paper1": {
-    qp: "https://url-shortener.me/GKCX",
-    ms: "https://url-shortener.me/GJTD",
-  },
-
-  // IGCSE Physics 2023 Jun Paper 1R
-  "igcse/physics/2023-jun-r/paper1": {
-    qp: "https://url-shortener.me/GJTK",
-    ms: "https://url-shortener.me/GJTL",
-  },
-
-
-  // IGCSE Physics 2023 Jun Paper 2
-  "igcse/physics/2023-jun/paper2": {
-    qp: "https://url-shortener.me/GJU1",
-    ms: "https://url-shortener.me/GJU3",
-  },
-
-  // IGCSE Physics 2023 Jun Paper 2R
-  "igcse/physics/2023-jun-r/paper2": {
-    qp: "https://url-shortener.me/GJUV",
-    ms: "https://url-shortener.me/GJUY",
-  },
-
-  // IGCSE Physics 2023 Jan Paper 1
-  "igcse/physics/2023-jan/paper1": {
-    qp: "https://url-shortener.me/GK5J",
-    ms: "https://url-shortener.me/GK5N",
-  },
-
-  // IGCSE Physics 2023 Jan Paper 1R
-  "igcse/physics/2023-jan-r/paper1": {
-    qp: "https://url-shortener.me/GK61",
-    ms: "https://url-shortener.me/GK66",
-  },
-
-  // IGCSE Physics 2023 Jan Paper 2
-  "igcse/physics/2023-jan/paper2": {
-    qp: "https://url-shortener.me/GK6A",
-    ms: "https://url-shortener.me/GK6C",
-  },
-
-  // IGCSE Physics 2023 Jan Paper 2R
-  "igcse/physics/2023-jan-r/paper2": {
-    qp: "https://url-shortener.me/GK6I",
-    ms: "https://url-shortener.me/GK6N",
-  },
-
-  // IGCSE Physics 2022 Jun Paper 1
-  "igcse/physics/2022-jun/paper1": {
-    qp: "https://url-shortener.me/GKBK",
-    ms: "https://url-shortener.me/GKBP",
-  },
-
-  // IGCSE Physics 2022 Jun Paper 1R
-  "igcse/physics/2022-jun-r/paper1": {
-    qp: "https://url-shortener.me/GKBU",
-    ms: "https://url-shortener.me/GKBY",
-  },
-
-
-  // IGCSE Physics 2022 Jun Paper 2
-  "igcse/physics/2022-jun/paper2": {
-    qp: "https://url-shortener.me/GKC3",
-    ms: "https://url-shortener.me/GKC8",
-  },
-
-
-  // IGCSE Physics 2022 Jun Paper 2R
-  "igcse/physics/2022-jun-r/paper2": {
-    qp: "https://url-shortener.me/GKCC",
-    ms: "https://url-shortener.me/GKCG",
-  },
-
-
-  // IGCSE Physics 2022 Jan Paper 1
-  "igcse/physics/2022-jan/paper1": {
-    qp: "https://url-shortener.me/GKGK",
-    ms: "https://url-shortener.me/GKH3",
-  },
-
-  // IGCSE Physics 2022 Jan Paper 1R
-  "igcse/physics/2022-jan-r/paper1": {
-    qp: "https://shorturl.at/6BCR2",
-    ms: "https://shorturl.at/KpXfY",
-  },
-
-  // IGCSE Physics 2022 Jan Paper 2
-  "igcse/physics/2022-jan/paper2": {
-    qp: "https://url-shortener.me/GKHE",
-    ms: "https://url-shortener.me/GKHG",
-  },
-
-  // IGCSE Physics 2022 Jan Paper 2R
-  "igcse/physics/2022-jan-r/paper2": {
-    qp: "https://url-shortener.me/GKHI",
-    ms: "https://url-shortener.me/GKHL",
-  },
-
-
-  // IGCSE Physics 2021 Nov Paper 1
-  "igcse/physics/2021-nov/paper1": {
-    qp: "https://url-shortener.me/GKI1",
-    ms: "https://url-shortener.me/GKI3",
-  },
-
-  // IGCSE Physics 2021 Nov Paper 2
-  "igcse/physics/2021-nov/paper2": {
-    qp: "https://url-shortener.me/GKI6",
-    ms: "https://url-shortener.me/GKI7",
-  },
-
-  // IGCSE Physics 2021 Jun Paper 1
-  "igcse/physics/2021-jun/paper1": {
-    qp: "https://url-shortener.me/GKI8",
-    ms: "https://url-shortener.me/GKIA",
-  },
-
-  // IGCSE Physics 2021 Jun Paper 2
-  "igcse/physics/2021-jun/paper2": {
-    qp: "https://url-shortener.me/GKIC",
-    ms: "https://url-shortener.me/GKIF",
-  },
-
-  // IGCSE Physics 2021 Jan Paper 1
-  "igcse/physics/2021-jan/paper1": {
-    qp: "https://url-shortener.me/GKII",
-    ms: "https://url-shortener.me/GKIJ",
-  },
-
-  // IGCSE Physics 2021 Jan Paper 1R
-  "igcse/physics/2021-jan-r/paper1": {
-    qp: "https://url-shortener.me/GKIK",
-    ms: "https://url-shortener.me/GKIL",
-  },
-
-
-  // IGCSE Physics 2021 Jan Paper 2
-  "igcse/physics/2021-jan/paper2": {
-    qp: "https://url-shortener.me/GKIO",
-    ms: "https://url-shortener.me/GKIQ",
-  },
-
-
-  // IGCSE Physics 2021 Jan Paper 2R
-  "igcse/physics/2021-jan-r/paper2": {
-    qp: "https://url-shortener.me/GKIS",
-    ms: "https://url-shortener.me/GKIT",
-  },
-
-  // IGCSE Physics 2020 Nov Paper 1
-  "igcse/physics/2020-nov/paper1": {
-    qp: "https://shorturl.at/Ml3AB",
-    ms: "https://shorturl.at/RQ2Bo",
-  },
-
-  // IGCSE Physics 2020 Nov Paper 1R
-  "igcse/physics/2020-nov-r/paper1": {
-    qp: "https://shorturl.at/m8O6i",
-    ms: "https://shorturl.at/05xRS",
-  },
-
-  // IGCSE Physics 2020 Nov Paper 2
-  "igcse/physics/2020-nov/paper2": {
-    qp: "https://url-shortener.me/MZV5",
-    ms: "https://url-shortener.me/MZV6",
-  },
-
-  // IGCSE Physics 2020 Nov Paper 2R
-  "igcse/physics/2020-nov-r/paper2": {
-    qp: "https://url-shortener.me/MZV8",
-    ms: "https://url-shortener.me/MZV9",
-  },
-
-
-  // IGCSE Physics 2020 Jan Paper 1
-  "igcse/physics/2020-jan/paper1": {
-    qp: "https://url-shortener.me/MZVA",
-    ms: "https://url-shortener.me/MZVB",
-  },
-
-  // IGCSE Physics 2020 Jan Paper 1R
-  "igcse/physics/2020-jan-r/paper1": {
-    qp: "https://url-shortener.me/MZVC",
-    ms: "https://url-shortener.me/MZVD",
-  },
-
-  // IGCSE Physics 2020 Jan Paper 2
-  "igcse/physics/2020-jan/paper2": {
-    qp: "https://url-shortener.me/MZVE",
-    ms: "https://url-shortener.me/MZVG",
-  },
-
-  // IGCSE Physics 2020 Jan Paper 2R
-  "igcse/physics/2020-jan-r/paper2": {
-    qp: "https://url-shortener.me/MZVJ",
-    ms: "https://url-shortener.me/MZVK",
-  },
-
-
   //IGCSE Maths B Link
   //IGCSE Maths B 2024 Jun Paper 1 
   "igcse/mathematics-b/2024-jun/paper1": {
@@ -818,40 +484,32 @@ const getPaperPaths = (
   subject: string,
   paper: string,
   year: string,
-): { qp: string | null; ms: string | null } => {
+): { qp: string | null; ms: string | null; data: string | null } => {
   const yearFolder = getYearFolder(year);
   const paperPrefix = getPaperPrefix(paper);
 
   if (!yearFolder || !paperPrefix) {
-    return { qp: null, ms: null };
+    return { qp: null, ms: null, data: null };
   }
 
   const key = `${curriculum}/${subject}/${yearFolder}/${paperPrefix}`;
+
+  // Pearson's own files come first (Physics and ICT so far)
+  const pearson = getPearsonPaperLinks(key);
+  if (pearson) {
+    return { qp: pearson.qp || null, ms: pearson.ms || null, data: pearson.data || null };
+  }
 
   // Check for external URLs first
   if (externalPaperUrls[key]) {
     return {
       qp: externalPaperUrls[key].qp || null,
       ms: externalPaperUrls[key].ms || null,
+      data: null,
     };
   }
 
-  // Currently available local papers
-  const availablePapers: Record<string, boolean> = {
-    "igcse/physics/2019-jun/paper1": true,
-    "igcse/physics/2019-jun/paper2": true,
-    "igcse/physics/2019-jun-r/paper1": true,
-    "igcse/physics/2019-jun-r/paper2": true,
-  };
-
-  if (availablePapers[key]) {
-    return {
-      qp: `/papers/${curriculum}/${subject}/${yearFolder}/${paperPrefix}-qp.pdf`,
-      ms: `/papers/${curriculum}/${subject}/${yearFolder}/${paperPrefix}-ms.pdf`,
-    };
-  }
-
-  return { qp: null, ms: null };
+  return { qp: null, ms: null, data: null };
 };
 
 const PaperOptions = () => {
@@ -886,6 +544,18 @@ const PaperOptions = () => {
       type: "ms",
       href: paths.ms,
     },
+    // Data files are only shown where Pearson provides them (ICT Paper 2)
+    ...(paths.data
+      ? [
+          {
+            title: "Data Files",
+            description: "Click to download the data files for this paper (Zip)",
+            icon: FolderArchive,
+            type: "data",
+            href: paths.data,
+          },
+        ]
+      : []),
   ];
 
   return (
@@ -917,10 +587,13 @@ const PaperOptions = () => {
               <span className="inline-block px-3 py-1 border-2 border-[#FACC15] rounded-lg">{decodedYear}</span>
             </h1>
             <p className="text-muted-foreground max-w-2xl mx-auto text-lg">Choose the document you want to download.</p>
+            {(paths.qp || paths.ms) && (paths.qp || paths.ms || "").startsWith("https://qualifications.pearson.com") && (
+              <p className="text-muted-foreground text-sm mt-2">Files open on Pearson's official website.</p>
+            )}
           </motion.div>
 
           {/* Options Grid */}
-          <div className="grid md:grid-cols-2 gap-6 max-w-2xl mx-auto">
+          <div className={`grid gap-6 mx-auto ${options.length === 3 ? "md:grid-cols-3 max-w-4xl" : "md:grid-cols-2 max-w-2xl"}`}>
             {options.map((option, index) =>
               option.href ? (
                 <motion.a
@@ -941,7 +614,7 @@ const PaperOptions = () => {
                     <p className="text-muted-foreground text-sm mb-3">{option.description}</p>
                     <div className="flex items-center gap-2 text-[#1E3A8A] text-sm font-medium">
                       <Download className="w-4 h-4" />
-                      <span>Open PDF</span>
+                      <span>{option.type === "data" ? "Download Zip" : "Open PDF"}</span>
                     </div>
                   </div>
                 </motion.a>
