@@ -1,58 +1,27 @@
 import { motion } from "framer-motion";
-import { ArrowLeft, ChevronRight, Download, BookOpen } from "lucide-react";
+import { ArrowLeft, ChevronRight, Download } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
-// ============================================================
-// 📚 IAL TEXTBOOK LINKS — EDIT HERE
-// ------------------------------------------------------------
-// Paste the Google Drive (or any) PDF URL between the quotes.
-// Leave as "" to show "Coming soon" on the site.
-// ============================================================
-const textbookLinks: Record<string, { book1: string; book2: string }> = {
-  physics: {
-    book1: "https://drive.google.com/file/d/1F33YiFDTVeEOu2rtR8qC_SepXaXBuWCz/view?usp=share_link",
-    book2: "",
-  },
-  mathematics: {
-    book1: "",
-    book2: "",
-  },
-  biology: {
-    book1: "",
-    book2: "",
-  },
-  "information-technology": {
-    book1: "",
-    book2: "",
-  },
-  chemistry: {
-    book1: "",
-    book2: "",
-  },
-  "computer-science": {
-    book1: "",
-    book2: "",
-  },
-  "further-mathematics": {
-    book1: "",
-    book2: "",
-  },
-};
-// ============================================================
-
-// Official Pearson specification PDFs (served from public/specs)
+// Official Pearson specification PDFs (linked straight to qualifications.pearson.com)
 const specPdfs: Record<string, string> = {
-  physics: "/specs/ial-physics-specification.pdf",
-  mathematics: "/specs/ial-maths-specification.pdf",
+  physics:
+    "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Physics/2018/Specification%20and%20Sample%20Assessment/9781446957783_IAL_Physics_Iss3.pdf",
+  mathematics:
+    "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Mathematics/2018/Specification-and-Sample-Assessment/international-a-level-maths-spec.pdf",
   // Pearson publishes Mathematics, Further Mathematics and Pure Mathematics in one specification
-  "further-mathematics": "/specs/ial-maths-specification.pdf",
-  biology: "/specs/ial-biology-specification.pdf",
-  chemistry: "/specs/ial-chemistry-specification.pdf",
-  "information-technology": "/specs/ial-it-specification.pdf",
-  "computer-science": "/specs/ial-computer-science-specification.pdf",
+  "further-mathematics":
+    "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Mathematics/2018/Specification-and-Sample-Assessment/international-a-level-maths-spec.pdf",
+  chemistry:
+    "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Chemistry/2018/Specification-and-Sample-Assessment/International-A-Level-Chemistry-Spec.pdf",
+  biology:
+    "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Biology/2018/Specification-and-Sample-Assessment/International-A-Level-Biology-Spec.pdf",
+  "information-technology":
+    "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Information-Technology/2018/specification-and-sample-assessment/International-AL-Information-Technology-Spec.pdf",
+  "computer-science":
+    "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/computer-science/2026/specification-and-sample-assessments/ial-computer-science-specification.pdf",
 };
 
 // Subject specifications data
@@ -522,7 +491,6 @@ const subjectSpecs: Record<string, { name: string; topics: { unit: string; topic
 const IALSubjectDetail = () => {
   const { subject } = useParams<{ subject: string }>();
   const subjectData = subject ? subjectSpecs[subject] : null;
-  const books = (subject && textbookLinks[subject]) || { book1: "", book2: "" };
 
   if (!subjectData) {
     return (
@@ -637,64 +605,6 @@ const IALSubjectDetail = () => {
               </div>
             </motion.a>
           )}
-
-          {/* Textbooks */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.4 }}
-            className="max-w-3xl mx-auto mb-10"
-          >
-            <h3 className="font-heading font-bold text-xl text-[#1E3A8A] mb-4 text-center">
-              Textbooks
-            </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {[1, 2].map((num) => {
-                const link = num === 1 ? books.book1 : books.book2;
-                const hasLink = link.trim() !== "";
-                const title = `${subjectData.name} Book ${num}`;
-                const content = (
-                  <div
-                    className={`bg-card rounded-xl border-2 border-[#1E3A8A] p-5 flex items-center justify-between transition-all h-full ${
-                      hasLink
-                        ? "hover:shadow-[0_8px_30px_rgba(250,204,21,0.3)] hover:border-[#FACC15] cursor-pointer group"
-                        : "opacity-60"
-                    }`}
-                  >
-                    <div>
-                      <h4 className="font-heading font-bold text-[#1E3A8A] text-base md:text-lg">
-                        {title}
-                      </h4>
-                      <p className="text-muted-foreground text-sm mt-1">
-                        {hasLink ? "Download the official textbook (PDF)" : "Coming soon"}
-                      </p>
-                    </div>
-                    <div
-                      className={`w-12 h-12 rounded-lg flex items-center justify-center transition-colors ${
-                        hasLink
-                          ? "bg-[#FACC15]/20 group-hover:bg-[#FACC15]"
-                          : "bg-muted"
-                      }`}
-                    >
-                      <BookOpen className="w-6 h-6 text-[#1E3A8A]" />
-                    </div>
-                  </div>
-                );
-                return hasLink ? (
-                  <a
-                    key={num}
-                    href={link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {content}
-                  </a>
-                ) : (
-                  <div key={num}>{content}</div>
-                );
-              })}
-            </div>
-          </motion.div>
 
           {/* Topics */}
           <div className="max-w-3xl mx-auto space-y-6">
