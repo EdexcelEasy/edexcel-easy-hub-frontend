@@ -1,8 +1,8 @@
 import { Link } from "react-router-dom";
-import p1 from "@/assets/booklets/p1.jpg";
-import p2 from "@/assets/booklets/p2.jpg";
-import p3 from "@/assets/booklets/p3.jpg";
-import p4 from "@/assets/booklets/p4.jpg";
+import p1 from "@/assets/booklets/p1.webp";
+import p2 from "@/assets/booklets/p2.webp";
+import p3 from "@/assets/booklets/p3.webp";
+import p4 from "@/assets/booklets/p4.webp";
 
 const booklets = [
   { title: "Pure Mathematics 1 [P1]", img: p1 },
@@ -41,6 +41,9 @@ const Booklets = () => {
                     src={b.img}
                     alt={`${b.title} booklet cover`}
                     loading="lazy"
+                    decoding="async"
+                    width={256}
+                    height={362}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                   />
                 </div>

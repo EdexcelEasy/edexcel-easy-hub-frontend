@@ -44,15 +44,16 @@ const CTA = () => {
             </p>
 
             <div className="flex justify-center">
-              <Link to="/pricing">
-                <Button 
-                  size="lg" 
-                  className="group bg-transparent border-2 border-[#FACC15] text-[#FACC15] hover:bg-[#FACC15] hover:text-[#1E3A8A] transition-all"
-                >
+              <Button
+                asChild
+                size="lg"
+                className="group bg-transparent border-2 border-[#FACC15] text-[#FACC15] hover:bg-[#FACC15] hover:text-[#1E3A8A] transition-all"
+              >
+                <Link to="/pricing">
                   View Pricing
                   <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
-                </Button>
-              </Link>
+                </Link>
+              </Button>
             </div>
           </div>
         </motion.div>

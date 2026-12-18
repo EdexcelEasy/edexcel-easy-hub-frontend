@@ -49,26 +49,26 @@ const Hero = () => {
 
             {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
-              <a href="#subjects" className="inline-block">
-                <Button 
-                  type="button"
-                  size="lg" 
-                  className="group w-full bg-background border-2 border-primary text-primary hover:bg-[#FACC15] hover:text-primary transition-all cursor-pointer"
-                >
+              <Button
+                asChild
+                size="lg"
+                className="group bg-background border-2 border-primary text-primary hover:bg-[#FACC15] hover:text-primary transition-all"
+              >
+                <a href="#subjects">
                   Subjects available
                   <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
-                </Button>
-              </a>
-              <a href="#past-papers" className="inline-block">
-                <Button 
-                  type="button"
-                  size="lg" 
-                  className="group w-full bg-background border-2 border-primary text-primary hover:bg-[#FACC15] hover:text-primary transition-all cursor-pointer"
-                >
+                </a>
+              </Button>
+              <Button
+                asChild
+                size="lg"
+                className="group bg-background border-2 border-primary text-primary hover:bg-[#FACC15] hover:text-primary transition-all"
+              >
+                <a href="#past-papers">
                   Past Papers
                   <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
-                </Button>
-              </a>
+                </a>
+              </Button>
             </div>
 
             {/* Stats */}

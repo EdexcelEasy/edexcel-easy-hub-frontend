@@ -62,12 +62,12 @@ const IALResourceUnits = () => {
         <main className="pt-24 pb-20">
           <div className="container mx-auto px-4 text-center">
             <h1 className="text-2xl font-heading font-bold text-[#1E3A8A]">Subject not found</h1>
-            <Link to="/ial-subjects">
-              <Button variant="outline" className="mt-4">
+            <Button asChild variant="outline" className="mt-4">
+              <Link to="/ial-subjects">
                 <ArrowLeft className="w-4 h-4 mr-2" />
                 Back to IAL Subjects
-              </Button>
-            </Link>
+              </Link>
+            </Button>
           </div>
         </main>
         <Footer />
@@ -80,12 +80,12 @@ const IALResourceUnits = () => {
       <Navbar />
       <main className="pt-24 pb-20">
         <div className="container mx-auto px-4">
-          <Link to={`/ial/${subject}`}>
-            <Button variant="ghost" className="mb-8 text-primary hover:text-primary/80">
+          <Button asChild variant="ghost" className="mb-8 text-primary hover:text-primary/80">
+            <Link to={`/ial/${subject}`}>
               <ArrowLeft className="w-4 h-4 mr-2" />
               Back to IAL {data.subjectName}
-            </Button>
-          </Link>
+            </Link>
+          </Button>
 
           <motion.div
             initial={{ opacity: 0, y: 20 }}

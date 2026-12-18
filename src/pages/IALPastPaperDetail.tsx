@@ -173,12 +173,12 @@ const IALPastPaperDetail = () => {
       <main className="pt-24 pb-20">
         <div className="container mx-auto px-4">
           {/* Back Button */}
-          <Link to="/ial-past-papers">
-            <Button variant="ghost" className="mb-8 text-primary hover:text-primary/80">
+          <Button asChild variant="ghost" className="mb-8 text-primary hover:text-primary/80">
+            <Link to="/ial-past-papers">
               <ArrowLeft className="w-4 h-4 mr-2" />
               Back to IAL Past Papers
-            </Button>
-          </Link>
+            </Link>
+          </Button>
 
           {/* Header */}
           <motion.div

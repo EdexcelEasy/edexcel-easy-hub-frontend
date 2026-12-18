@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { Calendar, Clock, ArrowRight } from "lucide-react";
 import { blogPosts } from "@/data/blogPosts";
 import { Button } from "@/components/ui/button";
+import BlogCover from "@/components/blog/BlogCover";
 
 const BlogSection = () => {
   const posts = blogPosts.slice(0, 3);
@@ -28,6 +29,7 @@ const BlogSection = () => {
               to={`/blog/${post.slug}`}
               className="group flex flex-col bg-card rounded-xl border-2 border-[#1E3A8A] overflow-hidden hover:shadow-[0_8px_30px_rgba(250,204,21,0.3)] transition-all"
             >
+              <BlogCover post={post} className="h-40" iconSize="w-12 h-12" />
               <div className="p-6 flex flex-col flex-1">
                 <span className="inline-block self-start px-3 py-1 mb-3 text-xs font-semibold rounded-full bg-[#1E3A8A]/10 text-[#1E3A8A]">
                   {post.category}
@@ -54,12 +56,12 @@ const BlogSection = () => {
         </div>
 
         <div className="text-center mt-10">
-          <Link to="/blog">
-            <Button className="bg-[#1E3A8A] hover:bg-[#1E3A8A]/90 text-white">
+          <Button asChild className="bg-[#1E3A8A] hover:bg-[#1E3A8A]/90 text-white">
+            <Link to="/blog">
               View all posts
               <ArrowRight className="w-4 h-4 ml-2" />
-            </Button>
-          </Link>
+            </Link>
+          </Button>
         </div>
       </div>
     </section>

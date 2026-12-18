@@ -6,6 +6,8 @@ export interface BlogPost {
   date: string;
   readTime: string;
   content: string;
+  /** Optional cover picture (an imported asset or a URL). Posts without one get a coloured cover for their subject. */
+  coverImage?: string;
 }
 
 export const blogPosts: BlogPost[] = [
