@@ -246,9 +246,9 @@ const WorksheetDetail = () => {
   }>();
 
   // A unit can have its own paid worksheets (src/data/paidWorksheets.ts). Each one is shown in
-  // its own section below the list, and can take the place of a numbered worksheet card.
+  // its own section below the list, and can hide some or all of the numbered worksheet cards.
   const unitPaidWorksheets = getPaidWorksheets(curriculum, subject, unit);
-  const hiddenNumbers = unitPaidWorksheets.map((p) => p.replacesWorksheet).filter(Boolean);
+  const hiddenNumbers = unitPaidWorksheets.flatMap((p) => p.hidesWorksheets || []);
   const worksheets = defaultWorksheets
     .map((ws, i) => ({ ...ws, number: i + 1 }))
     .filter((ws) => !hiddenNumbers.includes(ws.number));
@@ -308,6 +308,7 @@ const WorksheetDetail = () => {
             </p>
           </motion.div>
 
+          {worksheets.length > 0 && (
           <div
             className={`mx-auto grid grid-cols-1 gap-6 ${
               worksheets.length === 2 ? "max-w-2xl sm:grid-cols-2" : "max-w-3xl sm:grid-cols-3"
@@ -397,9 +398,10 @@ const WorksheetDetail = () => {
               return <div key={ws.title} className="opacity-60 cursor-not-allowed">{cardContent}</div>;
             })}
           </div>
+          )}
 
           {unitPaidWorksheets.length > 0 && (
-            <section className="max-w-3xl mx-auto mt-12 rounded-2xl bg-white border border-[#1E3A8A]/15 shadow-sm p-6 sm:p-8">
+            <section className={`max-w-3xl mx-auto rounded-2xl ${worksheets.length > 0 ? "mt-12" : ""} bg-white border border-[#1E3A8A]/15 shadow-sm p-6 sm:p-8`}>
               <div className="flex flex-wrap justify-center gap-6">
                 {unitPaidWorksheets.map((paid, i) => (
                   <motion.div

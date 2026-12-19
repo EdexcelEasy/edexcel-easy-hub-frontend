@@ -5,8 +5,8 @@
 
 export interface PaidWorksheet {
   slug: string;
-  /** Numbered worksheet card (1, 2 or 3) that this one takes the place of on the unit page; that card is hidden */
-  replacesWorksheet?: number;
+  /** Standard numbered worksheet cards (1, 2, 3) to hide on this unit's page while this one is shown */
+  hidesWorksheets?: number[];
   /** Browser tab and search title (site name is added after it) */
   seoTitle: string;
   /** Link preview image (Facebook, WhatsApp), a file in public/ */
@@ -36,7 +36,8 @@ export const paidWorksheets: Record<string, PaidWorksheet[]> = {
   "ial/physics/1": [
     {
       slug: "asterisk-questions",
-      replacesWorksheet: 2,
+      // Worksheets 1-3 are off this unit's page for now (user, 19 Dec 2026); remove numbers here to bring them back
+      hidesWorksheets: [1, 2, 3],
       seoTitle: "IAL Physics Unit 1 Asterisk Questions (WPH11)",
       ogImage: "/og/ial-physics-unit-1-asterisk-questions.png",
       eyebrow: "Pearson Edexcel IAL · Physics · WPH11",
