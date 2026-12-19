@@ -1,6 +1,6 @@
 // Build step: gives each main page its own HTML file with the right title, description, canonical link,
 // social tags and structured data, and writes sitemap.xml. The site is a single-page app, so without this
-// every URL starts with the home page's details until JavaScript runs.
+// every URL starts with the home page's details until JavaScript runs. Also writes llms.txt for AI tools.
 //
 // Pages are written as <path>.html (e.g. dist/igcse/physics.html): Netlify serves that file at /igcse/physics
 // with no trailing-slash redirect. A page that has child pages (e.g. /igcse-past-papers) is skipped, so no
@@ -95,6 +95,45 @@ export const sitemapXml = () => {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`;
 };
 
+/**
+ * llms.txt: a plain guide to the site for AI tools such as ChatGPT, Perplexity and Claude (see llmstxt.org).
+ * Built from the same page list as the sitemap, so it stays current.
+ */
+export const llmsTxt = () => {
+  const paths = getPrerenderPaths();
+  const line = (p: string) => {
+    const seo = getRouteSeo(p);
+    const title = seo.title.replace(` | ${SITE_NAME}`, "");
+    return `- [${title}](${SITE_URL}${p === "/" ? "/" : p}): ${seo.description}`;
+  };
+  const pick = (test: (p: string) => boolean) => paths.filter(test).map(line);
+  const sections: [string, string[]][] = [
+    ["Past papers", pick((p) => /^\/(igcse|ial)-past-papers(\/|$)/.test(p))],
+    ["Subject specifications", pick((p) => /^\/(igcse|ial)-subjects$/.test(p) || /^\/(igcse|ial)\/[^/]+$/.test(p))],
+    ["Worksheets", pick((p) => p.startsWith("/worksheets/"))],
+    ["Courses and classes", pick((p) => p === "/buy-courses" || p === "/pricing")],
+    ["Blog", pick((p) => p.startsWith("/blog"))],
+  ];
+  return [
+    `# ${SITE_NAME}`,
+    "",
+    "> Edexcel Easy is an online tutoring and study site for Pearson Edexcel International GCSE (IGCSE) and International A Level (IAL) students, run from Dhaka, Bangladesh. It has free past papers and mark schemes, specification guides broken down by topic, worksheets, a study blog, and paid online classes.",
+    "",
+    "- Subjects: IGCSE Physics, Chemistry, Biology, Human Biology, ICT, Computer Science, Mathematics A, Mathematics B and Further Pure Mathematics; IAL Physics, Chemistry, Biology, Mathematics, Further Mathematics, Information Technology and Computer Science.",
+    "- Every past paper, mark scheme and data file link opens Pearson's own free file on qualifications.pearson.com. Edexcel Easy does not host Pearson files.",
+    "- Past paper pages follow the pattern /igcse/{subject}/Paper 1/{series} and /ial/{subject}/{unit}/{series}; the full list is in the sitemap.",
+    "",
+    ...sections.filter(([, lines]) => lines.length).flatMap(([name, lines]) => [`## ${name}`, "", ...lines, ""]),
+    "## Optional",
+    "",
+    `- [Sitemap](${SITE_URL}/sitemap.xml): every page on the site, including each past paper page with a public Pearson file`,
+    "- [Instagram](https://www.instagram.com/edexceleasy_/): Edexcel Easy on Instagram",
+    "- [Facebook](https://www.facebook.com/edexceleasy): Edexcel Easy on Facebook",
+    "- [YouTube](https://www.youtube.com/@EdexcelEasy_MohimaAhmedSneha): Edexcel Easy lessons on YouTube",
+    "",
+  ].join("\n");
+};
+
 export const seoPrerender = (): Plugin => {
   let outDir = "dist";
   return {
@@ -124,6 +163,7 @@ export const seoPrerender = (): Plugin => {
       // URL never tells search engines it is the home page; the page sets its own details once it loads.
       fs.writeFileSync(path.join(outDir, "app.html"), renderShell(template));
       fs.writeFileSync(path.join(outDir, "sitemap.xml"), sitemapXml());
+      fs.writeFileSync(path.join(outDir, "llms.txt"), llmsTxt());
       console.log(`SEO: wrote ${written} page heads and a sitemap with ${getSitemapEntries().length} URLs`);
     },
   };
