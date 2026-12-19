@@ -2,32 +2,35 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
-import IGCSESubjects from "./pages/IGCSESubjects";
-import IGCSESubjectDetail from "./pages/IGCSESubjectDetail";
-import IALSubjects from "./pages/IALSubjects";
-import IALSubjectDetail from "./pages/IALSubjectDetail";
-import IGCSEPastPapers from "./pages/IGCSEPastPapers";
-import IGCSEModularPastPapers from "./pages/IGCSEModularPastPapers";
-import IGCSEPastPaperDetail from "./pages/IGCSEPastPaperDetail";
-import IALPastPapers from "./pages/IALPastPapers";
-import IALPastPaperDetail from "./pages/IALPastPaperDetail";
-import Pricing from "./pages/Pricing";
-import BuyCourses from "./pages/BuyCourses";
-import Blog from "./pages/Blog";
-import BlogPost from "./pages/BlogPost";
-import NotFound from "./pages/NotFound";
 import ScrollToTop from "./components/ScrollToTop";
-import PaperOptions from "./pages/PaperOptions";
-import SubjectResources from "./pages/SubjectResources";
-import IALResourceUnits from "./pages/IALResourceUnits";
-import IALUnitResources from "./pages/IALUnitResources";
-import Cheatsheets from "./pages/Cheatsheets";
-import CheatsheetSubjects from "./pages/CheatsheetSubjects";
-import WorksheetUnits from "./pages/WorksheetUnits";
-import WorksheetDetail from "./pages/WorksheetDetail";
 import FloatingChat from "./components/FloatingChat";
+import RouteSeo from "./components/RouteSeo";
+
+const IGCSESubjects = lazy(() => import("./pages/IGCSESubjects"));
+const IGCSESubjectDetail = lazy(() => import("./pages/IGCSESubjectDetail"));
+const IALSubjects = lazy(() => import("./pages/IALSubjects"));
+const IALSubjectDetail = lazy(() => import("./pages/IALSubjectDetail"));
+const IGCSEPastPapers = lazy(() => import("./pages/IGCSEPastPapers"));
+const IGCSEModularPastPapers = lazy(() => import("./pages/IGCSEModularPastPapers"));
+const IGCSEPastPaperDetail = lazy(() => import("./pages/IGCSEPastPaperDetail"));
+const IALPastPapers = lazy(() => import("./pages/IALPastPapers"));
+const IALPastPaperDetail = lazy(() => import("./pages/IALPastPaperDetail"));
+const Pricing = lazy(() => import("./pages/Pricing"));
+const BuyCourses = lazy(() => import("./pages/BuyCourses"));
+const Blog = lazy(() => import("./pages/Blog"));
+const BlogPost = lazy(() => import("./pages/BlogPost"));
+const NotFound = lazy(() => import("./pages/NotFound"));
+const PaperOptions = lazy(() => import("./pages/PaperOptions"));
+const SubjectResources = lazy(() => import("./pages/SubjectResources"));
+const IALResourceUnits = lazy(() => import("./pages/IALResourceUnits"));
+const IALUnitResources = lazy(() => import("./pages/IALUnitResources"));
+const Cheatsheets = lazy(() => import("./pages/Cheatsheets"));
+const CheatsheetSubjects = lazy(() => import("./pages/CheatsheetSubjects"));
+const WorksheetUnits = lazy(() => import("./pages/WorksheetUnits"));
+const WorksheetDetail = lazy(() => import("./pages/WorksheetDetail"));
 
 const queryClient = new QueryClient();
 
@@ -38,6 +41,9 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <ScrollToTop />
+        <RouteSeo />
+        {/* Pages load on demand, so the first visit downloads less */}
+        <Suspense fallback={<div className="min-h-screen bg-background" />}>
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/buy-courses" element={<BuyCourses />} />
@@ -64,6 +70,7 @@ const App = () => (
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
+        </Suspense>
         <FloatingChat />
       </BrowserRouter>
     </TooltipProvider>
