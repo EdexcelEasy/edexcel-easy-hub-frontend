@@ -1,11 +1,12 @@
 import { motion } from "framer-motion";
-import { ArrowLeft, Asterisk } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import NotFound from "./NotFound";
-import { getPaidWorksheet } from "@/data/paidWorksheets";
+import WorksheetCover from "@/components/WorksheetCover";
+import { getPaidWorksheet, whatsappBuyUrl } from "@/data/paidWorksheets";
 
 const PaidWorksheetDetail = () => {
   const { curriculum, subject, unit, slug } = useParams<{
@@ -54,7 +55,7 @@ const PaidWorksheetDetail = () => {
                   {ws.intro}
                 </p>
                 <a
-                  href={ws.buyUrl}
+                  href={whatsappBuyUrl(ws.buyMessage)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center rounded-xl bg-[#FACC15] px-10 py-4 font-heading font-bold text-lg text-[#1E293B] shadow-[0_10px_30px_rgba(0,0,0,0.25)] hover:bg-[#FDE047] hover:-translate-y-0.5 transition-all"
@@ -69,18 +70,10 @@ const PaidWorksheetDetail = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.15 }}
-                className="mx-auto w-full max-w-[320px] aspect-[3/4] rounded-2xl border border-white/30 bg-gradient-to-br from-[#2F4FB0] via-[#3F68C8] to-[#5B8DE0] p-7 flex flex-col shadow-[0_20px_50px_rgba(0,0,0,0.35)]"
+                className="mx-auto w-full max-w-[320px]"
                 aria-hidden="true"
               >
-                <p className="font-heading font-extrabold text-2xl leading-tight">
-                  {ws.headingLine1}
-                  <br />
-                  <span className="text-[#BFDBFE]">{ws.headingHighlight}</span>
-                  <br />
-                  {ws.headingRest}
-                </p>
-                <Asterisk className="w-16 h-16 mt-10 text-[#DBEAFE]" strokeWidth={3} />
-                <p className="mt-auto text-sm font-semibold">{ws.coverFacts}</p>
+                <WorksheetCover ws={ws} />
               </motion.div>
             </div>
           </div>
