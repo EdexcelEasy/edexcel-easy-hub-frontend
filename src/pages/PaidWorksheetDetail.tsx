@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import NotFound from "./NotFound";
-import { getPaidWorksheet } from "@/data/paidWorksheets";
+import { getPaidWorksheet, whatsappBuyUrl } from "@/data/paidWorksheets";
 
 const PaidWorksheetDetail = () => {
   const { curriculum, subject, unit, slug } = useParams<{
@@ -54,7 +54,7 @@ const PaidWorksheetDetail = () => {
                   {ws.intro}
                 </p>
                 <a
-                  href={ws.buyUrl}
+                  href={whatsappBuyUrl(ws.buyMessage)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center rounded-xl bg-[#FACC15] px-10 py-4 font-heading font-bold text-lg text-[#1E293B] shadow-[0_10px_30px_rgba(0,0,0,0.25)] hover:bg-[#FDE047] hover:-translate-y-0.5 transition-all"

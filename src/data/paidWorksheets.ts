@@ -25,12 +25,16 @@ export interface PaidWorksheet {
   /** Short line at the bottom of the cover card */
   coverFacts: string;
   whatYouGet: string[];
-  /** Where "Click to buy" goes */
-  buyUrl: string;
+  /** Ready message that opens in WhatsApp when "Click to buy" is pressed */
+  buyMessage: string;
 }
 
-/** The site's WhatsApp link, already used for the other paid worksheets and the pricing page. */
-export const WHATSAPP_BUY_URL = "https://wa.me/message/WK334XB54YYRL1";
+/** The site's WhatsApp number (same as the chat button, Buy Courses and Pricing pages), international format without + */
+export const WHATSAPP_NUMBER = "8801842900265";
+
+/** WhatsApp link that opens a chat with the site's number and a ready message. */
+export const whatsappBuyUrl = (message: string) =>
+  `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 
 export const paidWorksheets: Record<string, PaidWorksheet[]> = {
   "ial/physics/1": [
@@ -55,7 +59,7 @@ export const paidWorksheets: Record<string, PaidWorksheet[]> = {
         "Mark scheme points underneath each one",
         "Full video for all 24 question solutions",
       ],
-      buyUrl: WHATSAPP_BUY_URL,
+      buyMessage: "Hi, I want to buy the IAL Physics Unit 1 Asterisk Questions worksheet.",
     },
   ],
 };

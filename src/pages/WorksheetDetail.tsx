@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { getPaidWorksheets, WHATSAPP_BUY_URL } from "@/data/paidWorksheets";
+import { getPaidWorksheets, whatsappBuyUrl } from "@/data/paidWorksheets";
 
 const unitNamesMap: Record<string, Record<string, string>> = {
   physics: {
@@ -378,7 +378,11 @@ const WorksheetDetail = () => {
                 return (
                   <a
                     key={ws.title}
-                    href={WHATSAPP_BUY_URL}
+                    href={whatsappBuyUrl(
+                      `Hi, I want to buy the ${curriculumLabel} ${subjectName} ${
+                        curriculum !== "ial" && subject?.startsWith("mathematics") ? "Chapter" : "Unit"
+                      } ${unit} ${ws.title}.`,
+                    )}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
