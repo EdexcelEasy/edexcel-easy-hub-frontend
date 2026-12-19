@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { getPaidWorksheets, WHATSAPP_BUY_URL } from "@/data/paidWorksheets";
 
 const unitNamesMap: Record<string, Record<string, string>> = {
   physics: {
@@ -218,7 +219,7 @@ const worksheetFreeLinks: Record<string, string> = {
   "ial/information-technology/4": "",
 };
 
-const worksheets = [
+const defaultWorksheets: { title: string; description: string; isFree: boolean; pageUrl?: string }[] = [
   {
     title: "Worksheet 1",
     description: "Contains questions from Jun 2019 – Nov 2020 Paper 1",
@@ -242,6 +243,20 @@ const WorksheetDetail = () => {
     subject: string;
     unit: string;
   }>();
+
+  // A unit can have its own paid worksheet that takes the place of a numbered card
+  // and opens its own page (see src/data/paidWorksheets.ts)
+  const unitPaidWorksheets = getPaidWorksheets(curriculum, subject, unit);
+  const worksheets = defaultWorksheets.map((ws, i) => {
+    const paid = unitPaidWorksheets.find((p) => p.worksheetNumber === i + 1);
+    if (!paid) return ws;
+    return {
+      title: paid.cardTitle,
+      description: paid.cardDescription,
+      isFree: false,
+      pageUrl: `/worksheets/${curriculum}/${subject}/unit/${unit}/${paid.slug}`,
+    };
+  });
 
   // Get free worksheet 1 link from the hardcoded map
   const getLink = (worksheetNumber: number) => {
@@ -351,11 +366,19 @@ const WorksheetDetail = () => {
               const worksheetNumber = index + 1;
               const freeLink = ws.isFree ? getLink(worksheetNumber) : "";
 
+              if (ws.pageUrl) {
+                return (
+                  <Link key={ws.title} to={ws.pageUrl}>
+                    {cardContent}
+                  </Link>
+                );
+              }
+
               if (!ws.isFree) {
                 return (
                   <a
                     key={ws.title}
-                    href="https://wa.me/message/WK334XB54YYRL1"
+                    href={WHATSAPP_BUY_URL}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
