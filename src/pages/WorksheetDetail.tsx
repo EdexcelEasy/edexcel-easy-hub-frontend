@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { getPaidWorksheets, whatsappBuyUrl } from "@/data/paidWorksheets";
+import WorksheetCover from "@/components/WorksheetCover";
 
 const unitNamesMap: Record<string, Record<string, string>> = {
   physics: {
@@ -219,7 +220,7 @@ const worksheetFreeLinks: Record<string, string> = {
   "ial/information-technology/4": "",
 };
 
-const defaultWorksheets: { title: string; description: string; isFree: boolean; pageUrl?: string }[] = [
+const defaultWorksheets: { title: string; description: string; isFree: boolean }[] = [
   {
     title: "Worksheet 1",
     description: "Contains questions from Jun 2019 – Nov 2020 Paper 1",
@@ -244,19 +245,13 @@ const WorksheetDetail = () => {
     unit: string;
   }>();
 
-  // A unit can have its own paid worksheet that takes the place of a numbered card
-  // and opens its own page (see src/data/paidWorksheets.ts)
+  // A unit can have its own paid worksheets (src/data/paidWorksheets.ts). Each one is shown in
+  // its own section below the list, and can take the place of a numbered worksheet card.
   const unitPaidWorksheets = getPaidWorksheets(curriculum, subject, unit);
-  const worksheets = defaultWorksheets.map((ws, i) => {
-    const paid = unitPaidWorksheets.find((p) => p.worksheetNumber === i + 1);
-    if (!paid) return ws;
-    return {
-      title: paid.cardTitle,
-      description: paid.cardDescription,
-      isFree: false,
-      pageUrl: `/worksheets/${curriculum}/${subject}/unit/${unit}/${paid.slug}`,
-    };
-  });
+  const hiddenNumbers = unitPaidWorksheets.map((p) => p.replacesWorksheet).filter(Boolean);
+  const worksheets = defaultWorksheets
+    .map((ws, i) => ({ ...ws, number: i + 1 }))
+    .filter((ws) => !hiddenNumbers.includes(ws.number));
 
   // Get free worksheet 1 link from the hardcoded map
   const getLink = (worksheetNumber: number) => {
@@ -313,7 +308,11 @@ const WorksheetDetail = () => {
             </p>
           </motion.div>
 
-          <div className="max-w-3xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-6">
+          <div
+            className={`mx-auto grid grid-cols-1 gap-6 ${
+              worksheets.length === 2 ? "max-w-2xl sm:grid-cols-2" : "max-w-3xl sm:grid-cols-3"
+            }`}
+          >
             {worksheets.map((ws, index) => {
               const cardContent = (
                 <motion.div
@@ -363,16 +362,7 @@ const WorksheetDetail = () => {
                 </motion.div>
               );
 
-              const worksheetNumber = index + 1;
-              const freeLink = ws.isFree ? getLink(worksheetNumber) : "";
-
-              if (ws.pageUrl) {
-                return (
-                  <Link key={ws.title} to={ws.pageUrl}>
-                    {cardContent}
-                  </Link>
-                );
-              }
+              const freeLink = ws.isFree ? getLink(ws.number) : "";
 
               if (!ws.isFree) {
                 return (
@@ -407,6 +397,30 @@ const WorksheetDetail = () => {
               return <div key={ws.title} className="opacity-60 cursor-not-allowed">{cardContent}</div>;
             })}
           </div>
+
+          {unitPaidWorksheets.length > 0 && (
+            <section className="max-w-3xl mx-auto mt-12 rounded-2xl bg-white border border-[#1E3A8A]/15 shadow-sm p-6 sm:p-8">
+              <div className="flex flex-wrap justify-center gap-6">
+                {unitPaidWorksheets.map((paid, i) => (
+                  <motion.div
+                    key={paid.slug}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.4, delay: 0.3 + i * 0.1 }}
+                    className="w-full max-w-[240px]"
+                  >
+                    <Link
+                      to={`/worksheets/${curriculum}/${subject}/unit/${unit}/${paid.slug}`}
+                      aria-label={`${paid.headingLine1} ${paid.headingHighlight} ${paid.headingRest}`}
+                      className="block rounded-2xl transition-transform hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#FACC15]"
+                    >
+                      <WorksheetCover ws={paid} size="sm" showPaid />
+                    </Link>
+                  </motion.div>
+                ))}
+              </div>
+            </section>
+          )}
         </div>
       </main>
       <Footer />
