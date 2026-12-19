@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowLeft, ChevronRight, Download } from "lucide-react";
+import { ArrowLeft, ArrowRight, ChevronRight, Download } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import Navbar from "@/components/Navbar";
@@ -565,26 +565,36 @@ const IALSubjectDetail = () => {
 
           {/* Resource Cards */}
           <div className="max-w-3xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
-            <Link to={`/resources/ial/${subject}/units`}>
+            <Link
+              to={`/resources/ial/${subject}/units`}
+              aria-label={`Open IAL ${subjectData.name} resources`}
+              className="group block rounded-xl focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#FACC15]"
+            >
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.2 }}
-                className="bg-[#1E3A8A] rounded-xl p-5 cursor-pointer hover:bg-[#1E3A8A]/90 transition-colors"
+                className="h-full bg-[#1E3A8A] rounded-xl p-5 border-2 border-[#FACC15] cursor-pointer shadow-[0_6px_0_#FACC15] group-hover:-translate-y-0.5 group-hover:shadow-[0_8px_0_#FACC15] group-active:translate-y-1 group-active:shadow-[0_2px_0_#FACC15] transition-all flex items-center justify-between gap-4"
               >
-                <h4 className="font-heading font-bold text-white text-base md:text-lg">
-                  Available Resources
-                </h4>
-                <p className="text-white/80 text-sm mt-1">
-                  Notes, videos, worksheets, formula booklet & cheatsheet
-                </p>
+                <div>
+                  <h4 className="font-heading font-bold text-white text-base md:text-lg">
+                    Available Resources
+                  </h4>
+                  <p className="text-white/80 text-sm mt-1">
+                    Notes, videos, worksheets, formula booklet & cheatsheet
+                  </p>
+                </div>
+                <span className="shrink-0 inline-flex items-center gap-1.5 rounded-lg bg-[#FACC15] px-3 py-2 text-sm font-bold text-[#1E3A8A] group-hover:bg-[#FDE047] transition-colors">
+                  Open
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                </span>
               </motion.div>
             </Link>
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.3 }}
-              className="bg-[#1E3A8A] rounded-xl p-5 cursor-pointer hover:bg-[#1E3A8A]/90 transition-colors"
+              className="bg-[#1E3A8A] rounded-xl p-5"
             >
               <h4 className="font-heading font-bold text-white text-base md:text-lg">
                 Quick Stats

@@ -31,6 +31,7 @@ const Cheatsheets = lazy(() => import("./pages/Cheatsheets"));
 const CheatsheetSubjects = lazy(() => import("./pages/CheatsheetSubjects"));
 const WorksheetUnits = lazy(() => import("./pages/WorksheetUnits"));
 const WorksheetDetail = lazy(() => import("./pages/WorksheetDetail"));
+const PaidWorksheetDetail = lazy(() => import("./pages/PaidWorksheetDetail"));
 
 const queryClient = new QueryClient();
 
@@ -66,6 +67,7 @@ const App = () => (
           <Route path="/resources/ial/:subject/unit/:unit" element={<IALUnitResources />} />
           <Route path="/worksheets/:curriculum/:subject" element={<WorksheetUnits />} />
           <Route path="/worksheets/:curriculum/:subject/unit/:unit" element={<WorksheetDetail />} />
+          <Route path="/worksheets/:curriculum/:subject/unit/:unit/:slug" element={<PaidWorksheetDetail />} />
           <Route path="/:curriculum/:subject/:paper/:year" element={<PaperOptions />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />

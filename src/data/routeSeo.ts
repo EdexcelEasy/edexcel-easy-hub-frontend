@@ -7,6 +7,7 @@ import { breadcrumbJsonLd, SITE_NAME, SITE_URL, type Crumb, type SeoOptions } fr
 import { getSubjectSeo, subjectSlugs } from "./subjectSeo";
 import { blogPosts } from "./blogPosts";
 import { getPearsonPaperLinks } from "./pearsonPapers";
+import { getPaidWorksheet, getPaidWorksheetPaths } from "./paidWorksheets";
 import {
   getIalUnits,
   getIalYears,
@@ -422,6 +423,18 @@ export const getRouteSeo = (rawPath: string): SeoOptions => {
     }
   }
 
+  // Paid worksheet product pages, e.g. /worksheets/ial/physics/unit/1/asterisk-questions
+  if (a === "worksheets" && parts.length === 6 && parts[3] === "unit") {
+    const ws = getPaidWorksheet(b, c, e, parts[5]);
+    if (!ws) return notFound(path);
+    return {
+      title: `${ws.seoTitle} | ${SITE_NAME}`,
+      description: ws.intro,
+      path,
+      image: `${SITE_URL}${ws.ogImage}`,
+    };
+  }
+
   // Study resources and worksheets: titles only, these pages are not in the sitemap
   if ((a === "resources" || a === "worksheets") && isCurriculum(b) && c) {
     const name = subjectName(b, c);
@@ -460,6 +473,7 @@ export const getPrerenderPaths = (): string[] => [
   ...blogPosts.map((p) => `/blog/${p.slug}`),
   "/buy-courses",
   "/pricing",
+  ...getPaidWorksheetPaths(),
 ];
 
 /** Every past paper page that has at least one public Pearson file. */
