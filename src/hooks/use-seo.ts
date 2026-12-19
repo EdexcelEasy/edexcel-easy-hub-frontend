@@ -1,18 +1,8 @@
 import { useEffect } from "react";
+import { DEFAULT_IMAGE, SITE_NAME, SITE_URL, type SeoOptions } from "@/lib/seo-config";
 
-export const SITE_URL = "https://edexceleasy.org";
-export const SITE_NAME = "Edexcel Easy";
-
-export interface SeoOptions {
-  title: string;
-  description: string;
-  /** Path on this site, e.g. /igcse/physics */
-  path: string;
-  keywords?: string[];
-  image?: string;
-  /** Structured data (JSON-LD) objects for this page */
-  jsonLd?: Record<string, unknown>[];
-}
+export { SITE_NAME, SITE_URL };
+export type { SeoOptions };
 
 const setMeta = (attr: "name" | "property", key: string, content: string) => {
   let el = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
@@ -56,7 +46,7 @@ export const useSeo = (options: SeoOptions | null) => {
   useEffect(() => {
     if (!options) return;
     const url = `${SITE_URL}${options.path}`;
-    const image = options.image || `${SITE_URL}/logo.png`;
+    const image = options.image || DEFAULT_IMAGE;
     const previousTitle = document.title;
     document.title = options.title;
 
@@ -65,7 +55,7 @@ export const useSeo = (options: SeoOptions | null) => {
       setMeta("name", "description", options.description),
       setMeta("property", "og:title", options.title),
       setMeta("property", "og:description", options.description),
-      setMeta("property", "og:type", "website"),
+      setMeta("property", "og:type", options.type || "website"),
       setMeta("property", "og:url", url),
       setMeta("property", "og:site_name", SITE_NAME),
       setMeta("property", "og:image", image),
@@ -74,10 +64,13 @@ export const useSeo = (options: SeoOptions | null) => {
       setMeta("name", "twitter:description", options.description),
       setMeta("name", "twitter:image", image),
     ];
+    cleanups.push(setMeta("name", "robots", options.noindex ? "noindex, follow" : "index, follow, max-image-preview:large"));
     if (options.keywords?.length) {
       cleanups.push(setMeta("name", "keywords", options.keywords.join(", ")));
     }
 
+    // Drop page data written into the HTML at build time (or left by the last page) before adding this page's
+    document.head.querySelectorAll('script[data-seo="page"]').forEach((el) => el.remove());
     const scripts = (options.jsonLd || []).map((data) => {
       const script = document.createElement("script");
       script.type = "application/ld+json";

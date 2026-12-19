@@ -5,55 +5,7 @@ import { Button } from "@/components/ui/button";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { getPearsonPaperLinks } from "@/data/pearsonPapers";
-
-const igcseSubjectNames: Record<string, string> = {
-  physics: "Physics",
-  chemistry: "Chemistry",
-  "mathematics-b": "Mathematics B",
-  "mathematics-a": "Mathematics A",
-  "further-pure-mathematics": "Further Pure Mathematics",
-  biology: "Biology",
-  "human-biology": "Human Biology",
-  ict: "ICT",
-  "computer-science": "Computer Science",
-};
-
-const ialSubjectNames: Record<string, string> = {
-  physics: "Physics",
-  mathematics: "Mathematics",
-  biology: "Biology",
-  "information-technology": "Information Technology",
-};
-
-// Map year strings to folder names, e.g. "2024 - June R" -> "2024-jun-r", "2025 - Nov" -> "2025-nov", "October 2025" -> "2025-oct"
-const getYearFolder = (year: string): string | undefined => {
-  const normalized = year.toLowerCase().trim();
-  const yearMatch = normalized.match(/\b(20\d{2})\b/);
-  const monthMatch = normalized.match(/\b(jan|jun|oct|nov)/);
-  if (!yearMatch || !monthMatch) return undefined;
-  const isRPaper = /\br$/.test(normalized);
-  return `${yearMatch[1]}-${monthMatch[1]}${isRPaper ? "-r" : ""}`;
-};
-
-// Map paper names to file prefixes
-const getPaperPrefix = (paper: string, curriculum = ""): string => {
-  const normalized = paper.toLowerCase().trim();
-  if (curriculum === "ial") {
-    // IAL units: "Unit 1" -> unit1, Maths "P1" -> p1, "M1" -> m1, "S1" -> s1
-    const unit = normalized.match(/^unit\s*(\d)$/);
-    if (unit) return `unit${unit[1]}`;
-    if (/^[pms]\d$/.test(normalized)) return normalized;
-    return "";
-  }
-  if (normalized.includes("paper 1") || normalized.includes("p1") || normalized === "unit 1") {
-    return "paper1";
-  }
-  if (normalized.includes("paper 2") || normalized.includes("p2") || normalized === "unit 2") {
-    return "paper2";
-  }
-  // Add more mappings for other papers/units
-  return "";
-};
+import { formatSeries, getPaperPrefix, getYearFolder, ialSubjectNames, igcseSubjectNames } from "@/data/pastPaperSeries";
 
 // External URLs for papers (when not stored locally)
 // Check if a paper has available PDFs
@@ -163,7 +115,10 @@ const PaperOptions = () => {
               {decodedPaper}{" "}
               <span className="inline-block px-3 py-1 border-2 border-[#FACC15] rounded-lg">{decodedYear}</span>
             </h1>
-            <p className="text-muted-foreground max-w-2xl mx-auto text-base md:text-lg">Choose the document you want to download.</p>
+            <p className="text-muted-foreground max-w-2xl mx-auto text-base md:text-lg">
+              Edexcel {curriculumLabel} {subjectName} {decodedPaper}, {formatSeries(decodedYear)}: question paper and mark scheme.
+              Choose the document you want to download.
+            </p>
             {(paths.qp || paths.ms) && (paths.qp || paths.ms || "").startsWith("https://qualifications.pearson.com") && (
               <p className="text-muted-foreground text-sm mt-2">Files open on Pearson's official website.</p>
             )}

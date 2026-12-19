@@ -1,4 +1,4 @@
-import { SITE_NAME, SITE_URL, type SeoOptions } from "@/hooks/use-seo";
+import { SITE_NAME, SITE_URL, type SeoOptions } from "../lib/seo-config";
 
 type Curriculum = "igcse" | "ial";
 
