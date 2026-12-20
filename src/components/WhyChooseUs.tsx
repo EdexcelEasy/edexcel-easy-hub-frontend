@@ -13,7 +13,7 @@ const features = [
     icon: FileText,
     title: "Past Papers",
     description: "Get all the Past Papers & Mark Schemes all in one place.",
-    link: "#past-papers",
+    link: "/igcse-past-papers",
   },
   {
     icon: Zap,

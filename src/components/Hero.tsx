@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { ArrowRight, Star, Users, Award } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
 
 const Hero = () => {
   return (
@@ -54,20 +55,20 @@ const Hero = () => {
                 size="lg"
                 className="group bg-background border-2 border-primary text-primary hover:bg-[#FACC15] hover:text-primary transition-all"
               >
-                <a href="#subjects">
+                <Link to="/igcse-subjects">
                   Subjects available
                   <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
-                </a>
+                </Link>
               </Button>
               <Button
                 asChild
                 size="lg"
                 className="group bg-background border-2 border-primary text-primary hover:bg-[#FACC15] hover:text-primary transition-all"
               >
-                <a href="#past-papers">
+                <Link to="/igcse-past-papers">
                   Past Papers
                   <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
-                </a>
+                </Link>
               </Button>
             </div>
 
