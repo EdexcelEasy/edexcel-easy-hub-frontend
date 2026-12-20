@@ -19,6 +19,8 @@ const IGCSEPastPaperDetail = lazy(() => import("./pages/IGCSEPastPaperDetail"));
 const IALPastPapers = lazy(() => import("./pages/IALPastPapers"));
 const IALPastPaperDetail = lazy(() => import("./pages/IALPastPaperDetail"));
 const Pricing = lazy(() => import("./pages/Pricing"));
+const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
+const TermsAndConditions = lazy(() => import("./pages/TermsAndConditions"));
 const BuyCourses = lazy(() => import("./pages/BuyCourses"));
 const Blog = lazy(() => import("./pages/Blog"));
 const BlogPost = lazy(() => import("./pages/BlogPost"));
@@ -60,6 +62,8 @@ const App = () => (
           <Route path="/cheatsheets" element={<Cheatsheets />} />
           <Route path="/cheatsheets/:category" element={<CheatsheetSubjects />} />
           <Route path="/pricing" element={<Pricing />} />
+          <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+          <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
           <Route path="/blog" element={<Blog />} />
           <Route path="/blog/:slug" element={<BlogPost />} />
           <Route path="/resources/:curriculum/:subject" element={<SubjectResources />} />
