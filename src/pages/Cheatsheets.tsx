@@ -73,7 +73,7 @@ const Cheatsheets = () => {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-5xl mx-auto">
             {cheatsheetCategories.map((category, index) => {
               const card = (
-                <div className="group relative rounded-2xl border border-border bg-card p-6 text-center hover:shadow-lg hover:border-[#1E3A8A]/40 transition-all duration-300 cursor-pointer">
+                <div className="group relative rounded-2xl border border-border bg-card p-6 text-center hover:shadow-lg hover:border-brand/40 transition-all duration-300 cursor-pointer">
                   <div className="absolute top-3 right-3 w-7 h-7 rounded-full bg-[#FACC15]/20 flex items-center justify-center">
                     <Lock className="w-3.5 h-3.5 text-[#FACC15]" />
                   </div>
@@ -83,7 +83,7 @@ const Cheatsheets = () => {
                   <h2 className="font-heading text-lg font-bold text-foreground mb-2">
                     {category.title}
                   </h2>
-                  <span className="inline-block text-xs font-bold bg-[#FACC15]/20 text-[#1E3A8A] px-3 py-1 rounded-full border border-[#FACC15]/40">
+                  <span className="inline-block text-xs font-bold bg-[#FACC15]/20 text-brand px-3 py-1 rounded-full border border-[#FACC15]/40">
                     Paid Only
                   </span>
                 </div>

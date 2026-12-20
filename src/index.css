@@ -21,6 +21,10 @@ body {
   }
 }
 
+html {
+  color-scheme: light;
+}
+
 /* Outlined/Hollow text effect */
 .stroke-text {
   -webkit-text-stroke: 2px hsl(222, 72%, 33%);
@@ -33,6 +37,10 @@ body {
     -webkit-text-stroke: 3px hsl(222, 72%, 33%);
     text-stroke: 3px hsl(222, 72%, 33%);
   }
+}
+
+.dark .stroke-text {
+  -webkit-text-stroke-color: hsl(var(--brand));
 }
 
 /* Edexcel Easy Design System */
@@ -63,6 +71,10 @@ body {
     --highlight: 48 96% 53%;
     --highlight-foreground: 222 72% 20%;
 
+    /* Brand navy #1E3A8A: text/borders, and filled panels */
+    --brand: 224 64% 33%;
+    --brand-solid: 224 64% 33%;
+
     --destructive: 0 84% 60%;
     --destructive-foreground: 210 40% 98%;
 
@@ -88,23 +100,25 @@ body {
   }
 
   .dark {
-    --background: 222 72% 8%;
-    --foreground: 210 40% 98%;
+    color-scheme: dark;
 
-    --card: 222 72% 12%;
-    --card-foreground: 210 40% 98%;
+    --background: 224 45% 7%;
+    --foreground: 210 40% 96%;
 
-    --popover: 222 72% 12%;
-    --popover-foreground: 210 40% 98%;
+    --card: 224 40% 11%;
+    --card-foreground: 210 40% 96%;
 
-    --primary: 48 96% 53%;
-    --primary-foreground: 222 72% 20%;
+    --popover: 224 40% 11%;
+    --popover-foreground: 210 40% 96%;
 
-    --secondary: 222 50% 20%;
-    --secondary-foreground: 210 40% 98%;
+    --primary: 213 94% 68%;
+    --primary-foreground: 224 64% 12%;
 
-    --muted: 222 50% 18%;
-    --muted-foreground: 215 20% 65%;
+    --secondary: 224 35% 17%;
+    --secondary-foreground: 210 40% 96%;
+
+    --muted: 224 35% 15%;
+    --muted-foreground: 215 25% 72%;
 
     --accent: 48 96% 53%;
     --accent-foreground: 222 72% 20%;
@@ -112,21 +126,34 @@ body {
     --highlight: 48 96% 53%;
     --highlight-foreground: 222 72% 20%;
 
-    --destructive: 0 63% 31%;
+    /* Navy text would vanish on a dark page, so it turns light blue; filled navy stays navy */
+    --brand: 213 94% 75%;
+    --brand-solid: 224 64% 40%;
+
+    --destructive: 0 72% 51%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 222 50% 20%;
-    --input: 222 50% 20%;
-    --ring: 48 96% 53%;
+    --border: 224 30% 22%;
+    --input: 224 30% 22%;
+    --ring: 213 94% 68%;
 
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-background: 224 40% 11%;
+    --sidebar-foreground: 210 40% 96%;
+    --sidebar-primary: 213 94% 68%;
+    --sidebar-primary-foreground: 224 64% 12%;
+    --sidebar-accent: 224 35% 17%;
+    --sidebar-accent-foreground: 210 40% 96%;
+    --sidebar-border: 224 30% 22%;
+    --sidebar-ring: 213 94% 68%;
+
+    --gradient-primary: linear-gradient(135deg, hsl(224, 64%, 33%) 0%, hsl(224, 64%, 45%) 100%);
+    --gradient-hero: linear-gradient(180deg, hsl(224, 45%, 7%) 0%, hsl(224, 40%, 11%) 100%);
+  }
+
+  /* Panels that stay navy in both themes (footer, testimonials) */
+  .dark .navy-surface {
+    --primary: 224 64% 22%;
+    --primary-foreground: 210 40% 98%;
   }
 }
 

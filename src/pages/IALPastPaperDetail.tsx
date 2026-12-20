@@ -42,7 +42,7 @@ const IALPastPaperDetail = () => {
             <span className="inline-block px-4 py-1 rounded-full bg-primary/10 text-primary font-medium text-sm mb-4">
               IAL Past Papers
             </span>
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-[#1E3A8A] mb-4">
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-brand mb-4">
               {subjectName} Past{" "}
               <span className="inline-block px-3 py-1 border-2 border-[#FACC15] rounded-lg">
                 Papers
@@ -74,20 +74,20 @@ const IALPastPaperDetail = () => {
                   onClick={() => toggleUnit(unit.id)}
                   className={`bg-card rounded-xl border-2 overflow-hidden transition-all cursor-pointer ${
                     expandedUnit === unit.id
-                      ? "border-[#1E3A8A] shadow-[0_8px_30px_rgba(250,204,21,0.3)]"
-                      : "border-border hover:border-[#1E3A8A]"
+                      ? "border-brand shadow-[0_8px_30px_rgba(250,204,21,0.3)]"
+                      : "border-border hover:border-brand"
                   }`}
                 >
                   {/* Unit Header */}
                   <div className="flex items-center gap-3 sm:gap-4 p-4">
-                    <div className="w-10 h-10 sm:w-12 sm:h-12 shrink-0 rounded-lg bg-[#1E3A8A]/10 flex items-center justify-center">
-                      <FileText className="w-6 h-6 text-[#1E3A8A]" />
+                    <div className="w-10 h-10 sm:w-12 sm:h-12 shrink-0 rounded-lg bg-brand/10 flex items-center justify-center">
+                      <FileText className="w-6 h-6 text-brand" />
                     </div>
-                    <h3 className="font-heading font-bold text-lg sm:text-xl text-[#1E3A8A] flex-1 min-w-0">
+                    <h3 className="font-heading font-bold text-lg sm:text-xl text-brand flex-1 min-w-0">
                       {unit.name}
                     </h3>
                     <ChevronDown
-                      className={`w-5 h-5 shrink-0 text-[#1E3A8A] transition-transform ${
+                      className={`w-5 h-5 shrink-0 text-brand transition-transform ${
                         expandedUnit === unit.id ? "rotate-180" : ""
                       }`}
                     />
@@ -109,11 +109,11 @@ const IALPastPaperDetail = () => {
                               key={`${unit.id}-${yearIndex}`}
                               to={`/ial/${subject}/${unit.name}/${encodeURIComponent(year)}`}
                             >
-                              <div className="flex items-center gap-3 p-3 rounded-lg border border-border hover:border-[#1E3A8A] hover:bg-muted/30 transition-all cursor-pointer group">
+                              <div className="flex items-center gap-3 p-3 rounded-lg border border-border hover:border-brand hover:bg-muted/30 transition-all cursor-pointer group">
                                 <span className="text-muted-foreground text-sm w-6">
                                   {yearIndex + 1}.
                                 </span>
-                                <span className="font-medium text-foreground group-hover:text-[#1E3A8A] transition-colors">
+                                <span className="font-medium text-foreground group-hover:text-brand transition-colors">
                                   {year}
                                 </span>
                               </div>

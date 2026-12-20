@@ -765,7 +765,7 @@ const IGCSESubjectDetail = () => {
         <Navbar />
         <main className="pt-24 pb-20">
           <div className="container mx-auto px-4 text-center">
-            <h1 className="text-2xl font-heading font-bold text-[#1E3A8A]">Subject not found</h1>
+            <h1 className="text-2xl font-heading font-bold text-brand">Subject not found</h1>
             <Button asChild variant="outline" className="mt-4">
               <Link to="/igcse-subjects">
                 <ArrowLeft className="w-4 h-4 mr-2" />
@@ -803,7 +803,7 @@ const IGCSESubjectDetail = () => {
             <span className="inline-block px-4 py-1 rounded-full bg-primary/10 text-primary font-medium text-sm mb-4">
               IGCSE {subjectData.name}
             </span>
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-[#1E3A8A] mb-4">
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-brand mb-4">
               {subjectData.name}{" "}
               <span className="inline-block px-3 py-1 border-2 border-[#FACC15] rounded-lg">
                 Specification
@@ -821,7 +821,7 @@ const IGCSESubjectDetail = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.2 }}
-                className="bg-[#1E3A8A] rounded-xl p-5 cursor-pointer hover:bg-[#1E3A8A]/90 transition-colors"
+                className="bg-brand-solid rounded-xl p-5 cursor-pointer hover:bg-brand-solid/90 transition-colors"
               >
                 <h4 className="font-heading font-bold text-white text-base md:text-lg">
                   Available Resources
@@ -835,7 +835,7 @@ const IGCSESubjectDetail = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.3 }}
-              className="bg-[#1E3A8A] rounded-xl p-5 cursor-pointer hover:bg-[#1E3A8A]/90 transition-colors"
+              className="bg-brand-solid rounded-xl p-5 cursor-pointer hover:bg-brand-solid/90 transition-colors"
             >
               <h4 className="font-heading font-bold text-white text-base md:text-lg">
                 Quick Stats
@@ -857,9 +857,9 @@ const IGCSESubjectDetail = () => {
               transition={{ duration: 0.5, delay: 0.35 }}
               className="max-w-3xl mx-auto mb-8 block"
             >
-              <div className="bg-card rounded-xl border-2 border-[#FACC15] p-4 sm:p-5 flex items-center justify-between gap-4 hover:shadow-[0_8px_30px_rgba(250,204,21,0.3)] hover:border-[#1E3A8A] transition-all cursor-pointer group">
+              <div className="bg-card rounded-xl border-2 border-[#FACC15] p-4 sm:p-5 flex items-center justify-between gap-4 hover:shadow-[0_8px_30px_rgba(250,204,21,0.3)] hover:border-brand transition-all cursor-pointer group">
                 <div>
-                  <h4 className="font-heading font-bold text-[#1E3A8A] text-base md:text-lg">
+                  <h4 className="font-heading font-bold text-brand text-base md:text-lg">
                     Download the Official Pearson Specification
                   </h4>
                   <p className="text-muted-foreground text-sm mt-1">
@@ -867,7 +867,7 @@ const IGCSESubjectDetail = () => {
                   </p>
                 </div>
                 <div className="w-12 h-12 shrink-0 rounded-lg bg-[#FACC15]/20 flex items-center justify-center group-hover:bg-[#FACC15] transition-colors">
-                  <Download className="w-6 h-6 text-[#1E3A8A]" />
+                  <Download className="w-6 h-6 text-brand" />
                 </div>
               </div>
             </motion.a>
@@ -881,17 +881,17 @@ const IGCSESubjectDetail = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: index * 0.1 + 0.4 }}
-                className="bg-card rounded-xl border-2 border-[#1E3A8A] overflow-hidden hover:shadow-[0_8px_30px_rgba(250,204,21,0.3)] transition-all"
+                className="bg-card rounded-xl border-2 border-brand overflow-hidden hover:shadow-[0_8px_30px_rgba(250,204,21,0.3)] transition-all"
               >
-                <div className="bg-[#1E3A8A]/5 px-4 sm:px-6 py-4 border-b border-[#1E3A8A]">
-                  <h2 className="font-heading font-bold text-lg text-[#1E3A8A]">
+                <div className="bg-brand/5 px-4 sm:px-6 py-4 border-b border-brand">
+                  <h2 className="font-heading font-bold text-lg text-brand">
                     {unit.unit}
                   </h2>
                 </div>
                 <div className="p-4 sm:p-6">
                   <ul className="space-y-2">
                     {unit.topics.map((topic) => (
-                      <li key={topic} className="flex items-start gap-3 text-muted-foreground hover:text-[#1E3A8A] transition-colors cursor-pointer">
+                      <li key={topic} className="flex items-start gap-3 text-muted-foreground hover:text-brand transition-colors cursor-pointer">
                         <ChevronRight className="w-4 h-4 mt-1 shrink-0 text-[#FACC15]" />
                         <span>{topic}</span>
                       </li>

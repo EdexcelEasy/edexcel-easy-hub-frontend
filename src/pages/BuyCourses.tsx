@@ -63,7 +63,7 @@ const BuyCourses = () => {
             <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary font-semibold text-xs uppercase tracking-wider mb-4 border border-primary/20">
               Premium Courses
             </span>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-heading font-extrabold text-[#1E3A8A] mb-6 tracking-tight leading-none">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-heading font-extrabold text-brand mb-6 tracking-tight leading-none">
               Explore & Buy{" "}
               <span className="inline-block px-4 py-2 border-3 border-[#FACC15] bg-[#FACC15]/10 rounded-2xl shadow-inner">
                 Courses
@@ -82,15 +82,15 @@ const BuyCourses = () => {
               initial={{ opacity: 0, x: -30 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6, delay: 0.1 }}
-              className="bg-card/75 backdrop-blur-md border border-border/80 rounded-3xl p-6 md:p-8 flex flex-col justify-between hover:border-[#1E3A8A] hover:shadow-[0_20px_50px_rgba(30,58,138,0.15)] transition-all group"
+              className="bg-card/75 backdrop-blur-md border border-border/80 rounded-3xl p-6 md:p-8 flex flex-col justify-between hover:border-brand hover:shadow-[0_20px_50px_rgba(30,58,138,0.15)] transition-all group"
             >
               <div>
                 <div className="flex items-center gap-4 mb-6">
-                  <div className="w-12 h-12 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary group-hover:bg-[#1E3A8A] group-hover:text-white transition-all duration-300">
+                  <div className="w-12 h-12 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary group-hover:bg-brand-solid group-hover:text-white transition-all duration-300">
                     <GraduationCap className="w-6 h-6" />
                   </div>
                   <div>
-                    <h2 className="font-heading font-extrabold text-2xl md:text-3xl text-[#1E3A8A]">
+                    <h2 className="font-heading font-extrabold text-2xl md:text-3xl text-brand">
                       IGCSE Courses
                     </h2>
                     <p className="text-xs text-muted-foreground mt-0.5">Aged 14-16 Syllabus prep</p>
@@ -114,7 +114,7 @@ const BuyCourses = () => {
                         href={getWhatsAppLink("IGCSE", subj.name)}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs md:text-sm font-medium bg-background hover:bg-[#1E3A8A] border border-border hover:border-[#1E3A8A] hover:text-white hover:scale-105 shadow-sm hover:shadow-md transition-all duration-200 cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs md:text-sm font-medium bg-background hover:bg-brand-solid border border-border hover:border-brand hover:text-white hover:scale-105 shadow-sm hover:shadow-md transition-all duration-200 cursor-pointer"
                       >
                         <subj.icon className="w-3.5 h-3.5" />
                         {subj.name}
@@ -130,15 +130,15 @@ const BuyCourses = () => {
               initial={{ opacity: 0, x: 30 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6, delay: 0.1 }}
-              className="bg-card/75 backdrop-blur-md border border-border/80 rounded-3xl p-6 md:p-8 flex flex-col justify-between hover:border-[#1E3A8A] hover:shadow-[0_20px_50px_rgba(30,58,138,0.15)] transition-all group"
+              className="bg-card/75 backdrop-blur-md border border-border/80 rounded-3xl p-6 md:p-8 flex flex-col justify-between hover:border-brand hover:shadow-[0_20px_50px_rgba(30,58,138,0.15)] transition-all group"
             >
               <div>
                 <div className="flex items-center gap-4 mb-6">
-                  <div className="w-12 h-12 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary group-hover:bg-[#1E3A8A] group-hover:text-white transition-all duration-300">
+                  <div className="w-12 h-12 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary group-hover:bg-brand-solid group-hover:text-white transition-all duration-300">
                     <BookOpen className="w-6 h-6" />
                   </div>
                   <div>
-                    <h2 className="font-heading font-extrabold text-2xl md:text-3xl text-[#1E3A8A]">
+                    <h2 className="font-heading font-extrabold text-2xl md:text-3xl text-brand">
                       IAL Courses
                     </h2>
                     <p className="text-xs text-muted-foreground mt-0.5">International A-Levels prep</p>
@@ -162,7 +162,7 @@ const BuyCourses = () => {
                         href={getWhatsAppLink("IAL", subj.name)}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs md:text-sm font-medium bg-background hover:bg-[#1E3A8A] border border-border hover:border-[#1E3A8A] hover:text-white hover:scale-105 shadow-sm hover:shadow-md transition-all duration-200 cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs md:text-sm font-medium bg-background hover:bg-brand-solid border border-border hover:border-brand hover:text-white hover:scale-105 shadow-sm hover:shadow-md transition-all duration-200 cursor-pointer"
                       >
                         <subj.icon className="w-3.5 h-3.5" />
                         {subj.name}

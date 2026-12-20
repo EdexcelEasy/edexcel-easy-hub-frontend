@@ -44,6 +44,12 @@ export default {
           DEFAULT: "hsl(var(--accent))",
           foreground: "hsl(var(--accent-foreground))",
         },
+        // Edexcel Easy navy (#1E3A8A). "brand" is for text, borders and tints and turns light blue
+        // in dark mode so it stays readable; "brand.solid" is for filled buttons and panels with white text.
+        brand: {
+          DEFAULT: "hsl(var(--brand) / <alpha-value>)",
+          solid: "hsl(var(--brand-solid) / <alpha-value>)",
+        },
         highlight: {
           DEFAULT: "hsl(var(--highlight))",
           foreground: "hsl(var(--highlight-foreground))",

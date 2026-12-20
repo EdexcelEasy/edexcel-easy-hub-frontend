@@ -297,7 +297,7 @@ const WorksheetDetail = () => {
             <span className="inline-block px-4 py-1 rounded-full bg-primary/10 text-primary font-medium text-sm mb-4">
               {curriculumLabel} {subjectName}
             </span>
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-[#1E3A8A] mb-4">
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-brand mb-4">
               {curriculum !== "ial" && subject?.startsWith("mathematics") ? "Chapter" : "Unit"} {unit}:{" "}
               <span className="inline-block px-3 py-1 border-2 border-[#FACC15] rounded-lg">
                 {unitName}
@@ -321,7 +321,7 @@ const WorksheetDetail = () => {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.4, delay: index * 0.1 }}
-                  className="group relative bg-card rounded-xl border-2 border-[#1E3A8A] overflow-hidden hover:shadow-[0_8px_30px_rgba(250,204,21,0.3)] transition-all cursor-pointer"
+                  className="group relative bg-card rounded-xl border-2 border-brand overflow-hidden hover:shadow-[0_8px_30px_rgba(250,204,21,0.3)] transition-all cursor-pointer"
                 >
                   <div
                     className={`h-2 bg-gradient-to-r ${
@@ -332,12 +332,12 @@ const WorksheetDetail = () => {
                     <div
                       className={`w-14 h-14 rounded-xl flex items-center justify-center ${
                         ws.isFree ? "bg-green-500/10" : "bg-amber-500/10"
-                      } group-hover:bg-[#1E3A8A] transition-colors`}
+                      } group-hover:bg-brand-solid transition-colors`}
                     >
-                      <FileText className="w-7 h-7 text-[#1E3A8A] group-hover:text-white transition-colors" />
+                      <FileText className="w-7 h-7 text-brand group-hover:text-white transition-colors" />
                     </div>
                     <div>
-                      <h3 className="font-heading font-bold text-[#1E3A8A] text-lg mb-2">
+                      <h3 className="font-heading font-bold text-brand text-lg mb-2">
                         {ws.title}
                       </h3>
                       <p className="text-muted-foreground text-sm mb-4">{ws.description}</p>
@@ -401,7 +401,7 @@ const WorksheetDetail = () => {
           )}
 
           {unitPaidWorksheets.length > 0 && (
-            <section className={`max-w-3xl mx-auto rounded-2xl ${worksheets.length > 0 ? "mt-12" : ""} bg-white border border-[#1E3A8A]/15 shadow-sm p-6 sm:p-8`}>
+            <section className={`max-w-3xl mx-auto rounded-2xl ${worksheets.length > 0 ? "mt-12" : ""} bg-card border border-brand/15 shadow-sm p-6 sm:p-8`}>
               <div className="flex flex-wrap justify-center gap-6">
                 {unitPaidWorksheets.map((paid, i) => (
                   <motion.div

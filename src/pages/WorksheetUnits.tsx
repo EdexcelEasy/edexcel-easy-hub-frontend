@@ -155,7 +155,7 @@ const WorksheetUnits = () => {
             <span className="inline-block px-4 py-1 rounded-full bg-primary/10 text-primary font-medium text-sm mb-4">
               {curriculumLabel} {subjectName}
             </span>
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-[#1E3A8A] mb-4">
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-brand mb-4">
               Worksheets by{" "}
               <span className="inline-block px-3 py-1 border-2 border-[#FACC15] rounded-lg">
                 Unit
@@ -173,15 +173,15 @@ const WorksheetUnits = () => {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.4, delay: index * 0.07 }}
-                  className="group relative bg-card rounded-xl border-2 border-[#1E3A8A] overflow-hidden hover:shadow-[0_8px_30px_rgba(250,204,21,0.3)] transition-all cursor-pointer"
+                  className="group relative bg-card rounded-xl border-2 border-brand overflow-hidden hover:shadow-[0_8px_30px_rgba(250,204,21,0.3)] transition-all cursor-pointer"
                 >
                   <div className="h-2 bg-gradient-to-r from-green-500 to-green-700" />
                   <div className="p-5 flex items-start gap-4">
-                    <div className="w-12 h-12 rounded-xl bg-[#1E3A8A]/10 flex items-center justify-center shrink-0 group-hover:bg-[#1E3A8A] transition-colors">
-                      <FileText className="w-6 h-6 text-[#1E3A8A] group-hover:text-white transition-colors" />
+                    <div className="w-12 h-12 rounded-xl bg-brand/10 flex items-center justify-center shrink-0 group-hover:bg-brand-solid transition-colors">
+                      <FileText className="w-6 h-6 text-brand group-hover:text-white transition-colors" />
                     </div>
                     <div>
-                      <h3 className="font-heading font-bold text-[#1E3A8A] text-base">
+                      <h3 className="font-heading font-bold text-brand text-base">
                         {unit}
                       </h3>
                       <p className="text-muted-foreground text-xs mt-1">3 Worksheets Available</p>
