@@ -68,9 +68,85 @@ export const getPaidWorksheet = (
   slug?: string,
 ) => getPaidWorksheets(curriculum, subject, unit).find((w) => w.slug === slug);
 
-/** Paths of every paid worksheet page, for the build step (own HTML file + sitemap). */
-export const getPaidWorksheetPaths = (): string[] =>
+/** Course level names, shown on the Worksheets page */
+export const CURRICULUM_LABELS: Record<string, string> = { igcse: "IGCSE", ial: "IAL" };
+
+/** Subject names, shown on the Worksheets page. Add one here when a worksheet for a new subject is added. */
+export const SUBJECT_LABELS: Record<string, string> = {
+  physics: "Physics",
+  chemistry: "Chemistry",
+  biology: "Biology",
+  "human-biology": "Human Biology",
+  mathematics: "Mathematics",
+  "mathematics-a": "Mathematics A",
+  "mathematics-b": "Mathematics B",
+  "further-mathematics": "Further Mathematics",
+  "further-pure-mathematics": "Further Pure Mathematics",
+  ict: "ICT",
+  "information-technology": "Information Technology",
+  "computer-science": "Computer Science",
+};
+
+const titleCase = (slug: string) => slug.split("-").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
+
+export interface PaidWorksheetEntry {
+  curriculum: string;
+  subject: string;
+  unit: string;
+  /** Its own page, e.g. /worksheets/ial/physics/unit/1/asterisk-questions */
+  path: string;
+  /** Full name, e.g. "Unit 1 Asterisk Questions" */
+  name: string;
+  ws: PaidWorksheet;
+}
+
+/** Every paid worksheet, in the order of the list above. */
+export const getAllPaidWorksheets = (): PaidWorksheetEntry[] =>
   Object.entries(paidWorksheets).flatMap(([key, list]) => {
     const [curriculum, subject, unit] = key.split("/");
-    return list.map((w) => `/worksheets/${curriculum}/${subject}/unit/${unit}/${w.slug}`);
+    return list.map((ws) => ({
+      curriculum,
+      subject,
+      unit,
+      path: `/worksheets/${curriculum}/${subject}/unit/${unit}/${ws.slug}`,
+      name: `${ws.headingLine1} ${ws.headingHighlight} ${ws.headingRest}`,
+      ws,
+    }));
   });
+
+export interface PaidWorksheetGroup {
+  /** Anchor id on the Worksheets page, e.g. "ial-physics" */
+  id: string;
+  curriculum: string;
+  subject: string;
+  /** e.g. "IAL" */
+  levelLabel: string;
+  /** e.g. "Physics" */
+  subjectLabel: string;
+  worksheets: PaidWorksheetEntry[];
+}
+
+/** Worksheets grouped by level and subject (IAL Physics, IGCSE Chemistry...). Subjects with none are left out. */
+export const getPaidWorksheetGroups = (): PaidWorksheetGroup[] => {
+  const groups: PaidWorksheetGroup[] = [];
+  for (const entry of getAllPaidWorksheets()) {
+    const id = `${entry.curriculum}-${entry.subject}`;
+    let group = groups.find((g) => g.id === id);
+    if (!group) {
+      group = {
+        id,
+        curriculum: entry.curriculum,
+        subject: entry.subject,
+        levelLabel: CURRICULUM_LABELS[entry.curriculum] || entry.curriculum.toUpperCase(),
+        subjectLabel: SUBJECT_LABELS[entry.subject] || titleCase(entry.subject),
+        worksheets: [],
+      };
+      groups.push(group);
+    }
+    group.worksheets.push(entry);
+  }
+  return groups;
+};
+
+/** Paths of every paid worksheet page, for the build step (own HTML file + sitemap). */
+export const getPaidWorksheetPaths = (): string[] => getAllPaidWorksheets().map((e) => e.path);
