@@ -24,7 +24,7 @@ const PaidWorksheetDetail = () => {
       <Navbar />
       <main className="pt-20">
         {/* Hero */}
-        <section className="bg-[#1E3A8A] text-white">
+        <section className="bg-brand-solid text-white">
           <div className="container mx-auto px-4 pt-6 pb-14 md:pb-20">
             <Button
               asChild
@@ -82,11 +82,11 @@ const PaidWorksheetDetail = () => {
         {/* What you get */}
         <section className="container mx-auto px-4 py-14 md:py-20">
           <div className="max-w-2xl mx-auto">
-            <h2 className="font-heading font-extrabold text-3xl text-[#1E3A8A] mb-8">What you get</h2>
+            <h2 className="font-heading font-extrabold text-3xl text-brand mb-8">What you get</h2>
             <ol className="space-y-5">
               {ws.whatYouGet.map((item, i) => (
                 <li key={item} className="flex items-baseline gap-4 text-base md:text-lg text-foreground">
-                  <span className="font-heading font-extrabold text-xl text-[#1E3A8A] w-5 shrink-0">
+                  <span className="font-heading font-extrabold text-xl text-brand w-5 shrink-0">
                     {i + 1}
                   </span>
                   <span>{item}</span>

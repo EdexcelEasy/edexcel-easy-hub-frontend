@@ -133,7 +133,7 @@ const IALUnitResources = () => {
             <span className="inline-block px-4 py-1 rounded-full bg-primary/10 text-primary font-medium text-sm mb-4">
               IAL {subjectName}
             </span>
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-[#1E3A8A] mb-4">
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-brand mb-4">
               {subject === "mathematics" ? "" : `Unit ${unit}: `}
               <span className="inline-block px-3 py-1 border-2 border-[#FACC15] rounded-lg">
                 {unitName}
@@ -154,7 +154,7 @@ const IALUnitResources = () => {
               const cardContent = (
                 <div
                   aria-disabled={!isClickable || undefined}
-                  className={`group relative bg-card rounded-xl border-2 border-[#1E3A8A] overflow-hidden transition-all h-full ${
+                  className={`group relative bg-card rounded-xl border-2 border-brand overflow-hidden transition-all h-full ${
                     isClickable
                       ? "hover:shadow-[0_8px_30px_rgba(250,204,21,0.3)] cursor-pointer"
                       : "opacity-60 cursor-default"
@@ -162,10 +162,10 @@ const IALUnitResources = () => {
                 >
                   <div className={`h-2 bg-gradient-to-r ${folder.color}`} />
                   <div className="p-6">
-                    <div className={`w-14 h-14 rounded-xl bg-[#1E3A8A]/10 flex items-center justify-center mb-4 transition-colors ${isClickable ? "group-hover:bg-[#1E3A8A]" : ""}`}>
-                      <folder.icon className={`w-7 h-7 text-[#1E3A8A] transition-colors ${isClickable ? "group-hover:text-white" : ""}`} />
+                    <div className={`w-14 h-14 rounded-xl bg-brand/10 flex items-center justify-center mb-4 transition-colors ${isClickable ? "group-hover:bg-brand-solid" : ""}`}>
+                      <folder.icon className={`w-7 h-7 text-brand transition-colors ${isClickable ? "group-hover:text-white" : ""}`} />
                     </div>
-                    <h3 className="font-heading font-bold text-lg text-[#1E3A8A] mb-1">
+                    <h3 className="font-heading font-bold text-lg text-brand mb-1">
                       {folder.name}
                     </h3>
                     <p className="text-muted-foreground text-sm mb-4">

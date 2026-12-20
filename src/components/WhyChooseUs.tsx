@@ -42,13 +42,13 @@ const WhyChooseUs = () => {
           className="text-center mb-10 md:mb-16"
         >
           {/* Badge */}
-          <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-[#1E3A8A] text-white font-medium text-sm mb-6">
+          <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-brand-solid text-white font-medium text-sm mb-6">
             <CheckCircle className="w-4 h-4" />
             Why Choose Us
           </div>
           
           {/* Heading */}
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold italic text-[#1E3A8A] mb-6">
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold italic text-brand mb-6">
             Everything You Need to Succeed
           </h2>
           
@@ -72,17 +72,17 @@ const WhyChooseUs = () => {
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: index * 0.1 }}
                   whileHover={{ y: -6, scale: 1.02 }}
-                  className="relative bg-card rounded-xl p-3 md:p-4 border border-border overflow-hidden group hover:border-[#1E3A8A] hover:shadow-[0_8px_30px_rgba(250,204,21,0.3)] transition-colors cursor-pointer h-full"
+                  className="relative bg-card rounded-xl p-3 md:p-4 border border-border overflow-hidden group hover:border-brand hover:shadow-[0_8px_30px_rgba(250,204,21,0.3)] transition-colors cursor-pointer h-full"
                 >
                   <div className="absolute top-0 right-0 w-12 h-12 md:w-16 md:h-16 bg-muted/50 rounded-bl-[60px] -z-0 group-hover:bg-[#FACC15]/30 transition-colors" />
                   <motion.div
                     whileHover={{ rotate: -8, scale: 1.1 }}
                     transition={{ type: "spring", stiffness: 300 }}
-                    className="relative z-10 w-8 h-8 md:w-10 md:h-10 rounded-lg border-2 border-[#1E3A8A]/20 flex items-center justify-center mb-2 md:mb-3 bg-background group-hover:border-[#1E3A8A]"
+                    className="relative z-10 w-8 h-8 md:w-10 md:h-10 rounded-lg border-2 border-brand/20 flex items-center justify-center mb-2 md:mb-3 bg-background group-hover:border-brand"
                   >
-                    <feature.icon className="w-4 h-4 md:w-5 md:h-5 text-[#1E3A8A]" />
+                    <feature.icon className="w-4 h-4 md:w-5 md:h-5 text-brand" />
                   </motion.div>
-                  <h3 className="relative z-10 font-heading font-bold text-sm lg:text-base text-[#1E3A8A] mb-1">
+                  <h3 className="relative z-10 font-heading font-bold text-sm lg:text-base text-brand mb-1">
                     {feature.title}
                   </h3>
                   <p className="relative z-10 text-muted-foreground text-xs lg:text-sm leading-snug">

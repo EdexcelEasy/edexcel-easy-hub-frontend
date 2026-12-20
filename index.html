@@ -16,6 +16,18 @@
     <meta name="description" content="Free Edexcel International GCSE and International A Level past papers, mark schemes and specification guides for Physics, Maths, ICT, Computer Science, IT, Chemistry and Biology, plus online classes and revision booklets." />
     <meta name="author" content="Edexcel Easy" />
     <meta name="theme-color" content="#1E3A8A" />
+    <!-- Sets the light or dark theme before the page draws, so it never flashes the wrong one -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("theme");
+          var dark = saved === "dark" || ((!saved || saved === "system") && window.matchMedia("(prefers-color-scheme: dark)").matches);
+          var root = document.documentElement;
+          root.classList.toggle("dark", dark);
+          root.style.colorScheme = dark ? "dark" : "light";
+        } catch (e) {}
+      })();
+    </script>
 
     <meta property="og:title" content="Edexcel IGCSE &amp; IAL Past Papers, Mark Schemes and Specifications | Edexcel Easy" />
     <meta property="og:description" content="Free Edexcel IGCSE and IAL past papers, mark schemes and specification guides, plus online classes." />

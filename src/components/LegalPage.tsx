@@ -10,7 +10,7 @@ export const LEGAL_LAST_UPDATED = "20 December 2026";
 
 export const LegalSection = ({ title, children }: { title: string; children: ReactNode }) => (
   <section className="mb-8">
-    <h2 className="text-xl md:text-2xl font-heading font-bold text-[#1E3A8A] mb-3">{title}</h2>
+    <h2 className="text-xl md:text-2xl font-heading font-bold text-brand mb-3">{title}</h2>
     <div className="space-y-3 text-muted-foreground leading-relaxed">{children}</div>
   </section>
 );
@@ -27,7 +27,7 @@ const LegalPage = ({ title, children }: { title: string; children: ReactNode }) 
           </Link>
         </Button>
         <article className="max-w-3xl mx-auto">
-          <h1 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-[#1E3A8A] mb-3">{title}</h1>
+          <h1 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-brand mb-3">{title}</h1>
           <p className="text-sm text-muted-foreground mb-10">Last updated: {LEGAL_LAST_UPDATED}</p>
           {children}
         </article>

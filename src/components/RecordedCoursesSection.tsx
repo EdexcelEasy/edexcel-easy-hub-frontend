@@ -146,7 +146,7 @@ const RecordedCoursesSection = () => {
             <motion.div
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.98 }}
-              className="inline-flex items-center gap-3 px-6 py-3.5 sm:px-8 sm:py-4 rounded-xl bg-card border-2 border-[#1E3A8A] text-foreground font-heading font-bold text-base sm:text-lg shadow-md hover:shadow-[0_8px_30px_rgba(250,204,21,0.3)] transition-all duration-300 cursor-pointer"
+              className="inline-flex items-center gap-3 px-6 py-3.5 sm:px-8 sm:py-4 rounded-xl bg-card border-2 border-brand text-foreground font-heading font-bold text-base sm:text-lg shadow-md hover:shadow-[0_8px_30px_rgba(250,204,21,0.3)] transition-all duration-300 cursor-pointer"
             >
               <Play className="w-5 h-5 text-[#FACC15]" fill="#FACC15" />
               Browse All Courses

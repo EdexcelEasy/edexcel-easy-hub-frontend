@@ -36,7 +36,7 @@ const IGCSEPastPaperDetail = () => {
             <span className="inline-block px-4 py-1 rounded-full bg-primary/10 text-primary font-medium text-sm mb-4">
               IGCSE Past Papers
             </span>
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-[#1E3A8A] mb-4">
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-brand mb-4">
               {subjectName} Past <span className="inline-block px-3 py-1 border-2 border-[#FACC15] rounded-lg">Papers</span>
             </h1>
             <p className="text-muted-foreground max-w-2xl mx-auto text-base md:text-lg">
@@ -60,11 +60,11 @@ const IGCSEPastPaperDetail = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
-              className="bg-card rounded-xl p-4 sm:p-6 border-2 border-[#1E3A8A]"
+              className="bg-card rounded-xl p-4 sm:p-6 border-2 border-brand"
             >
-              <h2 className="font-heading font-bold text-xl sm:text-2xl text-[#1E3A8A] mb-4 sm:mb-6 flex items-center gap-3">
-                <div className="w-10 h-10 rounded-lg bg-[#1E3A8A]/10 flex items-center justify-center">
-                  <FileText className="w-5 h-5 text-[#1E3A8A]" />
+              <h2 className="font-heading font-bold text-xl sm:text-2xl text-brand mb-4 sm:mb-6 flex items-center gap-3">
+                <div className="w-10 h-10 rounded-lg bg-brand/10 flex items-center justify-center">
+                  <FileText className="w-5 h-5 text-brand" />
                 </div>
                 Paper 1
               </h2>
@@ -75,10 +75,10 @@ const IGCSEPastPaperDetail = () => {
                       initial={{ opacity: 0, x: -10 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ duration: 0.3, delay: index * 0.03 }}
-                      className="flex items-center gap-3 p-3 rounded-lg border border-border hover:border-[#1E3A8A] hover:bg-muted/30 transition-all cursor-pointer group"
+                      className="flex items-center gap-3 p-3 rounded-lg border border-border hover:border-brand hover:bg-muted/30 transition-all cursor-pointer group"
                     >
                       <span className="text-muted-foreground text-sm w-6">{index + 1}.</span>
-                      <span className="font-medium text-foreground group-hover:text-[#1E3A8A] transition-colors">
+                      <span className="font-medium text-foreground group-hover:text-brand transition-colors">
                         {year}
                       </span>
                     </motion.div>
@@ -92,11 +92,11 @@ const IGCSEPastPaperDetail = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.1 }}
-              className="bg-card rounded-xl p-4 sm:p-6 border-2 border-[#1E3A8A]"
+              className="bg-card rounded-xl p-4 sm:p-6 border-2 border-brand"
             >
-              <h2 className="font-heading font-bold text-xl sm:text-2xl text-[#1E3A8A] mb-4 sm:mb-6 flex items-center gap-3">
-                <div className="w-10 h-10 rounded-lg bg-[#1E3A8A]/10 flex items-center justify-center">
-                  <FileText className="w-5 h-5 text-[#1E3A8A]" />
+              <h2 className="font-heading font-bold text-xl sm:text-2xl text-brand mb-4 sm:mb-6 flex items-center gap-3">
+                <div className="w-10 h-10 rounded-lg bg-brand/10 flex items-center justify-center">
+                  <FileText className="w-5 h-5 text-brand" />
                 </div>
                 Paper 2
               </h2>
@@ -107,10 +107,10 @@ const IGCSEPastPaperDetail = () => {
                       initial={{ opacity: 0, x: -10 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ duration: 0.3, delay: index * 0.03 }}
-                      className="flex items-center gap-3 p-3 rounded-lg border border-border hover:border-[#1E3A8A] hover:bg-muted/30 transition-all cursor-pointer group"
+                      className="flex items-center gap-3 p-3 rounded-lg border border-border hover:border-brand hover:bg-muted/30 transition-all cursor-pointer group"
                     >
                       <span className="text-muted-foreground text-sm w-6">{index + 1}.</span>
-                      <span className="font-medium text-foreground group-hover:text-[#1E3A8A] transition-colors">
+                      <span className="font-medium text-foreground group-hover:text-brand transition-colors">
                         {year}
                       </span>
                     </motion.div>

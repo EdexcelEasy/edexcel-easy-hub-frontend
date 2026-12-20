@@ -74,13 +74,13 @@ const Instructors = () => {
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: index * 0.15 }}
               whileHover={{ y: -8 }}
-              className="bg-card rounded-xl p-6 border border-border hover:border-[#1E3A8A] hover:shadow-[0_8px_30px_rgba(250,204,21,0.3)] transition-colors text-center"
+              className="bg-card rounded-xl p-6 border border-border hover:border-brand hover:shadow-[0_8px_30px_rgba(250,204,21,0.3)] transition-colors text-center"
             >
               {/* Circular Photo Frame */}
               <motion.div
                 whileHover={{ scale: 1.08, rotate: 3 }}
                 transition={{ type: "spring", stiffness: 200 }}
-                className="w-32 h-32 mx-auto mb-6 rounded-full border-4 border-[#1E3A8A] overflow-hidden bg-muted"
+                className="w-32 h-32 mx-auto mb-6 rounded-full border-4 border-brand overflow-hidden bg-muted"
               >
                 <img
                   src={instructor.image}
@@ -94,7 +94,7 @@ const Instructors = () => {
               </motion.div>
 
               {/* Name */}
-              <h3 className="font-heading font-bold text-xl text-[#1E3A8A] mb-2">
+              <h3 className="font-heading font-bold text-xl text-brand mb-2">
                 {instructor.name}
               </h3>
 
@@ -112,7 +112,7 @@ const Instructors = () => {
                   href={instructor.youtube.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-sm text-[#1E3A8A] hover:text-[#FACC15] transition-colors group"
+                  className="inline-flex items-center gap-2 text-sm text-brand hover:text-[#FACC15] transition-colors group"
                 >
                   <Youtube className="w-4 h-4" />
                   <span>View on YouTube - {instructor.youtube.label}</span>
@@ -126,7 +126,7 @@ const Instructors = () => {
                   href={instructor.website}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-[#1E3A8A] hover:text-[#FACC15] transition-colors group"
+                  className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-brand hover:text-[#FACC15] transition-colors group"
                 >
                   <Globe className="w-4 h-4" />
                   <span>Visit website</span>

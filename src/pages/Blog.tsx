@@ -70,8 +70,8 @@ const Blog = () => {
                   aria-pressed={active === cat}
                   className={`px-4 py-2 rounded-full text-sm font-semibold border-2 transition-colors ${
                     active === cat
-                      ? "bg-[#1E3A8A] border-[#1E3A8A] text-white"
-                      : "bg-card border-[#1E3A8A]/20 text-[#1E3A8A] hover:border-[#FACC15] hover:bg-[#FACC15]/10"
+                      ? "bg-brand-solid border-brand text-white"
+                      : "bg-card border-brand/20 text-brand hover:border-[#FACC15] hover:bg-[#FACC15]/10"
                   }`}
                 >
                   {cat}
@@ -82,7 +82,7 @@ const Blog = () => {
 
           {!featured && (
             <div className="text-center py-20 text-muted-foreground">
-              <BookOpen className="w-10 h-10 mx-auto mb-4 text-[#1E3A8A]/40" />
+              <BookOpen className="w-10 h-10 mx-auto mb-4 text-brand/40" />
               No posts here yet. Check back soon.
             </div>
           )}
@@ -97,7 +97,7 @@ const Blog = () => {
             >
               <Link
                 to={`/blog/${featured.slug}`}
-                className="group grid md:grid-cols-2 bg-card rounded-2xl border-2 border-[#1E3A8A] overflow-hidden hover:shadow-[0_8px_30px_rgba(250,204,21,0.35)] transition-all"
+                className="group grid md:grid-cols-2 bg-card rounded-2xl border-2 border-brand overflow-hidden hover:shadow-[0_8px_30px_rgba(250,204,21,0.35)] transition-all"
               >
                 <BlogCover post={featured} className="h-56 md:h-full min-h-[16rem]" iconSize="w-20 h-20" eager />
                 <div className="p-6 sm:p-8 md:p-10 flex flex-col justify-center">
@@ -105,11 +105,11 @@ const Blog = () => {
                     <span className="px-3 py-1 text-xs font-bold rounded-full bg-[#FACC15] text-[#1E3A8A]">
                       Latest
                     </span>
-                    <span className="px-3 py-1 text-xs font-semibold rounded-full bg-[#1E3A8A]/10 text-[#1E3A8A]">
+                    <span className="px-3 py-1 text-xs font-semibold rounded-full bg-brand/10 text-brand">
                       {featured.category}
                     </span>
                   </div>
-                  <h2 className="font-heading text-2xl md:text-3xl font-bold text-[#1E3A8A] mb-4 group-hover:text-primary transition-colors">
+                  <h2 className="font-heading text-2xl md:text-3xl font-bold text-brand mb-4 group-hover:text-primary transition-colors">
                     {featured.title}
                   </h2>
                   <p className="text-muted-foreground mb-6 leading-relaxed">{featured.excerpt}</p>
@@ -124,7 +124,7 @@ const Blog = () => {
                         {featured.readTime}
                       </span>
                     </div>
-                    <span className="inline-flex items-center gap-1 font-semibold text-[#1E3A8A]">
+                    <span className="inline-flex items-center gap-1 font-semibold text-brand">
                       Read post
                       <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                     </span>
@@ -147,14 +147,14 @@ const Blog = () => {
                 >
                   <Link
                     to={`/blog/${post.slug}`}
-                    className="group flex flex-col h-full bg-card rounded-2xl border-2 border-[#1E3A8A] overflow-hidden hover:shadow-[0_8px_30px_rgba(250,204,21,0.35)] hover:-translate-y-1 transition-all"
+                    className="group flex flex-col h-full bg-card rounded-2xl border-2 border-brand overflow-hidden hover:shadow-[0_8px_30px_rgba(250,204,21,0.35)] hover:-translate-y-1 transition-all"
                   >
                     <BlogCover post={post} className="h-44" />
                     <div className="p-6 flex flex-col flex-1">
-                      <span className="self-start px-3 py-1 mb-3 text-xs font-semibold rounded-full bg-[#1E3A8A]/10 text-[#1E3A8A]">
+                      <span className="self-start px-3 py-1 mb-3 text-xs font-semibold rounded-full bg-brand/10 text-brand">
                         {post.category}
                       </span>
-                      <h2 className="font-heading text-xl font-bold text-[#1E3A8A] mb-3 group-hover:text-primary transition-colors">
+                      <h2 className="font-heading text-xl font-bold text-brand mb-3 group-hover:text-primary transition-colors">
                         {post.title}
                       </h2>
                       <p className="text-muted-foreground text-sm mb-5 flex-1">{post.excerpt}</p>
@@ -169,7 +169,7 @@ const Blog = () => {
                             {post.readTime}
                           </span>
                         </div>
-                        <ArrowRight className="w-4 h-4 text-[#1E3A8A] group-hover:translate-x-1 transition-transform" />
+                        <ArrowRight className="w-4 h-4 text-brand group-hover:translate-x-1 transition-transform" />
                       </div>
                     </div>
                   </Link>

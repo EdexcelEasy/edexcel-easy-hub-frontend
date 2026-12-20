@@ -4,6 +4,7 @@ import { Menu, X, ChevronDown } from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import logo from "@/assets/logo.webp";
 import { igcseModularSubjects } from "@/data/modularPastPapers";
+import ThemeToggle from "@/components/ThemeToggle";
 
 const igcseSubjects = [
   { name: "Chemistry", slug: "chemistry" },
@@ -83,7 +84,7 @@ const Navbar = () => {
           <div className="flex items-center gap-4 min-w-0">
             <Link to="/" className="flex items-center gap-2 shrink-0">
               <img src={logo} alt="Edexcel Easy" width={48} height={48} className="w-12 h-12 object-contain" />
-              <span className="font-heading text-lg sm:text-xl font-bold text-[#1E3A8A] whitespace-nowrap">
+              <span className="font-heading text-lg sm:text-xl font-bold text-brand whitespace-nowrap">
                 Edexcel Easy
               </span>
             </Link>
@@ -139,7 +140,7 @@ const Navbar = () => {
                       <div className="mb-4">
                         <Link
                           to="/igcse-subjects"
-                          className="block font-heading font-bold text-[#1E3A8A] mb-2 hover:text-primary"
+                          className="block font-heading font-bold text-brand mb-2 hover:text-primary"
                         >
                           IGCSE
                         </Link>
@@ -148,7 +149,7 @@ const Navbar = () => {
                             <Link
                               key={subject.slug}
                               to={`/igcse/${subject.slug}`}
-                              className="block text-sm text-muted-foreground hover:text-[#1E3A8A] hover:underline transition-all py-1"
+                              className="block text-sm text-muted-foreground hover:text-brand hover:underline transition-all py-1"
                             >
                               {subject.name}
                             </Link>
@@ -163,7 +164,7 @@ const Navbar = () => {
                       <div>
                         <Link
                           to="/ial-subjects"
-                          className="block font-heading font-bold text-[#1E3A8A] mb-2 hover:text-primary"
+                          className="block font-heading font-bold text-brand mb-2 hover:text-primary"
                         >
                           IAL
                         </Link>
@@ -172,7 +173,7 @@ const Navbar = () => {
                             <Link
                               key={subject.slug}
                               to={`/ial/${subject.slug}`}
-                              className="block text-sm text-muted-foreground hover:text-[#1E3A8A] hover:underline transition-all py-1"
+                              className="block text-sm text-muted-foreground hover:text-brand hover:underline transition-all py-1"
                             >
                               {subject.name}
                             </Link>
@@ -210,7 +211,7 @@ const Navbar = () => {
                       <div className="mb-4">
                         <Link
                           to="/igcse-past-papers"
-                          className="block font-heading font-bold text-[#1E3A8A] mb-2 hover:text-primary"
+                          className="block font-heading font-bold text-brand mb-2 hover:text-primary"
                         >
                           IGCSE
                         </Link>
@@ -219,7 +220,7 @@ const Navbar = () => {
                             <Link
                               key={subject.slug}
                               to={`/igcse-past-papers/${subject.slug}`}
-                              className="block text-sm text-muted-foreground hover:text-[#1E3A8A] hover:underline transition-all py-1"
+                              className="block text-sm text-muted-foreground hover:text-brand hover:underline transition-all py-1"
                             >
                               {subject.name}
                             </Link>
@@ -234,7 +235,7 @@ const Navbar = () => {
                       <div>
                         <Link
                           to="/ial-past-papers"
-                          className="block font-heading font-bold text-[#1E3A8A] mb-2 hover:text-primary"
+                          className="block font-heading font-bold text-brand mb-2 hover:text-primary"
                         >
                           IAL
                         </Link>
@@ -243,7 +244,7 @@ const Navbar = () => {
                             <Link
                               key={subject.slug}
                               to={`/ial-past-papers/${subject.slug}`}
-                              className="block text-sm text-muted-foreground hover:text-[#1E3A8A] hover:underline transition-all py-1"
+                              className="block text-sm text-muted-foreground hover:text-brand hover:underline transition-all py-1"
                             >
                               {subject.name}
                             </Link>
@@ -258,7 +259,7 @@ const Navbar = () => {
                       <div>
                         <Link
                           to="/igcse-modular-past-papers"
-                          className="block font-heading font-bold text-[#1E3A8A] mb-2 hover:text-primary"
+                          className="block font-heading font-bold text-brand mb-2 hover:text-primary"
                         >
                           IGCSE Modular
                         </Link>
@@ -269,7 +270,7 @@ const Navbar = () => {
                               href={subject.url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="block text-sm text-muted-foreground hover:text-[#1E3A8A] hover:underline transition-all py-1"
+                              className="block text-sm text-muted-foreground hover:text-brand hover:underline transition-all py-1"
                             >
                               {subject.name}
                             </a>
@@ -310,6 +311,9 @@ const Navbar = () => {
             </a>
           </div>
 
+          <div className="flex items-center gap-1 lg:gap-0">
+          <ThemeToggle className="lg:ml-6 xl:ml-8 shrink-0" />
+
           {/* Mobile Menu Button */}
           <button
             className="lg:hidden p-2.5 -mr-2.5 rounded-lg"
@@ -323,6 +327,7 @@ const Navbar = () => {
               <Menu className="w-6 h-6 text-foreground" />
             )}
           </button>
+          </div>
         </div>
       </div>
 
@@ -350,14 +355,14 @@ const Navbar = () => {
                 <div className="pl-4 mt-1 space-y-1">
                   <Link
                     to="/igcse-subjects"
-                    className="block py-1.5 text-sm font-bold text-[#1E3A8A]"
+                    className="block py-1.5 text-sm font-bold text-brand"
                     onClick={() => setIsOpen(false)}
                   >
                     IGCSE
                   </Link>
                   <Link
                     to="/ial-subjects"
-                    className="block py-1.5 text-sm font-bold text-[#1E3A8A]"
+                    className="block py-1.5 text-sm font-bold text-brand"
                     onClick={() => setIsOpen(false)}
                   >
                     IAL
@@ -369,33 +374,33 @@ const Navbar = () => {
               <div className="py-2">
                 <span className="text-sm font-medium text-foreground/80">Past Papers</span>
                 <div className="pl-4 mt-1 space-y-1">
-                  <Link to="/igcse-past-papers" onClick={() => setIsOpen(false)} className="block py-1.5 text-sm font-bold text-[#1E3A8A]">IGCSE</Link>
+                  <Link to="/igcse-past-papers" onClick={() => setIsOpen(false)} className="block py-1.5 text-sm font-bold text-brand">IGCSE</Link>
                   <div className="pl-3">
                     {igcsePastPaperSubjects.map((subject) => (
                       <Link
                         key={subject.slug}
                         to={`/igcse-past-papers/${subject.slug}`}
                         onClick={() => setIsOpen(false)}
-                        className="block py-1.5 text-sm text-muted-foreground hover:text-[#1E3A8A]"
+                        className="block py-1.5 text-sm text-muted-foreground hover:text-brand"
                       >
                         {subject.name}
                       </Link>
                     ))}
                   </div>
-                  <Link to="/ial-past-papers" onClick={() => setIsOpen(false)} className="block py-1.5 text-sm font-bold text-[#1E3A8A]">IAL</Link>
+                  <Link to="/ial-past-papers" onClick={() => setIsOpen(false)} className="block py-1.5 text-sm font-bold text-brand">IAL</Link>
                   <div className="pl-3">
                     {ialPastPaperSubjects.map((subject) => (
                       <Link
                         key={subject.slug}
                         to={`/ial-past-papers/${subject.slug}`}
                         onClick={() => setIsOpen(false)}
-                        className="block py-1.5 text-sm text-muted-foreground hover:text-[#1E3A8A]"
+                        className="block py-1.5 text-sm text-muted-foreground hover:text-brand"
                       >
                         {subject.name}
                       </Link>
                     ))}
                   </div>
-                  <Link to="/igcse-modular-past-papers" onClick={() => setIsOpen(false)} className="block py-1.5 text-sm font-bold text-[#1E3A8A] mt-2">IGCSE Modular</Link>
+                  <Link to="/igcse-modular-past-papers" onClick={() => setIsOpen(false)} className="block py-1.5 text-sm font-bold text-brand mt-2">IGCSE Modular</Link>
                   <div className="pl-3">
                     {igcseModularSubjects.map((subject) => (
                       <a
@@ -404,7 +409,7 @@ const Navbar = () => {
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={() => setIsOpen(false)}
-                        className="block py-1.5 text-sm text-muted-foreground hover:text-[#1E3A8A]"
+                        className="block py-1.5 text-sm text-muted-foreground hover:text-brand"
                       >
                         {subject.name}
                       </a>

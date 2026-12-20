@@ -30,7 +30,7 @@ const Pricing = () => {
             <span className="inline-block px-4 py-1 rounded-full bg-primary/10 text-primary font-medium text-sm mb-4">
               Pricing Plans
             </span>
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-[#1E3A8A] mb-4">
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-brand mb-4">
               Choose Your{" "}
               <span className="inline-block px-3 py-1 border-2 border-[#FACC15] rounded-lg">
                 Plan

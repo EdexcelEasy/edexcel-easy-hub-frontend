@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import LegalPage, { LegalSection, LEGAL_CONTACT_EMAIL } from "@/components/LegalPage";
 
-const ext = "text-[#1E3A8A] underline hover:text-primary";
+const ext = "text-brand underline hover:text-primary";
 
 const TermsAndConditions = () => (
   <LegalPage title="Terms and Conditions">

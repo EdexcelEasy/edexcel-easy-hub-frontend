@@ -111,7 +111,7 @@ const PaperOptions = () => {
             <span className="inline-block px-4 py-1 rounded-full bg-primary/10 text-primary font-medium text-sm mb-4">
               {curriculumLabel} {subjectName}
             </span>
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-[#1E3A8A] mb-4">
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-brand mb-4">
               {decodedPaper}{" "}
               <span className="inline-block px-3 py-1 border-2 border-[#FACC15] rounded-lg">{decodedYear}</span>
             </h1>
@@ -136,15 +136,15 @@ const PaperOptions = () => {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: index * 0.1 }}
-                  className="bg-card rounded-xl border-2 border-[#1E3A8A] p-5 sm:p-6 hover:shadow-[0_8px_30px_rgba(250,204,21,0.3)] hover:border-[#FACC15] transition-all cursor-pointer group"
+                  className="bg-card rounded-xl border-2 border-brand p-5 sm:p-6 hover:shadow-[0_8px_30px_rgba(250,204,21,0.3)] hover:border-[#FACC15] transition-all cursor-pointer group"
                 >
                   <div className="flex flex-col items-center text-center">
-                    <div className="w-16 h-16 rounded-xl bg-[#1E3A8A]/10 flex items-center justify-center mb-4 group-hover:bg-[#FACC15]/20 transition-colors">
-                      <option.icon className="w-8 h-8 text-[#1E3A8A]" />
+                    <div className="w-16 h-16 rounded-xl bg-brand/10 flex items-center justify-center mb-4 group-hover:bg-[#FACC15]/20 transition-colors">
+                      <option.icon className="w-8 h-8 text-brand" />
                     </div>
-                    <h3 className="font-heading font-bold text-xl text-[#1E3A8A] mb-2">{option.title}</h3>
+                    <h3 className="font-heading font-bold text-xl text-brand mb-2">{option.title}</h3>
                     <p className="text-muted-foreground text-sm mb-3">{option.description}</p>
-                    <div className="flex items-center gap-2 text-[#1E3A8A] text-sm font-medium">
+                    <div className="flex items-center gap-2 text-brand text-sm font-medium">
                       <Download className="w-4 h-4" />
                       <span>{option.href.toLowerCase().endsWith(".zip") ? "Download Zip" : "Open PDF"}</span>
                     </div>

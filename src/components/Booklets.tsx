@@ -16,7 +16,7 @@ const Booklets = () => {
     <section id="worksheets" className="py-16 bg-background scroll-mt-20">
       <div className="container mx-auto px-4">
         <div className="text-center mb-10">
-          <h2 className="text-3xl md:text-4xl font-heading font-bold text-[#1E3A8A] mb-3">
+          <h2 className="text-3xl md:text-4xl font-heading font-bold text-brand mb-3">
             Chapterwise{" "}
             <span className="inline-block px-3 py-1 border-2 border-[#FACC15] rounded-lg">
               Booklets
@@ -33,7 +33,7 @@ const Booklets = () => {
               <Link
                 key={b.title}
                 to="/pricing"
-                className="group flex-shrink-0 w-56 sm:w-64 rounded-xl border-2 border-[#1E3A8A] overflow-hidden bg-card hover:shadow-[0_8px_30px_rgba(250,204,21,0.4)] transition-all"
+                className="group flex-shrink-0 w-56 sm:w-64 rounded-xl border-2 border-brand overflow-hidden bg-card hover:shadow-[0_8px_30px_rgba(250,204,21,0.4)] transition-all"
                 aria-label={`${b.title} – view pricing`}
               >
                 <div className="aspect-[3/4] overflow-hidden bg-muted">
@@ -48,7 +48,7 @@ const Booklets = () => {
                   />
                 </div>
                 <div className="p-3 text-center">
-                  <h3 className="font-heading font-semibold text-sm text-[#1E3A8A]">
+                  <h3 className="font-heading font-semibold text-sm text-brand">
                     {b.title}
                   </h3>
                 </div>

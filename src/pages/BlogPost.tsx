@@ -14,10 +14,10 @@ const BlogPost = () => {
       <div className="min-h-screen bg-background">
         <Navbar />
         <main className="pt-32 pb-24 container mx-auto px-4 text-center">
-          <BookOpen className="w-12 h-12 mx-auto mb-4 text-[#1E3A8A]/40" />
-          <h1 className="font-heading text-3xl font-bold text-[#1E3A8A] mb-4">Post not found</h1>
+          <BookOpen className="w-12 h-12 mx-auto mb-4 text-brand/40" />
+          <h1 className="font-heading text-3xl font-bold text-brand mb-4">Post not found</h1>
           <p className="text-muted-foreground mb-6">This post may have moved or been removed.</p>
-          <Link to="/blog" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#1E3A8A] text-white font-semibold hover:bg-[#1E3A8A]/90">
+          <Link to="/blog" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-brand-solid text-white font-semibold hover:bg-brand-solid/90">
             <ArrowLeft className="w-4 h-4" />
             Back to the blog
           </Link>
@@ -41,7 +41,7 @@ const BlogPost = () => {
       if (listItems.length > 0) {
         const Tag = listType;
         elements.push(
-          <Tag key={`list-${elements.length}`} className={`${listType === "ol" ? "list-decimal" : "list-disc"} pl-6 mb-6 space-y-2 text-foreground/90 marker:text-[#1E3A8A] marker:font-semibold`}>
+          <Tag key={`list-${elements.length}`} className={`${listType === "ol" ? "list-decimal" : "list-disc"} pl-6 mb-6 space-y-2 text-foreground/90 marker:text-brand marker:font-semibold`}>
             {listItems.map((item, i) => (
               <li key={i} dangerouslySetInnerHTML={{ __html: formatInline(item) }} />
             ))}
@@ -55,12 +55,12 @@ const BlogPost = () => {
     const flushTable = () => {
       if (tableRows.length > 0) {
         elements.push(
-          <div key={`table-${elements.length}`} className="overflow-x-auto mb-8 rounded-xl border-2 border-[#1E3A8A]/20">
+          <div key={`table-${elements.length}`} className="overflow-x-auto mb-8 rounded-xl border-2 border-brand/20">
             <table className="w-full border-collapse text-sm">
               <thead>
-                <tr className="bg-[#1E3A8A] text-white">
+                <tr className="bg-brand-solid text-white">
                   {tableHeaders.map((h, i) => (
-                    <th key={i} className="border border-[#1E3A8A] px-4 py-2 text-left font-semibold">{h}</th>
+                    <th key={i} className="border border-brand px-4 py-2 text-left font-semibold">{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -112,7 +112,7 @@ const BlogPost = () => {
       if (line.startsWith("###")) {
         flushList();
         elements.push(
-          <h3 key={i} className="font-heading text-xl font-bold text-[#1E3A8A] mt-8 mb-3">
+          <h3 key={i} className="font-heading text-xl font-bold text-brand mt-8 mb-3">
             {line.replace(/^###\s*/, "")}
           </h3>
         );
@@ -121,7 +121,7 @@ const BlogPost = () => {
       if (line.startsWith("##")) {
         flushList();
         elements.push(
-          <h2 key={i} className="font-heading text-2xl font-bold text-[#1E3A8A] mt-12 mb-5 pl-4 border-l-4 border-[#FACC15]">
+          <h2 key={i} className="font-heading text-2xl font-bold text-brand mt-12 mb-5 pl-4 border-l-4 border-[#FACC15]">
             {line.replace(/^##\s*/, "")}
           </h2>
         );
@@ -221,13 +221,13 @@ const BlogPost = () => {
 
           {/* Call to action */}
           <div className="mt-12 rounded-2xl bg-[#FACC15]/15 border-2 border-[#FACC15] p-6 sm:p-8 text-center">
-            <h2 className="font-heading text-2xl font-bold text-[#1E3A8A] mb-2">Ready to practise?</h2>
+            <h2 className="font-heading text-2xl font-bold text-brand mb-2">Ready to practise?</h2>
             <p className="text-muted-foreground mb-5">Put this into practice with past papers and worksheets.</p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
-              <Link to="/igcse-past-papers" className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-[#1E3A8A] text-white font-semibold hover:bg-[#1E3A8A]/90 transition-colors">
+              <Link to="/igcse-past-papers" className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-brand-solid text-white font-semibold hover:bg-brand-solid/90 transition-colors">
                 IGCSE past papers
               </Link>
-              <Link to="/ial-past-papers" className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-white text-[#1E3A8A] border-2 border-[#1E3A8A] font-semibold hover:bg-[#1E3A8A]/5 transition-colors">
+              <Link to="/ial-past-papers" className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-card text-brand border-2 border-brand font-semibold hover:bg-brand/5 transition-colors">
                 IAL past papers
               </Link>
             </div>
@@ -236,7 +236,7 @@ const BlogPost = () => {
           {/* More posts */}
           {morePosts.length > 0 && (
             <section className="mt-16">
-              <h2 className="font-heading text-2xl md:text-3xl font-bold text-[#1E3A8A] mb-8 text-center">
+              <h2 className="font-heading text-2xl md:text-3xl font-bold text-brand mb-8 text-center">
                 Keep{" "}
                 <span className="inline-block px-3 py-1 border-2 border-[#FACC15] rounded-lg">reading</span>
               </h2>
@@ -245,12 +245,12 @@ const BlogPost = () => {
                   <Link
                     key={p.slug}
                     to={`/blog/${p.slug}`}
-                    className="group flex flex-col bg-card rounded-2xl border-2 border-[#1E3A8A] overflow-hidden hover:shadow-[0_8px_30px_rgba(250,204,21,0.35)] transition-all"
+                    className="group flex flex-col bg-card rounded-2xl border-2 border-brand overflow-hidden hover:shadow-[0_8px_30px_rgba(250,204,21,0.35)] transition-all"
                   >
                     <BlogCover post={p} className="h-32" iconSize="w-10 h-10" />
                     <div className="p-5 flex-1 flex flex-col">
-                      <h3 className="font-heading font-bold text-[#1E3A8A] mb-2 flex-1">{p.title}</h3>
-                      <span className="inline-flex items-center gap-1 text-sm font-semibold text-[#1E3A8A]">
+                      <h3 className="font-heading font-bold text-brand mb-2 flex-1">{p.title}</h3>
+                      <span className="inline-flex items-center gap-1 text-sm font-semibold text-brand">
                         Read post <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                       </span>
                     </div>

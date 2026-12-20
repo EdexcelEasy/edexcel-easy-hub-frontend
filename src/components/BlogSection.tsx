@@ -11,7 +11,7 @@ const BlogSection = () => {
     <section id="blog" className="py-16 bg-background scroll-mt-20">
       <div className="container mx-auto px-4">
         <div className="text-center mb-10">
-          <h2 className="text-3xl md:text-4xl font-heading font-bold text-[#1E3A8A] mb-3">
+          <h2 className="text-3xl md:text-4xl font-heading font-bold text-brand mb-3">
             Latest from our{" "}
             <span className="inline-block px-3 py-1 border-2 border-[#FACC15] rounded-lg">
               Blog
@@ -27,14 +27,14 @@ const BlogSection = () => {
             <Link
               key={post.slug}
               to={`/blog/${post.slug}`}
-              className="group flex flex-col bg-card rounded-xl border-2 border-[#1E3A8A] overflow-hidden hover:shadow-[0_8px_30px_rgba(250,204,21,0.3)] transition-all"
+              className="group flex flex-col bg-card rounded-xl border-2 border-brand overflow-hidden hover:shadow-[0_8px_30px_rgba(250,204,21,0.3)] transition-all"
             >
               <BlogCover post={post} className="h-40" iconSize="w-12 h-12" />
               <div className="p-6 flex flex-col flex-1">
-                <span className="inline-block self-start px-3 py-1 mb-3 text-xs font-semibold rounded-full bg-[#1E3A8A]/10 text-[#1E3A8A]">
+                <span className="inline-block self-start px-3 py-1 mb-3 text-xs font-semibold rounded-full bg-brand/10 text-brand">
                   {post.category}
                 </span>
-                <h3 className="font-heading font-bold text-lg text-[#1E3A8A] mb-2 group-hover:text-primary transition-colors">
+                <h3 className="font-heading font-bold text-lg text-brand mb-2 group-hover:text-primary transition-colors">
                   {post.title}
                 </h3>
                 <p className="text-sm text-muted-foreground mb-4 flex-1">
@@ -56,7 +56,7 @@ const BlogSection = () => {
         </div>
 
         <div className="text-center mt-10">
-          <Button asChild className="bg-[#1E3A8A] hover:bg-[#1E3A8A]/90 text-white">
+          <Button asChild className="bg-brand-solid hover:bg-brand-solid/90 text-white">
             <Link to="/blog">
               View all posts
               <ArrowRight className="w-4 h-4 ml-2" />

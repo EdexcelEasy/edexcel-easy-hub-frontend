@@ -87,7 +87,7 @@ const IGCSESubjects = () => {
             <span className="inline-block px-4 py-1 rounded-full bg-primary/10 text-primary font-medium text-sm mb-4">
               IGCSE Programme
             </span>
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-[#1E3A8A] mb-4">
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-brand mb-4">
               IGCSE{" "}
               <span className="inline-block px-3 py-1 border-2 border-[#FACC15] rounded-lg">
                 Subjects
@@ -106,18 +106,18 @@ const IGCSESubjects = () => {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: index * 0.1 }}
-                  className="relative bg-card rounded-xl p-3 md:p-4 border border-border overflow-hidden group hover:border-[#1E3A8A] hover:shadow-[0_8px_30px_rgba(250,204,21,0.3)] transition-all cursor-pointer h-full"
+                  className="relative bg-card rounded-xl p-3 md:p-4 border border-border overflow-hidden group hover:border-brand hover:shadow-[0_8px_30px_rgba(250,204,21,0.3)] transition-all cursor-pointer h-full"
                 >
                   {/* Background Shape */}
                   <div className="absolute top-0 right-0 w-12 h-12 md:w-14 md:h-14 bg-muted/50 rounded-bl-[60px] -z-0" />
                   
                   {/* Icon */}
-                  <div className="relative z-10 w-8 h-8 md:w-10 md:h-10 rounded-lg border-2 border-[#1E3A8A]/20 flex items-center justify-center mb-2 md:mb-3 bg-background">
-                    <subject.icon className="w-4 h-4 md:w-5 md:h-5 text-[#1E3A8A]" />
+                  <div className="relative z-10 w-8 h-8 md:w-10 md:h-10 rounded-lg border-2 border-brand/20 flex items-center justify-center mb-2 md:mb-3 bg-background">
+                    <subject.icon className="w-4 h-4 md:w-5 md:h-5 text-brand" />
                   </div>
                   
                   {/* Content */}
-                  <h3 className="relative z-10 font-heading font-bold text-sm lg:text-base text-[#1E3A8A] mb-1">
+                  <h3 className="relative z-10 font-heading font-bold text-sm lg:text-base text-brand mb-1">
                     {subject.name}
                   </h3>
                   <p className="relative z-10 text-muted-foreground text-[10px] md:text-xs leading-tight hidden sm:block">
