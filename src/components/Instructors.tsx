@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { Youtube, ExternalLink, Globe } from "lucide-react";
 import instructorMohima from "@/assets/instructor-mohima.webp";
 import instructorTabeeb from "@/assets/instructor-tabeeb.webp";
-import instructorShamee from "@/assets/instructor-shamee.webp";
+import instructorMrimmoaee from "@/assets/instructor-mrimmoaee-ahmed.webp";
 
 // Mrimmoaee's personal website. Paste the full address here (e.g. "https://example.com")
 // and a "Visit website" link appears on her card. Leave it empty to hide the link.
@@ -34,7 +34,7 @@ const instructors = [
     experience: "5+ years of experience",
     youtube: null,
     website: MRIMMOAEE_WEBSITE_URL,
-    image: instructorShamee,
+    image: instructorMrimmoaee,
   },
 ];
 
