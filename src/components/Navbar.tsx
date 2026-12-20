@@ -265,15 +265,13 @@ const Navbar = () => {
                         </Link>
                         <div className="pl-3 space-y-1">
                           {igcseModularSubjects.map((subject) => (
-                            <a
+                            <Link
                               key={subject.slug}
-                              href={subject.url}
-                              target="_blank"
-                              rel="noopener noreferrer"
+                              to={`/igcse-modular-past-papers/${subject.slug}`}
                               className="block text-sm text-muted-foreground hover:text-brand hover:underline transition-all py-1"
                             >
                               {subject.name}
-                            </a>
+                            </Link>
                           ))}
                         </div>
                       </div>
@@ -403,16 +401,14 @@ const Navbar = () => {
                   <Link to="/igcse-modular-past-papers" onClick={() => setIsOpen(false)} className="block py-1.5 text-sm font-bold text-brand mt-2">IGCSE Modular</Link>
                   <div className="pl-3">
                     {igcseModularSubjects.map((subject) => (
-                      <a
+                      <Link
                         key={subject.slug}
-                        href={subject.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                        to={`/igcse-modular-past-papers/${subject.slug}`}
                         onClick={() => setIsOpen(false)}
                         className="block py-1.5 text-sm text-muted-foreground hover:text-brand"
                       >
                         {subject.name}
-                      </a>
+                      </Link>
                     ))}
                   </div>
                 </div>
