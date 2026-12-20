@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, ChevronDown } from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import logo from "@/assets/logo.webp";
+import { igcseModularSubjects } from "@/data/modularPastPapers";
 
 const igcseSubjects = [
   { name: "Chemistry", slug: "chemistry" },
@@ -46,15 +47,6 @@ const ialPastPaperSubjects = [
   { name: "IT", slug: "it" },
 ];
 
-const igcseModularPastPaperSubjects = [
-  { name: "Mathematics A", slug: "mathematics-a" },
-  { name: "Biology", slug: "biology" },
-  { name: "Chemistry", slug: "chemistry" },
-  { name: "Physics", slug: "physics" },
-  { name: "Science (Double Awards)", slug: "science-double-awards" },
-  { name: "English Language B", slug: "english-language-b" },
-  { name: "Accounting", slug: "accounting" },
-];
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -271,14 +263,16 @@ const Navbar = () => {
                           IGCSE Modular
                         </Link>
                         <div className="pl-3 space-y-1">
-                          {igcseModularPastPaperSubjects.map((subject) => (
-                            <Link
+                          {igcseModularSubjects.map((subject) => (
+                            <a
                               key={subject.slug}
-                              to={`/igcse-modular-past-papers/${subject.slug}`}
+                              href={subject.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
                               className="block text-sm text-muted-foreground hover:text-[#1E3A8A] hover:underline transition-all py-1"
                             >
                               {subject.name}
-                            </Link>
+                            </a>
                           ))}
                         </div>
                       </div>
@@ -403,15 +397,17 @@ const Navbar = () => {
                   </div>
                   <Link to="/igcse-modular-past-papers" onClick={() => setIsOpen(false)} className="block py-1.5 text-sm font-bold text-[#1E3A8A] mt-2">IGCSE Modular</Link>
                   <div className="pl-3">
-                    {igcseModularPastPaperSubjects.map((subject) => (
-                      <Link
+                    {igcseModularSubjects.map((subject) => (
+                      <a
                         key={subject.slug}
-                        to={`/igcse-modular-past-papers/${subject.slug}`}
+                        href={subject.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         onClick={() => setIsOpen(false)}
                         className="block py-1.5 text-sm text-muted-foreground hover:text-[#1E3A8A]"
                       >
                         {subject.name}
-                      </Link>
+                      </a>
                     ))}
                   </div>
                 </div>

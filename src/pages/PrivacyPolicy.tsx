@@ -1,0 +1,114 @@
+import { Link } from "react-router-dom";
+import LegalPage, { LegalSection, LEGAL_CONTACT_EMAIL } from "@/components/LegalPage";
+
+const ext = "text-[#1E3A8A] underline hover:text-primary";
+
+const PrivacyPolicy = () => (
+  <LegalPage title="Privacy Policy">
+    <LegalSection title="About this policy">
+      <p>
+        This Privacy Policy explains what information is collected when you use Edexcel Easy
+        (edexceleasy.org), how it is used, and the choices you have. Edexcel Easy is an
+        education website with revision resources and links to past papers for Edexcel
+        International GCSE and International A Level students.
+      </p>
+    </LegalSection>
+
+    <LegalSection title="Information we collect">
+      <p>
+        You can use Edexcel Easy without creating an account, and the site has no sign-up or
+        login. We do not ask for your name, email address or payment details on this website.
+      </p>
+      <p>
+        <strong>Messages you send us.</strong> The chat button and the buy buttons open
+        WhatsApp with a message ready for you to send. The website itself does not store what
+        you type. If you choose to send the message, WhatsApp delivers it to us, and we see the
+        details you share there (such as your name, phone number and message). We use them only
+        to answer you and to arrange any course or worksheet you ask about.
+      </p>
+      <p>
+        <strong>Technical information.</strong> Like most websites, the services that run this
+        site receive basic technical information when you visit, such as your IP address,
+        browser type and the page you asked for. The site is hosted by Netlify, which keeps
+        server logs to deliver and protect the site. Fonts are loaded from Google Fonts, so your
+        browser connects to Google's servers to download them.
+      </p>
+    </LegalSection>
+
+    <LegalSection title="Cookies">
+      <p>
+        Edexcel Easy does not currently set its own cookies for tracking or analytics. Some of
+        the services named on this page may use cookies or similar technology under their own
+        policies. You can block or delete cookies in your browser settings.
+      </p>
+    </LegalSection>
+
+    <LegalSection title="Advertising">
+      <p>
+        We may show advertising on Edexcel Easy in the future, including ads served by Google.
+        Once ads run, third-party vendors, including Google, may use cookies to serve ads based
+        on your previous visits to this website and other websites. Google's use of advertising
+        cookies lets it and its partners show you ads based on your visits to this site and
+        other sites on the internet.
+      </p>
+      <p>
+        You can opt out of personalised advertising by visiting Google's{" "}
+        <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" className={ext}>
+          Ads Settings
+        </a>
+        . You can also learn how Google uses information from sites that use its services on{" "}
+        <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer" className={ext}>
+          Google's partner sites page
+        </a>
+        .
+      </p>
+    </LegalSection>
+
+    <LegalSection title="Links to other websites">
+      <p>
+        Edexcel Easy links to other websites, including Pearson's official past papers and
+        specifications, YouTube, WhatsApp, Facebook, Instagram and Google. When you follow a
+        link you leave our site, and that website's own privacy policy applies.
+      </p>
+    </LegalSection>
+
+    <LegalSection title="Children">
+      <p>
+        Many of our visitors are school students. We do not knowingly collect personal
+        information from children through this website. If you are under 18, please ask a
+        parent or guardian before contacting us. If you believe a child has sent us personal
+        information and you want it removed, please contact us.
+      </p>
+    </LegalSection>
+
+    <LegalSection title="How long we keep information and your choices">
+      <p>
+        We keep WhatsApp conversations only as long as we need them to help you. You can ask us
+        to see, correct or delete the information you have sent us at any time.
+      </p>
+    </LegalSection>
+
+    <LegalSection title="Changes to this policy">
+      <p>
+        We may update this policy, for example when we add advertising. The date at the top of
+        this page shows when it last changed.
+      </p>
+    </LegalSection>
+
+    <LegalSection title="Contact">
+      <p>
+        Questions about this policy can be sent to{" "}
+        <a href={`mailto:${LEGAL_CONTACT_EMAIL}`} className={ext}>
+          {LEGAL_CONTACT_EMAIL}
+        </a>
+        . You can also read our{" "}
+        <Link to="/terms-and-conditions" className={ext}>
+          Terms and Conditions
+        </Link>
+        .
+      </p>
+    </LegalSection>
+  </LegalPage>
+);
+
+export default PrivacyPolicy;

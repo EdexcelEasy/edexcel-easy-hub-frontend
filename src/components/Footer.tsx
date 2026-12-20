@@ -1,4 +1,5 @@
 import { Mail, Phone, MapPin, Facebook, Instagram } from "lucide-react";
+import { Link } from "react-router-dom";
 import logo from "@/assets/logo.webp";
 
 const GoogleIcon = () => (
@@ -70,6 +71,14 @@ const Footer = () => {
 
         {/* Bottom Bar */}
         <div className="border-t border-primary-foreground/10 mt-12 pt-8 text-center">
+          <div className="flex items-center justify-center gap-6 mb-4 text-sm">
+            <Link to="/privacy-policy" className="text-primary-foreground/70 hover:text-accent transition-colors">
+              Privacy Policy
+            </Link>
+            <Link to="/terms-and-conditions" className="text-primary-foreground/70 hover:text-accent transition-colors">
+              Terms and Conditions
+            </Link>
+          </div>
           <p className="text-sm text-primary-foreground/60">
             © {currentYear} Edexcel Easy. All rights reserved.
           </p>

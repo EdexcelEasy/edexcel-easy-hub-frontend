@@ -1,47 +1,19 @@
 import { motion } from "framer-motion";
-import { ArrowLeft, Calculator, Dna, FlaskConical, Atom, Beaker, Languages, BookOpen } from "lucide-react";
+import { ArrowLeft, Calculator, Dna, FlaskConical, Atom, ExternalLink } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { igcseModularSubjects } from "@/data/modularPastPapers";
 
-const subjects = [
-  {
-    name: "Mathematics A",
-    slug: "mathematics-a",
-    icon: Calculator,
-  },
-  {
-    name: "Biology",
-    slug: "biology",
-    icon: Dna,
-  },
-  {
-    name: "Chemistry",
-    slug: "chemistry",
-    icon: FlaskConical,
-  },
-  {
-    name: "Physics",
-    slug: "physics",
-    icon: Atom,
-  },
-  {
-    name: "Science (Double Awards)",
-    slug: "science-double-awards",
-    icon: Beaker,
-  },
-  {
-    name: "English Language B",
-    slug: "english-language-b",
-    icon: Languages,
-  },
-  {
-    name: "Accounting",
-    slug: "accounting",
-    icon: BookOpen,
-  },
-];
+const icons = {
+  "mathematics-a": Calculator,
+  biology: Dna,
+  chemistry: FlaskConical,
+  physics: Atom,
+};
+
+const subjects = igcseModularSubjects.map((subject) => ({ ...subject, icon: icons[subject.slug] }));
 
 const IGCSEModularPastPapers = () => {
   return (
@@ -75,14 +47,21 @@ const IGCSEModularPastPapers = () => {
               </span>
             </h1>
             <p className="text-muted-foreground max-w-2xl mx-auto text-base md:text-lg">
-              Access past examination papers and mark schemes for all IGCSE Modular subjects.
+              Past examination papers and mark schemes for IGCSE Modular subjects, on Pearson's official website.
             </p>
           </motion.div>
 
           {/* Subjects List */}
           <div className="max-w-2xl mx-auto space-y-3">
             {subjects.map((subject, index) => (
-              <Link key={subject.name} to={`/igcse-modular-past-papers/${subject.slug}`}>
+              <a
+                key={subject.slug}
+                href={subject.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block"
+                aria-label={`${subject.name} (Modular) past papers on Pearson (opens in a new tab)`}
+              >
                 <motion.div
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
@@ -105,9 +84,11 @@ const IGCSEModularPastPapers = () => {
                     <h3 className="font-heading font-semibold text-[#1E3A8A] text-lg flex-1">
                       {subject.name}
                     </h3>
+
+                    <ExternalLink className="w-4 h-4 text-muted-foreground group-hover:text-[#1E3A8A] transition-colors" />
                   </div>
                 </motion.div>
-              </Link>
+              </a>
             ))}
           </div>
         </div>

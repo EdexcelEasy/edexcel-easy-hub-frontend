@@ -408,6 +408,10 @@ export const getRouteSeo = (rawPath: string): SeoOptions => {
         return simple("/buy-courses", "Edexcel IGCSE & IAL Online Courses", "Exam preparation courses for Edexcel IGCSE and International A Level subjects. Choose a subject to enrol and chat with Edexcel Easy on WhatsApp.", "Courses");
       case "cheatsheets":
         return simple("/cheatsheets", "IGCSE & IAL Cheatsheets", "Quick-reference cheatsheets to help you revise key concepts for Edexcel IGCSE and IAL efficiently.", "Cheatsheets");
+      case "privacy-policy":
+        return simple("/privacy-policy", "Privacy Policy", "How Edexcel Easy handles information, cookies and advertising.", "Privacy Policy");
+      case "terms-and-conditions":
+        return simple("/terms-and-conditions", "Terms and Conditions", "The terms for using Edexcel Easy, its revision resources and links to Pearson past papers.", "Terms and Conditions");
       case "igcse-modular-past-papers":
         return simple("/igcse-modular-past-papers", "Edexcel IGCSE Modular Past Papers", "Past examination papers and mark schemes for Edexcel IGCSE modular subjects.", "IGCSE Modular Past Papers");
     }
@@ -473,6 +477,8 @@ export const getPrerenderPaths = (): string[] => [
   ...blogPosts.map((p) => `/blog/${p.slug}`),
   "/buy-courses",
   "/pricing",
+  "/privacy-policy",
+  "/terms-and-conditions",
   ...getPaidWorksheetPaths(),
 ];
 
