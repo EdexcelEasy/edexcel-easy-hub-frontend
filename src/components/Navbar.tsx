@@ -291,13 +291,12 @@ const Navbar = () => {
             </a>
 
             {/* Worksheets */}
-            <a
-              href="/#worksheets"
-              onClick={handleSectionClick("worksheets")}
-              className="text-sm font-medium text-foreground/80 hover:text-primary transition-colors cursor-pointer"
+            <Link
+              to="/worksheets"
+              className="text-sm font-medium text-foreground/80 hover:text-primary transition-colors"
             >
               Worksheets
-            </a>
+            </Link>
 
             {/* Contact */}
             <a
@@ -421,13 +420,13 @@ const Navbar = () => {
               >
                 Instructors
               </a>
-              <a
-                href="/#worksheets"
-                onClick={handleSectionClick("worksheets")}
-                className="text-sm font-medium text-foreground/80 hover:text-primary transition-colors py-2 cursor-pointer"
+              <Link
+                to="/worksheets"
+                onClick={() => setIsOpen(false)}
+                className="text-sm font-medium text-foreground/80 hover:text-primary transition-colors py-2"
               >
                 Worksheets
-              </a>
+              </Link>
               <a
                 href="/#contact"
                 className="text-sm font-medium text-foreground/80 hover:text-primary transition-colors py-2"

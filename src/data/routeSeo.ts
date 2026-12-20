@@ -7,7 +7,7 @@ import { breadcrumbJsonLd, SITE_NAME, SITE_URL, type Crumb, type SeoOptions } fr
 import { getSubjectSeo, subjectSlugs } from "./subjectSeo";
 import { blogPosts } from "./blogPosts";
 import { getPearsonPaperLinks } from "./pearsonPapers";
-import { getPaidWorksheet, getPaidWorksheetPaths } from "./paidWorksheets";
+import { getAllPaidWorksheets, getPaidWorksheet, getPaidWorksheetGroups, getPaidWorksheetPaths } from "./paidWorksheets";
 import { getModularSubject, igcseModularSubjects } from "./modularPastPapers";
 import {
   getIalUnits,
@@ -367,6 +367,27 @@ const blogPostSeo = (slug: string): SeoOptions | null => {
   );
 };
 
+const worksheetListSeo = (): SeoOptions => {
+  const subjects = getPaidWorksheetGroups().map((g) => `${g.levelLabel} ${g.subjectLabel}`);
+  return page(
+    {
+      title: `Edexcel IGCSE & IAL Worksheets by Subject | ${SITE_NAME}`,
+      description: `Exam-style worksheets for Edexcel IGCSE and International A Level students, sorted by subject${
+        subjects.length ? `: ${subjects.join(", ")}` : ""
+      }. Past paper questions with space to answer and mark scheme points.`,
+      path: "/worksheets",
+      keywords: ["Edexcel worksheets", "IGCSE worksheets", "IAL worksheets", ...subjects.map((s) => `${s} worksheets`)],
+      jsonLd: [
+        itemList(
+          "Edexcel Easy worksheets",
+          getAllPaidWorksheets().map((e) => ({ name: e.ws.seoTitle, path: e.path })),
+        ),
+      ],
+    },
+    [home, { name: "Worksheets", path: "/worksheets" }],
+  );
+};
+
 const simple = (path: string, title: string, description: string, crumbName: string): SeoOptions =>
   page({ title: `${title} | ${SITE_NAME}`, description, path }, [home, { name: crumbName, path }]);
 
@@ -413,6 +434,8 @@ export const getRouteSeo = (rawPath: string): SeoOptions => {
         return simple("/privacy-policy", "Privacy Policy", "How Edexcel Easy handles information, cookies and advertising.", "Privacy Policy");
       case "terms-and-conditions":
         return simple("/terms-and-conditions", "Terms and Conditions", "The terms for using Edexcel Easy, its revision resources and links to Pearson past papers.", "Terms and Conditions");
+      case "worksheets":
+        return worksheetListSeo();
       case "igcse-modular-past-papers":
         return simple("/igcse-modular-past-papers", "Edexcel IGCSE Modular Past Papers", "Past examination papers and mark schemes for Edexcel IGCSE modular subjects.", "IGCSE Modular Past Papers");
     }
@@ -494,6 +517,7 @@ export const getPrerenderPaths = (): string[] => [
   "/pricing",
   "/privacy-policy",
   "/terms-and-conditions",
+  "/worksheets",
   ...getPaidWorksheetPaths(),
 ];
 

@@ -110,7 +110,7 @@ export const llmsTxt = () => {
   const sections: [string, string[]][] = [
     ["Past papers", pick((p) => /^\/(igcse|ial|igcse-modular)-past-papers(\/|$)/.test(p))],
     ["Subject specifications", pick((p) => /^\/(igcse|ial)-subjects$/.test(p) || /^\/(igcse|ial)\/[^/]+$/.test(p))],
-    ["Worksheets", pick((p) => p.startsWith("/worksheets/"))],
+    ["Worksheets", pick((p) => p === "/worksheets" || p.startsWith("/worksheets/"))],
     ["Courses and classes", pick((p) => p === "/buy-courses" || p === "/pricing")],
     ["Blog", pick((p) => p.startsWith("/blog"))],
   ];

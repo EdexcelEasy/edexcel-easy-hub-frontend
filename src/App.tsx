@@ -36,6 +36,7 @@ const CheatsheetSubjects = lazy(() => import("./pages/CheatsheetSubjects"));
 const WorksheetUnits = lazy(() => import("./pages/WorksheetUnits"));
 const WorksheetDetail = lazy(() => import("./pages/WorksheetDetail"));
 const PaidWorksheetDetail = lazy(() => import("./pages/PaidWorksheetDetail"));
+const Worksheets = lazy(() => import("./pages/Worksheets"));
 
 const queryClient = new QueryClient();
 
@@ -74,6 +75,7 @@ const App = () => (
           <Route path="/resources/:curriculum/:subject" element={<SubjectResources />} />
           <Route path="/resources/ial/:subject/units" element={<IALResourceUnits />} />
           <Route path="/resources/ial/:subject/unit/:unit" element={<IALUnitResources />} />
+          <Route path="/worksheets" element={<Worksheets />} />
           <Route path="/worksheets/:curriculum/:subject" element={<WorksheetUnits />} />
           <Route path="/worksheets/:curriculum/:subject/unit/:unit" element={<WorksheetDetail />} />
           <Route path="/worksheets/:curriculum/:subject/unit/:unit/:slug" element={<PaidWorksheetDetail />} />
