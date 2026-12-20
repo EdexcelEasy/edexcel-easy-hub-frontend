@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowLeft, Calculator, Dna, FlaskConical, Atom, ExternalLink } from "lucide-react";
+import { ArrowLeft, Calculator, Dna, FlaskConical, Atom, ChevronRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import Navbar from "@/components/Navbar";
@@ -47,21 +47,14 @@ const IGCSEModularPastPapers = () => {
               </span>
             </h1>
             <p className="text-muted-foreground max-w-2xl mx-auto text-base md:text-lg">
-              Past examination papers and mark schemes for IGCSE Modular subjects, on Pearson's official website.
+              Question papers and mark schemes for IGCSE Modular subjects. Every file opens on Pearson's official website.
             </p>
           </motion.div>
 
           {/* Subjects List */}
           <div className="max-w-2xl mx-auto space-y-3">
             {subjects.map((subject, index) => (
-              <a
-                key={subject.slug}
-                href={subject.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block"
-                aria-label={`${subject.name} (Modular) past papers on Pearson (opens in a new tab)`}
-              >
+              <Link key={subject.slug} to={`/igcse-modular-past-papers/${subject.slug}`} className="block">
                 <motion.div
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
@@ -85,10 +78,10 @@ const IGCSEModularPastPapers = () => {
                       {subject.name}
                     </h3>
 
-                    <ExternalLink className="w-4 h-4 text-muted-foreground group-hover:text-brand transition-colors" />
+                    <ChevronRight className="w-4 h-4 text-muted-foreground group-hover:text-brand transition-colors" />
                   </div>
                 </motion.div>
-              </a>
+              </Link>
             ))}
           </div>
         </div>

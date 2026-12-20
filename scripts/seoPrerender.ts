@@ -108,7 +108,7 @@ export const llmsTxt = () => {
   };
   const pick = (test: (p: string) => boolean) => paths.filter(test).map(line);
   const sections: [string, string[]][] = [
-    ["Past papers", pick((p) => /^\/(igcse|ial)-past-papers(\/|$)/.test(p))],
+    ["Past papers", pick((p) => /^\/(igcse|ial|igcse-modular)-past-papers(\/|$)/.test(p))],
     ["Subject specifications", pick((p) => /^\/(igcse|ial)-subjects$/.test(p) || /^\/(igcse|ial)\/[^/]+$/.test(p))],
     ["Worksheets", pick((p) => p.startsWith("/worksheets/"))],
     ["Courses and classes", pick((p) => p === "/buy-courses" || p === "/pricing")],

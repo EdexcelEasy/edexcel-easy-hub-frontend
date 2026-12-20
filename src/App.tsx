@@ -16,6 +16,7 @@ const IALSubjects = lazy(() => import("./pages/IALSubjects"));
 const IALSubjectDetail = lazy(() => import("./pages/IALSubjectDetail"));
 const IGCSEPastPapers = lazy(() => import("./pages/IGCSEPastPapers"));
 const IGCSEModularPastPapers = lazy(() => import("./pages/IGCSEModularPastPapers"));
+const IGCSEModularPastPaperDetail = lazy(() => import("./pages/IGCSEModularPastPaperDetail"));
 const IGCSEPastPaperDetail = lazy(() => import("./pages/IGCSEPastPaperDetail"));
 const IALPastPapers = lazy(() => import("./pages/IALPastPapers"));
 const IALPastPaperDetail = lazy(() => import("./pages/IALPastPaperDetail"));
@@ -60,6 +61,7 @@ const App = () => (
           <Route path="/igcse-past-papers" element={<IGCSEPastPapers />} />
           <Route path="/igcse-past-papers/:subject" element={<IGCSEPastPaperDetail />} />
           <Route path="/igcse-modular-past-papers" element={<IGCSEModularPastPapers />} />
+          <Route path="/igcse-modular-past-papers/:subject" element={<IGCSEModularPastPaperDetail />} />
           <Route path="/ial-past-papers" element={<IALPastPapers />} />
           <Route path="/ial-past-papers/:subject" element={<IALPastPaperDetail />} />
           <Route path="/cheatsheets" element={<Cheatsheets />} />

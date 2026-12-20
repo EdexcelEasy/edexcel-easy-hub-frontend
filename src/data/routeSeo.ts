@@ -8,6 +8,7 @@ import { getSubjectSeo, subjectSlugs } from "./subjectSeo";
 import { blogPosts } from "./blogPosts";
 import { getPearsonPaperLinks } from "./pearsonPapers";
 import { getPaidWorksheet, getPaidWorksheetPaths } from "./paidWorksheets";
+import { getModularSubject, igcseModularSubjects } from "./modularPastPapers";
 import {
   getIalUnits,
   getIalYears,
@@ -421,6 +422,18 @@ export const getRouteSeo = (rawPath: string): SeoOptions => {
     if (isCurriculum(a)) return subjectPageSeo(a, b) || notFound(path);
     if (a === "igcse-past-papers") return pastPaperSubjectSeo("igcse", b) || notFound(path);
     if (a === "ial-past-papers") return pastPaperSubjectSeo("ial", b) || notFound(path);
+    if (a === "igcse-modular-past-papers") {
+      const m = getModularSubject(b);
+      if (!m) return notFound(path);
+      return page(
+        {
+          title: `Edexcel IGCSE ${m.name} Modular Past Papers (${m.code}) | ${SITE_NAME}`,
+          description: `Edexcel International GCSE ${m.name} Modular (${m.code}) question papers and mark schemes by exam series, linked to Pearson's official files.`,
+          path,
+        },
+        [home, { name: "IGCSE Modular Past Papers", path: "/igcse-modular-past-papers" }, { name: `${m.name} (Modular)`, path }],
+      );
+    }
     if (a === "blog") return blogPostSeo(b) || notFound(path);
     if (a === "cheatsheets") {
       return simple(path, "IGCSE Edexcel Cheatsheets by Subject", "Quick-reference cheatsheets for Edexcel IGCSE subjects.", "Cheatsheets");
@@ -471,6 +484,8 @@ export const getPrerenderPaths = (): string[] => [
   ...subjectSlugs.ial.map((s) => `/ial/${s}`),
   "/igcse-past-papers",
   "/ial-past-papers",
+  "/igcse-modular-past-papers",
+  ...igcseModularSubjects.map((s) => `/igcse-modular-past-papers/${s.slug}`),
   ...Object.keys(igcseSubjectNames).map((s) => `/igcse-past-papers/${s}`),
   ...Object.keys(ialSubjectNames).map((s) => `/ial-past-papers/${s}`),
   "/blog",
