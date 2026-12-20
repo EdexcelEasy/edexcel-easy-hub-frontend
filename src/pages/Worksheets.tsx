@@ -73,15 +73,10 @@ const Worksheets = () => {
                 transition={{ duration: 0.5, delay: 0.1 + gi * 0.1 }}
                 className="scroll-mt-24 rounded-2xl bg-card border border-brand/15 shadow-sm p-6 sm:p-8"
               >
-                <div className="flex flex-wrap items-end justify-between gap-3 mb-6 sm:mb-8 border-b border-border pb-4">
-                  <div>
-                    <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground mb-1">
-                      {group.levelLabel}
-                    </p>
-                    <h2 id={`${group.id}-heading`} className="font-heading font-bold text-2xl md:text-3xl text-brand">
-                      {group.levelLabel} {group.subjectLabel}
-                    </h2>
-                  </div>
+                <div className="flex flex-wrap items-baseline justify-between gap-3 mb-6 sm:mb-8 border-b border-border pb-4">
+                  <h2 id={`${group.id}-heading`} className="font-heading font-bold text-2xl md:text-3xl text-brand">
+                    {group.levelLabel} {group.subjectLabel}
+                  </h2>
                   <span className="text-sm text-muted-foreground">
                     {group.worksheets.length} {group.worksheets.length === 1 ? "worksheet" : "worksheets"}
                   </span>
