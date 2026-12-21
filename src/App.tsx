@@ -4,7 +4,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ThemeProvider } from "next-themes";
 import { lazy, Suspense } from "react";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import Index from "./pages/Index";
 import ScrollToTop from "./components/ScrollToTop";
 import FloatingChat from "./components/FloatingChat";
@@ -64,6 +64,8 @@ const App = () => (
           <Route path="/igcse-modular-past-papers" element={<IGCSEModularPastPapers />} />
           <Route path="/igcse-modular-past-papers/:subject" element={<IGCSEModularPastPaperDetail />} />
           <Route path="/ial-past-papers" element={<IALPastPapers />} />
+          {/* Old header link used "it"; send it to the real IT past papers page */}
+          <Route path="/ial-past-papers/it" element={<Navigate to="/ial-past-papers/information-technology" replace />} />
           <Route path="/ial-past-papers/:subject" element={<IALPastPaperDetail />} />
           <Route path="/cheatsheets" element={<Cheatsheets />} />
           <Route path="/cheatsheets/:category" element={<CheatsheetSubjects />} />
