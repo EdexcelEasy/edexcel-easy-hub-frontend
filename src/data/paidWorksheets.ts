@@ -20,6 +20,8 @@ export interface PaidWorksheet {
   intro: string;
   /** Short line at the bottom of the cover card */
   coverFacts: string;
+  /** Big icon on the cover card: "asterisk" (default) or "paper" (an exam paper) */
+  coverIcon?: "asterisk" | "paper";
   whatYouGet: string[];
   /** Ready message that opens in WhatsApp when "Click to buy" is pressed */
   buyMessage: string;
@@ -54,6 +56,27 @@ export const paidWorksheets: Record<string, PaidWorksheet[]> = {
         "Full video for all 24 question solutions",
       ],
       buyMessage: "Hi, I want to buy the IAL Physics Unit 1 Asterisk Questions worksheet.",
+    },
+  ],
+  // Added 21 Dec 2026. Price, cover and contents still to confirm with the user.
+  "ial/information-technology/1": [
+    {
+      slug: "predicted-paper",
+      seoTitle: "IAL IT Unit 1 Predicted Paper (WIT11)",
+      ogImage: "/og/ial-it-unit-1-predicted-paper.png",
+      eyebrow: "Pearson Edexcel IAL · Information Technology · WIT11",
+      headingLine1: "Unit 1",
+      headingHighlight: "Predicted",
+      headingRest: "Paper",
+      intro:
+        "A full predicted paper for IAL Information Technology Unit 1, written in the style of the real exam so you can practise under exam conditions before the day.",
+      coverFacts: "Full paper · Unit 1 · WIT11",
+      coverIcon: "paper",
+      whatYouGet: [
+        "A full predicted Unit 1 paper in the style of the real exam",
+        "Questions across hardware, networks, IT systems and data",
+      ],
+      buyMessage: "Hi, I want to buy the IAL IT Unit 1 Predicted Paper.",
     },
   ],
 };

@@ -1,4 +1,4 @@
-import { Asterisk, Lock } from "lucide-react";
+import { Asterisk, FileText, Lock } from "lucide-react";
 import type { PaidWorksheet } from "@/data/paidWorksheets";
 
 interface WorksheetCoverProps {
@@ -11,9 +11,10 @@ interface WorksheetCoverProps {
   className?: string;
 }
 
-/** The book-cover style card for a paid worksheet: blue gradient, title, big asterisk, facts at the bottom. */
+/** The book-cover style card for a paid worksheet: blue gradient, title, big icon, facts at the bottom. */
 const WorksheetCover = ({ ws, label, showPaid, size = "lg", className = "" }: WorksheetCoverProps) => {
   const sm = size === "sm";
+  const Icon = ws.coverIcon === "paper" ? FileText : Asterisk;
   return (
     <div
       className={`relative w-full aspect-[3/4] rounded-2xl border border-white/30 bg-gradient-to-br from-[#2F4FB0] via-[#3F68C8] to-[#5B8DE0] text-white flex flex-col shadow-[0_20px_50px_rgba(30,58,138,0.35)] ${
@@ -37,7 +38,11 @@ const WorksheetCover = ({ ws, label, showPaid, size = "lg", className = "" }: Wo
         <br />
         {ws.headingRest}
       </p>
-      <Asterisk className={`text-[#DBEAFE] ${sm ? "w-12 h-12 mt-6" : "w-16 h-16 mt-10"}`} strokeWidth={3} aria-hidden="true" />
+      <Icon
+        className={`text-[#DBEAFE] ${sm ? "w-12 h-12 mt-6" : "w-16 h-16 mt-10"}`}
+        strokeWidth={ws.coverIcon === "paper" ? 2.25 : 3}
+        aria-hidden="true"
+      />
       <p className={`mt-auto font-semibold ${sm ? "text-xs" : "text-sm"}`}>{ws.coverFacts}</p>
     </div>
   );
