@@ -45,11 +45,11 @@ const ExamPaperCover = ({ ws, label, showPaid, size = "lg", className = "" }: Wo
 
       <div className={`flex-1 flex flex-col ${sm ? "px-4 pt-3 pb-4" : "px-6 pt-5 pb-6"}`}>
         <p className={`font-medium text-[#4B5563] ${sm ? "text-[10px]" : "text-xs"}`}>{exam.level}</p>
-        <p className={`font-heading font-extrabold leading-tight ${sm ? "text-lg" : "text-2xl"}`}>{exam.subject}</p>
+        <p className={`font-heading font-extrabold leading-tight ${sm ? "text-base" : "text-xl"}`}>{exam.subject}</p>
         <div className={`h-[3px] bg-[#1E3A8A] ${sm ? "my-2" : "my-3"}`} />
 
         <p className={`font-semibold ${sm ? "text-xs" : "text-sm"}`}>{exam.unit}</p>
-        <p className={`font-heading font-extrabold leading-tight text-[#1E3A8A] ${sm ? "text-2xl" : "text-4xl"}`}>
+        <p className={`font-heading font-extrabold leading-tight text-[#1E3A8A] ${sm ? "text-2xl" : "text-[2rem]"}`}>
           {ws.headingHighlight}
           <br />
           {ws.headingRest}
@@ -66,7 +66,7 @@ const ExamPaperCover = ({ ws, label, showPaid, size = "lg", className = "" }: Wo
         </div>
 
         {/* Candidate detail lines */}
-        <div className={`mt-auto space-y-2 ${sm ? "text-[9px]" : "text-xs"} text-[#6B7280]`}>
+        <div className={`mt-auto pt-3 space-y-2 ${sm ? "text-[9px]" : "text-xs"} text-[#6B7280]`}>
           {["Candidate name", "Centre number"].map((field) => (
             <div key={field} className="flex items-end gap-2">
               <span className="shrink-0">{field}</span>
