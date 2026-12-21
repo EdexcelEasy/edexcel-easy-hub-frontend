@@ -20,7 +20,23 @@ export interface PaidWorksheet {
   intro: string;
   /** Short line at the bottom of the cover card */
   coverFacts: string;
+  /**
+   * Draw the cover as a white exam-paper front page (in the Edexcel paper style, with the
+   * Edexcel Easy name, never Pearson's logo) instead of the blue asterisk cover.
+   */
+  examCover?: {
+    /** e.g. "International Advanced Level" */
+    level: string;
+    /** e.g. "Information Technology" */
+    subject: string;
+    /** e.g. "Unit 1" */
+    unit: string;
+    /** Paper code it is modelled on, e.g. "WIT11" */
+    paperRef: string;
+  };
   whatYouGet: string[];
+  /** Price shown on the card badge and beside "Click to buy", e.g. "$10 USD". Leave out to show none. */
+  price?: string;
   /** Ready message that opens in WhatsApp when "Click to buy" is pressed */
   buyMessage: string;
 }
@@ -54,6 +70,33 @@ export const paidWorksheets: Record<string, PaidWorksheet[]> = {
         "Full video for all 24 question solutions",
       ],
       buyMessage: "Hi, I want to buy the IAL Physics Unit 1 Asterisk Questions worksheet.",
+    },
+  ],
+  // Added 21 Dec 2026. Cover drawn in code (user: "create a cover image following edexcel brand style"). Price $10 USD (user, 21 Dec). Contents still to confirm.
+  "ial/information-technology/1": [
+    {
+      slug: "predicted-paper",
+      seoTitle: "IAL IT Unit 1 Predicted Paper (WIT11)",
+      ogImage: "/og/ial-it-unit-1-predicted-paper.png",
+      eyebrow: "Pearson Edexcel IAL · Information Technology · WIT11",
+      headingLine1: "Unit 1",
+      headingHighlight: "Predicted",
+      headingRest: "Paper",
+      intro:
+        "A full predicted paper for IAL Information Technology Unit 1, written in the style of the real exam so you can practise under exam conditions before the day.",
+      coverFacts: "Full predicted paper · Edexcel Easy",
+      examCover: {
+        level: "International Advanced Level",
+        subject: "Information Technology",
+        unit: "Unit 1",
+        paperRef: "WIT11",
+      },
+      whatYouGet: [
+        "A full predicted Unit 1 paper in the style of the real exam",
+        "Questions across hardware, networks, IT systems and data",
+      ],
+      price: "$10 USD",
+      buyMessage: "Hi, I want to buy the IAL IT Unit 1 Predicted Paper.",
     },
   ],
 };

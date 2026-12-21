@@ -62,7 +62,14 @@ const PaidWorksheetDetail = () => {
                 >
                   Click to buy
                 </a>
-                <p className="mt-3 text-white/90 text-sm md:text-base">· one-time payment</p>
+                <p className="mt-3 text-white/90 text-sm md:text-base">
+                  {ws.price ? (
+                    <>
+                      <span className="font-heading font-extrabold text-white text-lg md:text-xl">{ws.price}</span>{" "}
+                    </>
+                  ) : null}
+                  · one-time payment
+                </p>
               </motion.div>
 
               {/* Cover card */}
