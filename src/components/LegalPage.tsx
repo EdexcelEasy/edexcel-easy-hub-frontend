@@ -15,7 +15,15 @@ export const LegalSection = ({ title, children }: { title: string; children: Rea
   </section>
 );
 
-const LegalPage = ({ title, children }: { title: string; children: ReactNode }) => (
+const LegalPage = ({
+  title,
+  lastUpdated = LEGAL_LAST_UPDATED,
+  children,
+}: {
+  title: string;
+  lastUpdated?: string;
+  children: ReactNode;
+}) => (
   <div className="min-h-screen bg-background">
     <Navbar />
     <main className="pt-24 pb-20">
@@ -28,7 +36,7 @@ const LegalPage = ({ title, children }: { title: string; children: ReactNode }) 
         </Button>
         <article className="max-w-3xl mx-auto">
           <h1 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-brand mb-3">{title}</h1>
-          <p className="text-sm text-muted-foreground mb-10">Last updated: {LEGAL_LAST_UPDATED}</p>
+          <p className="text-sm text-muted-foreground mb-10">Last updated: {lastUpdated}</p>
           {children}
         </article>
       </div>
