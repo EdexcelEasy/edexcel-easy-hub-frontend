@@ -4,7 +4,7 @@ import LegalPage, { LegalSection, LEGAL_CONTACT_EMAIL } from "@/components/Legal
 const ext = "text-brand underline hover:text-primary";
 
 const PrivacyPolicy = () => (
-  <LegalPage title="Privacy Policy">
+  <LegalPage title="Privacy Policy" lastUpdated="22 December 2026">
     <LegalSection title="About this policy">
       <p>
         This Privacy Policy explains what information is collected when you use Edexcel Easy
@@ -33,13 +33,27 @@ const PrivacyPolicy = () => (
         server logs to deliver and protect the site. Fonts are loaded from Google Fonts, so your
         browser connects to Google's servers to download them.
       </p>
+      <p>
+        <strong>Analytics.</strong> We use Google Analytics to understand how visitors use the
+        site, such as which pages are viewed, roughly where visitors are, and the type of
+        device and browser they use. We use this only to improve the site.
+      </p>
     </LegalSection>
 
     <LegalSection title="Cookies">
       <p>
-        Edexcel Easy does not currently set its own cookies for tracking or analytics. Some of
-        the services named on this page may use cookies or similar technology under their own
-        policies. You can block or delete cookies in your browser settings.
+        Google Analytics sets cookies (with names starting with "_ga") to tell visits apart and
+        count returning visitors. Some of the other services named on this page may use cookies
+        or similar technology under their own policies. You can block or delete cookies in your
+        browser settings, or stop Google Analytics on every site with Google's{" "}
+        <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer" className={ext}>
+          opt-out browser add-on
+        </a>
+        . Read more about{" "}
+        <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer" className={ext}>
+          how Google uses this information
+        </a>
+        .
       </p>
     </LegalSection>
 
