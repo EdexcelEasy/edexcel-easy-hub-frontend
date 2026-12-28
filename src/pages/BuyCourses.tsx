@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { getCourseWhatsAppLink } from "@/lib/whatsapp";
+import { getCourseWhatsAppLink, getLiveClassWhatsAppLink } from "@/lib/whatsapp";
 
 const recordedCourses = [
   {
@@ -37,10 +37,11 @@ const recordedCourses = [
   },
 ];
 
+// Every subject here is offered both as a recorded course and as live classes
 const levels: { id: string; name: string; note: string; subjects: { name: string; icon: LucideIcon }[] }[] = [
   {
     id: "IGCSE",
-    name: "IGCSE courses",
+    name: "IGCSE",
     note: "For students aged 14 to 16",
     subjects: [
       { name: "Physics", icon: Atom },
@@ -54,7 +55,7 @@ const levels: { id: string; name: string; note: string; subjects: { name: string
   },
   {
     id: "IAL",
-    name: "IAL courses",
+    name: "IAL",
     note: "International A Level",
     subjects: [
       { name: "Physics", icon: Atom },
@@ -67,6 +68,45 @@ const levels: { id: string; name: string; note: string; subjects: { name: string
 ];
 
 const focusRing = "focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#FACC15]";
+
+interface SubjectPickerProps {
+  action: string;
+  getLink: (level: string, subject: string) => string;
+  getLabel: (level: string, subject: string) => string;
+}
+
+/** Every subject as a tile, grouped by level. Tapping one opens WhatsApp with the message already written. */
+const SubjectPicker = ({ action, getLink, getLabel }: SubjectPickerProps) => (
+  <div className="space-y-8">
+    {levels.map((level) => (
+      <div key={level.id}>
+        <div className="flex flex-wrap items-baseline gap-x-3 mb-4">
+          <h4 className="font-heading text-lg font-bold text-brand">{level.name}</h4>
+          <span className="text-sm text-muted-foreground">{level.note}</span>
+        </div>
+        <ul className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+          {level.subjects.map((subject) => (
+            <li key={subject.name}>
+              <a
+                href={getLink(level.id, subject.name)}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={getLabel(level.id, subject.name)}
+                className={`group flex h-full flex-col gap-3 rounded-xl border-2 border-brand/25 bg-card p-4 hover:border-brand transition-colors sm:flex-row sm:items-center ${focusRing}`}
+              >
+                <subject.icon className="w-5 h-5 text-brand shrink-0" aria-hidden="true" />
+                <span className="flex-1 font-medium text-foreground leading-snug">{subject.name}</span>
+                <span className="text-sm font-semibold text-brand group-hover:underline underline-offset-4">
+                  {action}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+);
 
 const BuyCourses = () => (
   <div className="min-h-screen bg-background">
@@ -83,8 +123,7 @@ const BuyCourses = () => (
             </span>
           </h1>
           <p className="text-white/85 text-base md:text-lg max-w-2xl mb-8">
-            Watch recorded IT and ICT lessons at your own pace, or pick your subject and message us on WhatsApp to
-            enrol.
+            Buy a recorded course and watch it at your own pace, or join our live classes. Every subject comes both ways.
           </p>
           <div className="flex flex-wrap gap-3">
             <a
@@ -95,107 +134,101 @@ const BuyCourses = () => (
               Recorded courses
             </a>
             <a
-              href="#subjects"
+              href="#live"
               className={`inline-flex items-center rounded-lg border-2 border-white/40 px-5 py-3 text-sm font-semibold text-white hover:border-white transition-colors ${focusRing}`}
             >
-              Courses by subject
+              Live classes
             </a>
           </div>
         </div>
       </div>
     </header>
 
-    <main className="container mx-auto px-4">
-      <div className="max-w-6xl mx-auto">
-        {/* Recorded courses, each shown as a paused video */}
-        <section id="recorded" aria-labelledby="recorded-heading" className="scroll-mt-16 pt-14 md:pt-20">
-          <h2 id="recorded-heading" className="font-heading text-2xl md:text-3xl font-bold text-brand mb-2">
-            Recorded IT and ICT courses
-          </h2>
-          <p className="text-muted-foreground max-w-2xl mb-8">
-            Video lessons covering the IGCSE and IAL IT and ICT curricula.
-          </p>
+    <main>
+      <div className="container mx-auto px-4">
+        <div className="max-w-6xl mx-auto">
+          {/* Recorded courses, each shown as a paused video */}
+          <section id="recorded" aria-labelledby="recorded-heading" className="scroll-mt-16 pt-14 md:pt-20">
+            <h2 id="recorded-heading" className="font-heading text-2xl md:text-3xl font-bold text-brand mb-2">
+              Recorded courses
+            </h2>
+            <p className="text-muted-foreground max-w-2xl mb-8">
+              Video lessons to watch whenever you like. Start with one of these, or choose your subject below.
+            </p>
 
-          <div className="grid gap-x-6 gap-y-10 md:grid-cols-3">
-            {recordedCourses.map((course) => {
-              const name = `${course.level} ${course.title}`;
-              return (
-                <article key={name} className="flex flex-col">
-                  <div className="relative aspect-video md:aspect-[4/3] lg:aspect-video rounded-xl overflow-hidden bg-[#172E6E] text-white p-5 flex flex-col justify-between">
-                    <div className="flex items-start justify-between gap-3">
+            <div className="grid gap-6 md:grid-cols-3">
+              {recordedCourses.map((course) => {
+                const name = `${course.level} ${course.title}`;
+                return (
+                  <article key={name} className="flex flex-col rounded-2xl border-2 border-brand bg-card p-4">
+                    <div className="relative aspect-video md:aspect-square lg:aspect-video rounded-xl overflow-hidden bg-[#172E6E] text-white p-5 flex flex-col justify-between">
                       <h3 className="font-heading font-bold text-xl md:text-lg lg:text-2xl leading-tight">
                         <span className="block text-[#FACC15]">{course.level}</span>
                         {course.title}
                       </h3>
-                      <Play className="shrink-0 w-7 h-7 text-[#FACC15]" fill="currentColor" aria-hidden="true" />
-                    </div>
-                    <div>
-                      <p className="text-sm font-medium text-white/90 mb-2">{course.videos} videos</p>
-                      <div aria-hidden="true" className="relative h-1 rounded-full bg-white/25">
-                        <span className="absolute -top-1 left-0 w-3 h-3 rounded-full bg-[#FACC15]" />
+                      <div>
+                        <p className="flex items-center gap-2 text-sm font-medium text-white/90 mb-3">
+                          <Play className="w-4 h-4 text-[#FACC15]" fill="currentColor" aria-hidden="true" />
+                          {course.videos} videos
+                        </p>
+                        <div aria-hidden="true" className="relative h-1 rounded-full bg-white/25">
+                          <span className="absolute -top-1 left-0 w-3 h-3 rounded-full bg-[#FACC15]" />
+                        </div>
                       </div>
                     </div>
-                  </div>
 
-                  <p className="text-muted-foreground text-sm leading-relaxed mt-4 mb-5 flex-1">
-                    {course.description}
-                  </p>
-                  <a
-                    href={getCourseWhatsAppLink(`recorded ${name}`)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Enrol in ${name} on WhatsApp`}
-                    className={`inline-flex items-center justify-center gap-2 rounded-lg bg-brand-solid px-5 py-3 text-sm font-semibold text-white hover:bg-brand-solid/90 transition-colors ${focusRing}`}
-                  >
-                    <MessageCircle className="w-4 h-4" aria-hidden="true" />
-                    Enrol on WhatsApp
-                  </a>
-                </article>
-              );
-            })}
-          </div>
-        </section>
+                    <p className="text-muted-foreground text-sm leading-relaxed mt-4 mb-5 flex-1">
+                      {course.description}
+                    </p>
+                    <a
+                      href={getCourseWhatsAppLink(`recorded ${name}`)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Enrol in ${name} on WhatsApp`}
+                      className={`inline-flex items-center justify-center gap-2 rounded-lg bg-brand-solid px-5 py-3 text-sm font-semibold text-white hover:bg-brand-solid/90 transition-colors ${focusRing}`}
+                    >
+                      <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                      Enrol
+                    </a>
+                  </article>
+                );
+              })}
+            </div>
 
-        {/* Every subject, one tap from a WhatsApp enquiry */}
-        <section id="subjects" aria-labelledby="subjects-heading" className="scroll-mt-16 pt-16 md:pt-24 pb-20 md:pb-24">
-          <h2 id="subjects-heading" className="font-heading text-2xl md:text-3xl font-bold text-brand mb-2">
-            Courses by subject
-          </h2>
-          <p className="text-muted-foreground max-w-2xl mb-8">
-            Choose your subject to open WhatsApp and ask about enrolment and pricing.
-          </p>
-
-          <div className="grid gap-x-12 gap-y-12 md:grid-cols-2">
-            {levels.map((level) => (
-              <div key={level.id}>
-                <div className="flex flex-wrap items-baseline justify-between gap-x-4 border-b-2 border-brand pb-3">
-                  <h3 className="font-heading text-xl font-bold text-brand">{level.name}</h3>
-                  <span className="text-sm text-muted-foreground">{level.note}</span>
-                </div>
-                <ul>
-                  {level.subjects.map((subject) => (
-                    <li key={subject.name} className="border-b border-border">
-                      <a
-                        href={getCourseWhatsAppLink(`${level.id} - ${subject.name}`)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`Enrol in ${level.id} ${subject.name} on WhatsApp`}
-                        className={`group flex items-center gap-4 px-2 py-3.5 rounded-md hover:bg-[#FACC15]/10 transition-colors ${focusRing}`}
-                      >
-                        <subject.icon className="w-5 h-5 text-brand shrink-0" aria-hidden="true" />
-                        <span className="flex-1 font-medium text-foreground">{subject.name}</span>
-                        <span className="text-sm font-semibold text-brand group-hover:underline underline-offset-4">
-                          Enrol
-                        </span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </section>
+            <h3 className="font-heading text-xl md:text-2xl font-bold text-brand mt-12 mb-6">
+              Recorded courses by subject
+            </h3>
+            <SubjectPicker
+              action="Enrol"
+              getLink={(level, subject) => getCourseWhatsAppLink(`recorded ${level} ${subject}`)}
+              getLabel={(level, subject) => `Enrol in the recorded ${level} ${subject} course on WhatsApp`}
+            />
+          </section>
+        </div>
       </div>
+
+      {/* Live classes, on a yellow tint so the two ways to learn read as separate choices */}
+      <section
+        id="live"
+        aria-labelledby="live-heading"
+        className="scroll-mt-16 mt-16 md:mt-24 py-14 md:py-20 bg-[#FACC15]/15 dark:bg-[#FACC15]/5 border-t-4 border-[#FACC15]"
+      >
+        <div className="container mx-auto px-4">
+          <div className="max-w-6xl mx-auto">
+            <h2 id="live-heading" className="font-heading text-2xl md:text-3xl font-bold text-brand mb-2">
+              Live classes
+            </h2>
+            <p className="text-foreground/80 max-w-2xl mb-8">
+              Learn with a teacher in real time. Choose your subject to ask about class times and fees on WhatsApp.
+            </p>
+            <SubjectPicker
+              action="Join"
+              getLink={getLiveClassWhatsAppLink}
+              getLabel={(level, subject) => `Join ${level} ${subject} live classes on WhatsApp`}
+            />
+          </div>
+        </div>
+      </section>
     </main>
 
     <Footer />

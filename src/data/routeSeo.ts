@@ -435,7 +435,7 @@ export const getRouteSeo = (rawPath: string): SeoOptions => {
       case "booklets":
         return simple("/booklets", "Chapterwise IAL Maths Booklets: P1, P2, P3 & P4", "Chapterwise worksheet booklets for Edexcel IAL Pure Mathematics 1, 2, 3 and 4. Choose a booklet to see pricing.", "Booklets");
       case "buy-courses":
-        return simple("/buy-courses", "Edexcel IGCSE & IAL Online Courses", "Recorded IT and ICT courses and exam preparation courses for Edexcel IGCSE and International A Level subjects. Choose one to enrol and chat with Edexcel Easy on WhatsApp.", "Courses");
+        return simple("/buy-courses", "Edexcel IGCSE & IAL Online Courses", "Recorded courses and live classes for Edexcel IGCSE and International A Level subjects. Choose your subject to enrol and chat with Edexcel Easy on WhatsApp.", "Courses");
       case "cheatsheets":
         return simple("/cheatsheets", "IGCSE & IAL Cheatsheets", "Quick-reference cheatsheets to help you revise key concepts for Edexcel IGCSE and IAL efficiently.", "Cheatsheets");
       case "privacy-policy":
