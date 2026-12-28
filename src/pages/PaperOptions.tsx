@@ -33,6 +33,31 @@ const getPaperPaths = (
   return { qp: null, ms: null, data: null, examinerReport: null, extras: [] };
 };
 
+// Each type of file has its own color, so students can tell them apart at a glance.
+// Class names are written out in full because Tailwind only keeps the ones it can find in the source.
+const fileStyles = {
+  questionPaper: {
+    card: "border-brand hover:shadow-[0_8px_30px_rgba(30,58,138,0.25)]",
+    iconBox: "bg-brand/10 group-hover:bg-brand/20",
+    text: "text-brand",
+  },
+  markScheme: {
+    card: "border-green-600 dark:border-green-400 hover:shadow-[0_8px_30px_rgba(22,163,74,0.25)]",
+    iconBox: "bg-green-600/10 group-hover:bg-green-600/20 dark:bg-green-400/10 dark:group-hover:bg-green-400/20",
+    text: "text-green-700 dark:text-green-400",
+  },
+  dataFiles: {
+    card: "border-orange-500 dark:border-orange-400 hover:shadow-[0_8px_30px_rgba(249,115,22,0.25)]",
+    iconBox: "bg-orange-500/10 group-hover:bg-orange-500/20 dark:bg-orange-400/10 dark:group-hover:bg-orange-400/20",
+    text: "text-orange-700 dark:text-orange-400",
+  },
+  examinerReport: {
+    card: "border-purple-600 dark:border-purple-400 hover:shadow-[0_8px_30px_rgba(147,51,234,0.25)]",
+    iconBox: "bg-purple-600/10 group-hover:bg-purple-600/20 dark:bg-purple-400/10 dark:group-hover:bg-purple-400/20",
+    text: "text-purple-700 dark:text-purple-400",
+  },
+};
+
 const PaperOptions = () => {
   const { curriculum, subject, paper, year } = useParams<{
     curriculum: string;
@@ -56,6 +81,7 @@ const PaperOptions = () => {
       description: paths.qp ? "Click to open the examination question paper" : "Question paper not yet available",
       icon: FileText,
       type: "qp",
+      style: fileStyles.questionPaper,
       href: paths.qp,
     },
     {
@@ -63,6 +89,7 @@ const PaperOptions = () => {
       description: paths.ms ? "Click to open the official mark scheme" : "Mark scheme not yet available",
       icon: CheckSquare,
       type: "ms",
+      style: fileStyles.markScheme,
       href: paths.ms,
     },
     // Other files Pearson gives for this paper, e.g. the 2B and 2C mark schemes for Computer Science Paper 2
@@ -71,6 +98,8 @@ const PaperOptions = () => {
       description: "Click to open this file on Pearson's website",
       icon: CheckSquare,
       type: `extra-${i}`,
+      // Every extra file is a mark scheme for another version of the paper
+      style: fileStyles.markScheme,
       href: extra.url,
     })),
     // Data files are only shown where Pearson provides them (ICT Paper 2, IAL IT Units 2 and 4, Computer Science Paper 2)
@@ -81,6 +110,7 @@ const PaperOptions = () => {
             description: "Click to download the data files for this paper (Zip)",
             icon: FolderArchive,
             type: "data",
+            style: fileStyles.dataFiles,
             href: paths.data,
           },
         ]
@@ -93,6 +123,7 @@ const PaperOptions = () => {
             description: "Click to open the examiner's feedback on this paper",
             icon: ClipboardList,
             type: "examiner-report",
+            style: fileStyles.examinerReport,
             href: paths.examinerReport,
           },
         ]
@@ -148,15 +179,15 @@ const PaperOptions = () => {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: index * 0.1 }}
-                  className="bg-card rounded-xl border-2 border-brand p-5 sm:p-6 hover:shadow-[0_8px_30px_rgba(250,204,21,0.3)] hover:border-[#FACC15] transition-all cursor-pointer group"
+                  className={`bg-card rounded-xl border-2 p-5 sm:p-6 transition-all cursor-pointer group ${option.style.card}`}
                 >
                   <div className="flex flex-col items-center text-center">
-                    <div className="w-16 h-16 rounded-xl bg-brand/10 flex items-center justify-center mb-4 group-hover:bg-[#FACC15]/20 transition-colors">
-                      <option.icon className="w-8 h-8 text-brand" />
+                    <div className={`w-16 h-16 rounded-xl flex items-center justify-center mb-4 transition-colors ${option.style.iconBox}`}>
+                      <option.icon className={`w-8 h-8 ${option.style.text}`} />
                     </div>
-                    <h3 className="font-heading font-bold text-xl text-brand mb-2">{option.title}</h3>
+                    <h3 className={`font-heading font-bold text-xl mb-2 ${option.style.text}`}>{option.title}</h3>
                     <p className="text-muted-foreground text-sm mb-3">{option.description}</p>
-                    <div className="flex items-center gap-2 text-brand text-sm font-medium">
+                    <div className={`flex items-center gap-2 text-sm font-medium ${option.style.text}`}>
                       <Download className="w-4 h-4" />
                       <span>{option.href.toLowerCase().endsWith(".zip") ? "Download Zip" : "Open PDF"}</span>
                     </div>
