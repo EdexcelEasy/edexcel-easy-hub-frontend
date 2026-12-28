@@ -65,10 +65,12 @@ const PaidWorksheetDetail = () => {
                 <p className="mt-3 text-white/90 text-sm md:text-base">
                   {ws.price ? (
                     <>
-                      <span className="font-heading font-extrabold text-white text-lg md:text-xl">{ws.price}</span>{" "}
+                      <span className="font-heading font-extrabold text-white text-lg md:text-xl">{ws.price}</span> ·
+                      one-time payment
                     </>
-                  ) : null}
-                  · one-time payment
+                  ) : (
+                    "One-time payment"
+                  )}
                 </p>
               </motion.div>
 
