@@ -9,10 +9,6 @@ export const getCourseWhatsAppLink = (course: string) =>
     `Hi! I would like to buy the ${course} course. Could you please share the enrolment details and pricing?`,
   );
 
-/** Opens a WhatsApp chat asking to hear when a recorded course that is not ready yet comes out */
-export const getComingSoonWhatsAppLink = (course: string) =>
-  whatsAppLink(`Hi! Please tell me when the recorded ${course} course is ready.`);
-
 /** Opens a WhatsApp chat asking to join a subject's live classes */
 export const getLiveClassWhatsAppLink = (level: string, subject: string) =>
   whatsAppLink(`Hi! I would like to join the ${level} ${subject} live classes. Could you please share the class times and fees?`);
@@ -20,3 +16,7 @@ export const getLiveClassWhatsAppLink = (level: string, subject: string) =>
 /** Opens a WhatsApp chat with one teacher, greeting them by first name. The number has the country code and no +. */
 export const getTeacherWhatsAppLink = (number: string, name: string) =>
   whatsAppLink(`Hi ${name.split(" ")[0]}! I have a question about Edexcel Easy.`, number);
+
+/** Opens a WhatsApp chat asking to hear when a recorded course that is not ready yet comes out */
+export const getComingSoonWhatsAppLink = (course: string) =>
+  whatsAppLink(`Hi! Please tell me when the recorded ${course} course is ready.`);
