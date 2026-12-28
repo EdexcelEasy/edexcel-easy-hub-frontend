@@ -31,9 +31,9 @@ const PaidWorksheetDetail = () => {
               variant="ghost"
               className="mb-6 md:mb-10 -ml-3 text-white/80 hover:text-white hover:bg-white/10"
             >
-              <Link to={`/worksheets/${curriculum}/${subject}/unit/${unit}`}>
+              <Link to={ws.isPredictedPaper ? "/predicted-papers" : `/worksheets/${curriculum}/${subject}/unit/${unit}`}>
                 <ArrowLeft className="w-4 h-4 mr-2" />
-                Back to Unit {unit} worksheets
+                {ws.isPredictedPaper ? "Back to predicted papers" : `Back to Unit ${unit} worksheets`}
               </Link>
             </Button>
 

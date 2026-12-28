@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { getPaidWorksheets, whatsappBuyUrl } from "@/data/paidWorksheets";
+import { getUnitWorksheets, whatsappBuyUrl } from "@/data/paidWorksheets";
 import WorksheetCover from "@/components/WorksheetCover";
 
 const unitNamesMap: Record<string, Record<string, string>> = {
@@ -247,7 +247,7 @@ const WorksheetDetail = () => {
 
   // A unit can have its own paid worksheets (src/data/paidWorksheets.ts). Each one is shown in
   // its own section below the list, and can hide some or all of the numbered worksheet cards.
-  const unitPaidWorksheets = getPaidWorksheets(curriculum, subject, unit);
+  const unitPaidWorksheets = getUnitWorksheets(curriculum, subject, unit);
   const hiddenNumbers = unitPaidWorksheets.flatMap((p) => p.hidesWorksheets || []);
   const worksheets = defaultWorksheets
     .map((ws, i) => ({ ...ws, number: i + 1 }))

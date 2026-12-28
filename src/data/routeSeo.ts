@@ -8,7 +8,7 @@ import { getSubjectSeo, subjectSlugs } from "./subjectSeo";
 import { blogPosts } from "./blogPosts";
 import { getPearsonPaperLinks } from "./pearsonPapers";
 import { FREE_LESSONS, getCoursePath, getRecordedCourse, recordedCourses } from "./recordedCourses";
-import { getAllPaidWorksheets, getPaidWorksheet, getPaidWorksheetGroups, getPaidWorksheetPaths } from "./paidWorksheets";
+import { getListedWorksheets, getPaidWorksheet, getPaidWorksheetGroups, getPaidWorksheetPaths } from "./paidWorksheets";
 import { getModularSubject, igcseModularSubjects } from "./modularPastPapers";
 import {
   getIalUnits,
@@ -387,7 +387,7 @@ const worksheetListSeo = (): SeoOptions => {
       jsonLd: [
         itemList(
           "Edexcel Easy worksheets",
-          getAllPaidWorksheets().map((e) => ({ name: e.ws.seoTitle, path: e.path })),
+          getListedWorksheets().map((e) => ({ name: e.ws.seoTitle, path: e.path })),
         ),
       ],
     },

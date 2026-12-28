@@ -1,11 +1,11 @@
 // Paid worksheets sold by Edexcel Easy (the site's own products, not Pearson files).
 // Key format: "curriculum/subject/unit". Each one is shown in its own section on its unit's
-// worksheet page (book-cover card) and has its own page at
-// /worksheets/<curriculum>/<subject>/unit/<unit>/<slug>.
+// worksheet page (book-cover card), or on the Predicted papers page if it is a predicted paper,
+// and has its own page at /worksheets/<curriculum>/<subject>/unit/<unit>/<slug>.
 
 export interface PaidWorksheet {
   slug: string;
-  /** Also list it on the Predicted papers page */
+  /** List it on the Predicted papers page instead of the Worksheets pages */
   isPredictedPaper?: boolean;
   /** Standard numbered worksheet cards (1, 2, 3) to hide on this unit's page while this one is shown */
   hidesWorksheets?: number[];
@@ -107,6 +107,10 @@ export const paidWorksheets: Record<string, PaidWorksheet[]> = {
 export const getPaidWorksheets = (curriculum?: string, subject?: string, unit?: string) =>
   paidWorksheets[`${curriculum}/${subject}/${unit}`] || [];
 
+/** The unit's worksheets without predicted papers, for its worksheet page */
+export const getUnitWorksheets = (curriculum?: string, subject?: string, unit?: string) =>
+  getPaidWorksheets(curriculum, subject, unit).filter((ws) => !ws.isPredictedPaper);
+
 export const getPaidWorksheet = (
   curriculum?: string,
   subject?: string,
@@ -146,7 +150,7 @@ export interface PaidWorksheetEntry {
   ws: PaidWorksheet;
 }
 
-/** Every paid worksheet, in the order of the list above. */
+/** Every paid worksheet and predicted paper, in the order of the list above. */
 export const getAllPaidWorksheets = (): PaidWorksheetEntry[] =>
   Object.entries(paidWorksheets).flatMap(([key, list]) => {
     const [curriculum, subject, unit] = key.split("/");
@@ -167,6 +171,10 @@ export const subjectLabelOf = ({ curriculum, subject }: PaidWorksheetEntry) =>
 export const getPredictedPapers = (): PaidWorksheetEntry[] =>
   getAllPaidWorksheets().filter((entry) => entry.ws.isPredictedPaper);
 
+/** Every paid worksheet except the predicted papers, for the Worksheets page */
+export const getListedWorksheets = (): PaidWorksheetEntry[] =>
+  getAllPaidWorksheets().filter((entry) => !entry.ws.isPredictedPaper);
+
 export interface PaidWorksheetGroup {
   /** Anchor id on the Worksheets page, e.g. "ial-physics" */
   id: string;
@@ -182,7 +190,7 @@ export interface PaidWorksheetGroup {
 /** Worksheets grouped by level and subject (IAL Physics, IGCSE Chemistry...). Subjects with none are left out. */
 export const getPaidWorksheetGroups = (): PaidWorksheetGroup[] => {
   const groups: PaidWorksheetGroup[] = [];
-  for (const entry of getAllPaidWorksheets()) {
+  for (const entry of getListedWorksheets()) {
     const id = `${entry.curriculum}-${entry.subject}`;
     let group = groups.find((g) => g.id === id);
     if (!group) {
