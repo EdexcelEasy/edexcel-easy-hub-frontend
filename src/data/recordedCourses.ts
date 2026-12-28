@@ -6,6 +6,8 @@ export interface RecordedCourse {
   description: string;
   /** Exact price as students should see it, with its currency */
   price: string;
+  /** Set to true once the videos are ready to sell. Until then the course and its page say "Coming soon". */
+  isAvailable?: boolean;
   /** Number of videos, for courses whose video titles are not listed yet */
   videos?: number;
   /** Key in subjectSpecs.ts, for courses that follow a subject's specification topic by topic */

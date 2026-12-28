@@ -118,10 +118,10 @@ export const getPaidWorksheet = (
   slug?: string,
 ) => getPaidWorksheets(curriculum, subject, unit).find((w) => w.slug === slug);
 
-/** Course level names, shown on the Worksheets page */
+/** Course level names, shown on the Worksheets and Predicted papers pages */
 export const CURRICULUM_LABELS: Record<string, string> = { igcse: "IGCSE", ial: "IAL" };
 
-/** Subject names, shown on the Worksheets page. Add one here when a worksheet for a new subject is added. */
+/** Subject names, shown on the Worksheets and Predicted papers pages. Add one here when a worksheet for a new subject is added. */
 export const SUBJECT_LABELS: Record<string, string> = {
   physics: "Physics",
   chemistry: "Chemistry",
@@ -164,10 +164,6 @@ export const getAllPaidWorksheets = (): PaidWorksheetEntry[] =>
     }));
   });
 
-/** Level and subject of a worksheet, e.g. "IAL Information Technology" */
-export const subjectLabelOf = ({ curriculum, subject }: PaidWorksheetEntry) =>
-  `${CURRICULUM_LABELS[curriculum] || curriculum.toUpperCase()} ${SUBJECT_LABELS[subject] || titleCase(subject)}`;
-
 export const getPredictedPapers = (): PaidWorksheetEntry[] =>
   getAllPaidWorksheets().filter((entry) => entry.ws.isPredictedPaper);
 
@@ -176,7 +172,7 @@ export const getListedWorksheets = (): PaidWorksheetEntry[] =>
   getAllPaidWorksheets().filter((entry) => !entry.ws.isPredictedPaper);
 
 export interface PaidWorksheetGroup {
-  /** Anchor id on the Worksheets page, e.g. "ial-physics" */
+  /** Anchor id on its page, e.g. "ial-physics" */
   id: string;
   curriculum: string;
   subject: string;
@@ -187,10 +183,10 @@ export interface PaidWorksheetGroup {
   worksheets: PaidWorksheetEntry[];
 }
 
-/** Worksheets grouped by level and subject (IAL Physics, IGCSE Chemistry...). Subjects with none are left out. */
-export const getPaidWorksheetGroups = (): PaidWorksheetGroup[] => {
+/** Worksheets or papers grouped by level and subject (IAL Physics, IGCSE Chemistry...). Subjects with none are left out. */
+export const groupBySubject = (entries: PaidWorksheetEntry[]): PaidWorksheetGroup[] => {
   const groups: PaidWorksheetGroup[] = [];
-  for (const entry of getListedWorksheets()) {
+  for (const entry of entries) {
     const id = `${entry.curriculum}-${entry.subject}`;
     let group = groups.find((g) => g.id === id);
     if (!group) {
