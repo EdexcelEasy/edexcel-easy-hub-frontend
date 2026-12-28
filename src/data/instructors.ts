@@ -51,8 +51,8 @@ export const instructors: Instructor[] = [
       facebook: "https://www.facebook.com/240937902433689",
       instagram: "https://www.instagram.com/mrimmoaeeahmed/",
       tiktok: "",
-      whatsapp: "",
-      website: "",
+      whatsapp: "https://whatsapp.com/channel/0029VbD3XENCBtxNw2mwk70T",
+      website: "https://mrimmoaeeahmed.com",
     },
   },
   {
