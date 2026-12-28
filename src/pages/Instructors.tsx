@@ -78,13 +78,12 @@ const Instructors = () => (
                 {/* Fixed columns, so the figures line up with each other and from teacher to teacher */}
                 <ul className="mt-4 space-y-4 sm:col-start-2 lg:mt-0 lg:col-start-3 lg:row-start-1 lg:row-span-2">
                   {teacher.experience.map(({ years, label }) => (
-                    <li key={label} className="grid grid-cols-[4rem_9rem] md:grid-cols-[5.25rem_9rem] items-center gap-3">
+                    <li key={label} className="grid grid-cols-[4rem_10rem] md:grid-cols-[5.25rem_10rem] items-center gap-3">
                       <span className="font-heading text-4xl md:text-5xl font-bold leading-none text-brand lg:text-right">
                         {years}
                       </span>
                       <span className="text-sm leading-tight text-muted-foreground">
-                        years of <br />
-                        {label}
+                        years of {label}
                       </span>
                     </li>
                   ))}
