@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowLeft, Atom, Calculator, Code, Dna, Download, Monitor } from "lucide-react";
+import { ArrowLeft, Atom, Calculator, Code, Dna, Monitor } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import Navbar from "@/components/Navbar";
@@ -26,11 +26,12 @@ const subjects = [
     slug: "information-technology",
     icon: Monitor,
   },
+  {
+    name: "Computer Science",
+    slug: "computer-science",
+    icon: Code,
+  },
 ];
-
-// IAL Computer Science is a new subject: Pearson has no past papers for it yet, so we link the specification instead
-const COMPUTER_SCIENCE_SPEC_URL =
-  "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/computer-science/2026/specification-and-sample-assessments/ial-computer-science-specification.pdf";
 
 const IALPastPapers = () => {
   return (
@@ -71,7 +72,7 @@ const IALPastPapers = () => {
           {/* Subjects List */}
           <div className="max-w-2xl mx-auto space-y-3">
             {subjects.map((subject, index) => (
-              <Link key={subject.name} to={`/ial-past-papers/${subject.slug}`}>
+              <Link key={subject.name} to={`/ial-past-papers/${subject.slug}`} className="block">
                 <motion.div
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
@@ -99,33 +100,6 @@ const IALPastPapers = () => {
               </Link>
             ))}
           </div>
-
-          {/* Computer Science: specification only until Pearson publishes past papers */}
-          <motion.section
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-            className="max-w-2xl mx-auto mt-12"
-            aria-labelledby="ial-computer-science"
-          >
-            <h2 id="ial-computer-science" className="font-heading font-bold text-2xl text-brand mb-4">
-              Computer Science
-            </h2>
-            <div className="flex flex-col sm:flex-row sm:items-center gap-4 bg-card rounded-xl p-4 border border-border">
-              <div className="w-10 h-10 rounded-lg border-2 border-brand/20 flex items-center justify-center bg-background shrink-0">
-                <Code className="w-5 h-5 text-brand" />
-              </div>
-              <p className="text-muted-foreground flex-1">
-                IAL Computer Science is a new subject, so Pearson has no past papers for it yet. You can read the official specification now.
-              </p>
-              <Button asChild className="bg-brand-solid hover:bg-brand-solid/90 text-white shrink-0">
-                <a href={COMPUTER_SCIENCE_SPEC_URL} target="_blank" rel="noopener noreferrer">
-                  <Download className="w-4 h-4 mr-2" />
-                  Download Specification
-                </a>
-              </Button>
-            </div>
-          </motion.section>
         </div>
       </main>
 

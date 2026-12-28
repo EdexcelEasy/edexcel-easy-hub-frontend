@@ -52,6 +52,11 @@ const IALPastPaperDetail = () => {
               Edexcel International A Level {subjectName} past papers and mark schemes, unit by unit. Select a unit to view
               available past papers for {subjectName}.
             </p>
+            {subject === "computer-science" && (
+              <p className="text-muted-foreground max-w-2xl mx-auto text-sm mt-3">
+                This is a new subject, and its first exams are in June 2027. Until then, practise with Pearson's official sample papers.
+              </p>
+            )}
             {subject && subjectNames[subject] && (
               <p className="mt-3 text-sm">
                 <Link to={`/ial/${subject}`} className="text-primary underline underline-offset-4 hover:text-primary/80">
