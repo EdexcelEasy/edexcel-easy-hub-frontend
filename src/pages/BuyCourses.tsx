@@ -1,18 +1,8 @@
-import {
-  Atom,
-  Calculator,
-  Code,
-  Dna,
-  FlaskConical,
-  MessageCircle,
-  Monitor,
-  Pi,
-  Play,
-  type LucideIcon,
-} from "lucide-react";
+import { MessageCircle, Play } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { getCourseWhatsAppLink, getLiveClassWhatsAppLink } from "@/lib/whatsapp";
+import SubjectChooser from "@/components/SubjectChooser";
+import { getCourseWhatsAppLink } from "@/lib/whatsapp";
 
 const recordedCourses = [
   {
@@ -37,76 +27,7 @@ const recordedCourses = [
   },
 ];
 
-// Every subject here is offered both as a recorded course and as live classes
-const levels: { id: string; name: string; note: string; subjects: { name: string; icon: LucideIcon }[] }[] = [
-  {
-    id: "IGCSE",
-    name: "IGCSE",
-    note: "For students aged 14 to 16",
-    subjects: [
-      { name: "Physics", icon: Atom },
-      { name: "Chemistry", icon: FlaskConical },
-      { name: "Maths B", icon: Calculator },
-      { name: "Maths A", icon: Calculator },
-      { name: "Further Pure Maths", icon: Pi },
-      { name: "ICT", icon: Monitor },
-      { name: "Computer Science", icon: Code },
-    ],
-  },
-  {
-    id: "IAL",
-    name: "IAL",
-    note: "International A Level",
-    subjects: [
-      { name: "Physics", icon: Atom },
-      { name: "Maths", icon: Calculator },
-      { name: "Chemistry", icon: FlaskConical },
-      { name: "IT", icon: Monitor },
-      { name: "Biology", icon: Dna },
-    ],
-  },
-];
-
 const focusRing = "focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#FACC15]";
-
-interface SubjectPickerProps {
-  action: string;
-  getLink: (level: string, subject: string) => string;
-  getLabel: (level: string, subject: string) => string;
-}
-
-/** Every subject as a tile, grouped by level. Tapping one opens WhatsApp with the message already written. */
-const SubjectPicker = ({ action, getLink, getLabel }: SubjectPickerProps) => (
-  <div className="space-y-8">
-    {levels.map((level) => (
-      <div key={level.id}>
-        <div className="flex flex-wrap items-baseline gap-x-3 mb-4">
-          <h4 className="font-heading text-lg font-bold text-brand">{level.name}</h4>
-          <span className="text-sm text-muted-foreground">{level.note}</span>
-        </div>
-        <ul className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
-          {level.subjects.map((subject) => (
-            <li key={subject.name}>
-              <a
-                href={getLink(level.id, subject.name)}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={getLabel(level.id, subject.name)}
-                className={`group flex h-full flex-col gap-3 rounded-xl border-2 border-brand/25 bg-card p-4 hover:border-brand transition-colors sm:flex-row sm:items-center ${focusRing}`}
-              >
-                <subject.icon className="w-5 h-5 text-brand shrink-0" aria-hidden="true" />
-                <span className="flex-1 font-medium text-foreground leading-snug">{subject.name}</span>
-                <span className="text-sm font-semibold text-brand group-hover:underline underline-offset-4">
-                  {action}
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-    ))}
-  </div>
-);
 
 const BuyCourses = () => (
   <div className="min-h-screen bg-background">
@@ -134,10 +55,10 @@ const BuyCourses = () => (
               Recorded courses
             </a>
             <a
-              href="#live"
+              href="#subjects"
               className={`inline-flex items-center rounded-lg border-2 border-white/40 px-5 py-3 text-sm font-semibold text-white hover:border-white transition-colors ${focusRing}`}
             >
-              Live classes
+              Choose your subject
             </a>
           </div>
         </div>
@@ -194,38 +115,25 @@ const BuyCourses = () => (
                 );
               })}
             </div>
-
-            <h3 className="font-heading text-xl md:text-2xl font-bold text-brand mt-12 mb-6">
-              Recorded courses by subject
-            </h3>
-            <SubjectPicker
-              action="Enrol"
-              getLink={(level, subject) => getCourseWhatsAppLink(`recorded ${level} ${subject}`)}
-              getLabel={(level, subject) => `Enrol in the recorded ${level} ${subject} course on WhatsApp`}
-            />
           </section>
         </div>
       </div>
 
-      {/* Live classes, on a yellow tint so the two ways to learn read as separate choices */}
+      {/* Every subject, as a recorded course or as live classes */}
       <section
-        id="live"
-        aria-labelledby="live-heading"
-        className="scroll-mt-16 mt-16 md:mt-24 py-14 md:py-20 bg-[#FACC15]/15 dark:bg-[#FACC15]/5 border-t-4 border-[#FACC15]"
+        id="subjects"
+        aria-labelledby="subjects-heading"
+        className="scroll-mt-16 mt-14 md:mt-20 py-12 md:py-16 bg-[#FACC15]/15 dark:bg-[#FACC15]/5 border-t-4 border-[#FACC15]"
       >
         <div className="container mx-auto px-4">
           <div className="max-w-6xl mx-auto">
-            <h2 id="live-heading" className="font-heading text-2xl md:text-3xl font-bold text-brand mb-2">
-              Live classes
+            <h2 id="subjects-heading" className="font-heading text-2xl md:text-3xl font-bold text-brand mb-2">
+              Find your subject
             </h2>
-            <p className="text-foreground/80 max-w-2xl mb-8">
-              Learn with a teacher in real time. Choose your subject to ask about class times and fees on WhatsApp.
+            <p className="text-foreground/80 max-w-2xl mb-6">
+              Choose a subject, then buy the recorded course or join the live classes.
             </p>
-            <SubjectPicker
-              action="Join"
-              getLink={getLiveClassWhatsAppLink}
-              getLabel={(level, subject) => `Join ${level} ${subject} live classes on WhatsApp`}
-            />
+            <SubjectChooser />
           </div>
         </div>
       </section>
