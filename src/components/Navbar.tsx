@@ -57,7 +57,7 @@ const studyResources = [
   { name: "Courses", to: "/buy-courses" },
 ];
 
-type MenuSection = "home" | "subjects" | "papers" | "study" | "blog";
+type MenuSection = "home" | "subjects" | "papers" | "study" | "instructors" | "blog";
 
 /** Which menu item the current page belongs to, so the menu can show where the visitor is */
 const getActiveSection = (pathname: string): MenuSection | null => {
@@ -68,6 +68,7 @@ const getActiveSection = (pathname: string): MenuSection | null => {
   if (first === "igcse" || first === "ial") return rest.length === 3 ? "papers" : "subjects";
   if (first === "igcse-subjects" || first === "ial-subjects" || first === "resources") return "subjects";
   if (studyResources.some((item) => item.to === `/${first}`)) return "study";
+  if (first === "instructors") return "instructors";
   if (first === "blog") return "blog";
   return null;
 };
@@ -374,6 +375,15 @@ const Navbar = () => {
               </AnimatePresence>
             </div>
 
+            {/* Instructors */}
+            <Link
+              to="/instructors"
+              className={desktopItemClass("instructors")}
+              aria-current={currentPage("instructors")}
+            >
+              Instructors
+            </Link>
+
             {/* Blog */}
             <Link
               to="/blog"
@@ -473,6 +483,15 @@ const Navbar = () => {
                   ))}
                 </div>
               </div>
+
+              <Link
+                to="/instructors"
+                onClick={() => setIsOpen(false)}
+                className={mobileItemClass("instructors")}
+                aria-current={currentPage("instructors")}
+              >
+                Instructors
+              </Link>
 
               <Link
                 to="/blog"

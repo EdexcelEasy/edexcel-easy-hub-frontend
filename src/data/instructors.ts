@@ -1,0 +1,73 @@
+import mohima from "@/assets/instructor-mohima-portrait.webp";
+import tabeeb from "@/assets/instructor-tabeeb-portrait.webp";
+import mrimmoaee from "@/assets/instructor-mrimmoaee-ahmed.webp";
+
+export interface InstructorLinks {
+  youtube: string;
+  facebook: string;
+  instagram: string;
+  tiktok: string;
+  /** WhatsApp channel, e.g. "https://whatsapp.com/channel/..." */
+  whatsapp: string;
+  website: string;
+}
+
+export interface Instructor {
+  name: string;
+  /** Used in "Follow ..." */
+  shortName: string;
+  role: string;
+  experience: string;
+  image: string;
+  links: InstructorLinks;
+}
+
+// To add a link, paste the full address (starting with https://) between the quotes.
+// A button for it then appears under that teacher. Links left as "" stay hidden.
+export const instructors: Instructor[] = [
+  {
+    name: "Mohima Ahmed Sneha",
+    shortName: "Mohima",
+    role: "Physics & Maths Teacher",
+    experience: "7+",
+    image: mohima,
+    links: {
+      youtube: "https://www.youtube.com/@EdexcelEasy_MohimaAhmedSneha",
+      facebook: "",
+      instagram: "",
+      tiktok: "",
+      whatsapp: "",
+      website: "",
+    },
+  },
+  {
+    name: "Mrimmoaee Ahmed Shamee",
+    shortName: "Mrimmoaee",
+    role: "ICT & IT Teacher",
+    experience: "10+",
+    image: mrimmoaee,
+    links: {
+      youtube: "",
+      facebook: "https://www.facebook.com/240937902433689",
+      instagram: "https://www.instagram.com/mrimmoaeeahmed/",
+      tiktok: "",
+      whatsapp: "",
+      website: "",
+    },
+  },
+  {
+    name: "Tabeeb Hussain",
+    shortName: "Tabeeb",
+    role: "Biology Teacher",
+    experience: "4+",
+    image: tabeeb,
+    links: {
+      youtube: "",
+      facebook: "",
+      instagram: "",
+      tiktok: "",
+      whatsapp: "",
+      website: "",
+    },
+  },
+];
