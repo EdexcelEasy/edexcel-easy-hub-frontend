@@ -10,6 +10,9 @@ export type MorePaperEntry = [string, string, string?, [string, string][]?, stri
 const CH = "International-GCSE/Chemistry/2017/Exam-materials/";
 const ch = "International GCSE/Chemistry/2017/exam-materials/";
 
+// IAL Computer Science sample assessment materials
+const IAL_CS = "International Advanced Level/computer-science/2026/specification-and-sample-assessments/ial-computer-science-";
+
 export const morePearsonPaperPaths: Record<string, MorePaperEntry> = {
   "igcse/chemistry/2025-nov/paper1": [CH + "4ch1-1c-que-20251112.pdf", CH + "4ch1-1c-rms-20260122.pdf"],
   "igcse/chemistry/2025-nov/paper2": [CH + "4ch1-2c-que-20251118.pdf", CH + "4ch1-2c-rms-20260122.pdf"],
@@ -153,6 +156,12 @@ export const morePearsonPaperPaths: Record<string, MorePaperEntry> = {
   "igcse/human-biology/2019-jun/paper2": ["International GCSE/Human Biology/2017/Exam-materials/4HB1_02_que_20190510.pdf", "International GCSE/Human Biology/2017/Exam-materials/4HB1_02_rms_20190822.pdf"],
   "igcse/human-biology/2019-jun-r/paper1": ["International GCSE/Human Biology/2017/Exam-materials/4HB1_01R_que_20190508.pdf", "International GCSE/Human Biology/2017/Exam-materials/4HB1_01R_rms_20190822.pdf"],
   "igcse/human-biology/2019-jun-r/paper2": ["International GCSE/Human Biology/2017/Exam-materials/4HB1_02R_que_20190510.pdf", "International GCSE/Human Biology/2017/Exam-materials/4HB1_02R_rms_20190822.pdf"],
+  // IAL Computer Science (WCP01 to WCP04): sample papers only, as the first exams are in June 2027.
+  // Pearson puts two units in one PDF, questions and mark schemes together, so each link opens at the right page.
+  "ial/computer-science/sample/unit1": [IAL_CS + "ias-sam.pdf#page=3", IAL_CS + "ias-sam.pdf#page=14"],
+  "ial/computer-science/sample/unit2": [IAL_CS + "ias-sam.pdf#page=26", IAL_CS + "ias-sam.pdf#page=32", IAL_CS + "data-files-unit2.zip"],
+  "ial/computer-science/sample/unit3": [IAL_CS + "ial-sam.pdf#page=4", IAL_CS + "ial-sam.pdf#page=26"],
+  "ial/computer-science/sample/unit4": [IAL_CS + "ial-sam.pdf#page=50", IAL_CS + "ial-sam.pdf#page=61", IAL_CS + "data-files-unit4.zip"],
   // IGCSE Computer Science (4CP0). Paper 2 has a mark scheme for each language (2A, 2B, 2C); data files for 2023 onwards need a Pearson teacher login.
   // The last item is the examiner report; none found for June 2021, and for November 2021 Paper 2
   // Pearson only published a notice saying there is no report

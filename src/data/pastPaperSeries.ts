@@ -225,15 +225,12 @@ export const getIgcsePaperYears = (subject: string | undefined) => {
 
 // ---------- IAL ----------
 
-// IAL Computer Science is a new subject: Pearson has no past papers for it yet, so we link the specification instead
-export const IAL_COMPUTER_SCIENCE_SPEC_URL =
-  "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/computer-science/2026/specification-and-sample-assessments/ial-computer-science-specification.pdf";
-
 export const ialSubjectNames: Record<string, string> = {
   "physics": "Physics",
   "mathematics": "Mathematics",
   "biology": "Biology",
   "information-technology": "Information Technology",
+  "computer-science": "Computer Science",
 };
 
 const ialDefaultYears = [
@@ -330,6 +327,13 @@ const ialItYears = [
   "June 2019",
 ];
 
+// Pearson's official sample paper, for subjects whose first exams haven't happened yet
+export const SAMPLE_SERIES = "Sample Paper";
+
+// IAL Computer Science is new: first exams are in June 2027 (Units 1 and 2) and June 2028 (Units 3 and 4).
+// Add each exam series here once Pearson publishes it.
+const ialComputerScienceYears = [SAMPLE_SERIES];
+
 export const getIalYears = (subject: string) => {
   if (subject === "physics") {
     return ialPhysicsYears;
@@ -342,6 +346,9 @@ export const getIalYears = (subject: string) => {
   }
   if (subject === "information-technology") {
     return ialItYears;
+  }
+  if (subject === "computer-science") {
+    return ialComputerScienceYears;
   }
   return ialDefaultYears;
 };
@@ -367,7 +374,7 @@ export const getIalUnits = (subject: string) => {
       { name: "S1", id: "s1" },
     ];
   }
-  if (subject === "information-technology") {
+  if (subject === "information-technology" || subject === "computer-science") {
     return [
       { name: "Unit 1", id: "unit-1" },
       { name: "Unit 2", id: "unit-2" },
@@ -383,6 +390,7 @@ export const getIalUnits = (subject: string) => {
 // Map year strings to folder names, e.g. "2024 - June R" -> "2024-jun-r", "2025 - Nov" -> "2025-nov", "October 2025" -> "2025-oct"
 export const getYearFolder = (year: string): string | undefined => {
   const normalized = year.toLowerCase().trim();
+  if (normalized === SAMPLE_SERIES.toLowerCase()) return "sample";
   const yearMatch = normalized.match(/\b(20\d{2})\b/);
   const monthMatch = normalized.match(/\b(jan|jun|oct|nov)/);
   if (!yearMatch || !monthMatch) return undefined;

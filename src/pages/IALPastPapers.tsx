@@ -1,10 +1,9 @@
 import { motion } from "framer-motion";
-import { ArrowLeft, Atom, Calculator, Code, Dna, Download, Monitor } from "lucide-react";
+import { ArrowLeft, Atom, Calculator, Code, Dna, Monitor } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { IAL_COMPUTER_SCIENCE_SPEC_URL } from "@/data/pastPaperSeries";
 
 const subjects = [
   {
@@ -26,6 +25,11 @@ const subjects = [
     name: "Information Technology",
     slug: "information-technology",
     icon: Monitor,
+  },
+  {
+    name: "Computer Science",
+    slug: "computer-science",
+    icon: Code,
   },
 ];
 
@@ -95,30 +99,6 @@ const IALPastPapers = () => {
                 </motion.div>
               </Link>
             ))}
-
-            {/* Computer Science: specification only until Pearson publishes past papers */}
-            <a href={IAL_COMPUTER_SCIENCE_SPEC_URL} target="_blank" rel="noopener noreferrer" className="block">
-              <motion.div
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.4, delay: subjects.length * 0.05 }}
-              >
-                <div className="flex items-center gap-4 bg-card rounded-xl p-4 border border-border hover:border-brand hover:shadow-[0_8px_30px_rgba(250,204,21,0.3)] transition-all cursor-pointer group">
-                  <span className="text-muted-foreground font-medium text-sm w-6">{subjects.length + 1})</span>
-                  <div className="w-10 h-10 shrink-0 rounded-lg border-2 border-brand/20 flex items-center justify-center bg-background group-hover:border-brand/40 transition-colors">
-                    <Code className="w-5 h-5 text-brand" />
-                  </div>
-                  <div className="flex-1">
-                    <h3 className="font-heading font-semibold text-brand text-lg">Computer Science</h3>
-                    <p className="text-muted-foreground text-sm">New subject with no past papers yet. Read the official specification.</p>
-                  </div>
-                  <span className="flex items-center gap-2 text-brand text-sm font-medium shrink-0">
-                    <Download className="w-4 h-4" />
-                    <span className="hidden sm:inline">Specification</span>
-                  </span>
-                </div>
-              </motion.div>
-            </a>
           </div>
         </div>
       </main>
