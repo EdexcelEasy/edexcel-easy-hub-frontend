@@ -11,6 +11,7 @@ export interface PearsonPaperLinks {
   qp?: string;
   ms?: string;
   data?: string;
+  examinerReport?: string;
   // Other files for the same paper, such as the 2B and 2C mark schemes for IGCSE Computer Science Paper 2
   extras?: { label: string; url: string }[];
 }
@@ -102,11 +103,12 @@ export const getPearsonPaperLinks = (key: string): PearsonPaperLinks | null => {
   }
   const more = morePearsonPaperPaths[key];
   if (!more) return null;
-  const [qp, ms, data, extras] = more;
+  const [qp, ms, data, extras, examinerReport] = more;
   return {
     qp: toPearsonUrl(qp),
     ms: toPearsonUrl(ms),
     data: toPearsonUrl(data),
+    examinerReport: toPearsonUrl(examinerReport),
     extras: (extras || []).map(([label, path]) => ({ label, url: encodeURI(PEARSON_BASE + path) })),
   };
 };
@@ -114,7 +116,7 @@ export const getPearsonPaperLinks = (key: string): PearsonPaperLinks | null => {
 // All Pearson links, for checking that they still open.
 export const allPearsonPaperUrls = (): string[] => [
   ...Object.values(pearsonPaperPaths).flatMap((e) => [e.qp, e.ms, e.data]),
-  ...Object.values(morePearsonPaperPaths).flatMap(([qp, ms, data, extras]) => [qp, ms, data, ...(extras || []).map((x) => x[1])]),
+  ...Object.values(morePearsonPaperPaths).flatMap(([qp, ms, data, extras, examinerReport]) => [qp, ms, data, examinerReport, ...(extras || []).map((x) => x[1])]),
 ]
   .filter((p): p is string => Boolean(p))
   .map((p) => encodeURI(PEARSON_BASE + p));

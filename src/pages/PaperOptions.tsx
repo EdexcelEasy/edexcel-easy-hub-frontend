@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowLeft, FileText, CheckSquare, Download, FolderArchive } from "lucide-react";
+import { ArrowLeft, FileText, CheckSquare, ClipboardList, Download, FolderArchive } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import Navbar from "@/components/Navbar";
@@ -14,12 +14,12 @@ const getPaperPaths = (
   subject: string,
   paper: string,
   year: string,
-): { qp: string | null; ms: string | null; data: string | null; extras: { label: string; url: string }[] } => {
+): { qp: string | null; ms: string | null; data: string | null; examinerReport: string | null; extras: { label: string; url: string }[] } => {
   const yearFolder = getYearFolder(year);
   const paperPrefix = getPaperPrefix(paper, curriculum);
 
   if (!yearFolder || !paperPrefix) {
-    return { qp: null, ms: null, data: null, extras: [] };
+    return { qp: null, ms: null, data: null, examinerReport: null, extras: [] };
   }
 
   const key = `${curriculum}/${subject}/${yearFolder}/${paperPrefix}`;
@@ -27,10 +27,10 @@ const getPaperPaths = (
   // Every paper links to Pearson's own free files; nothing is hosted on this site
   const pearson = getPearsonPaperLinks(key);
   if (pearson) {
-    return { qp: pearson.qp || null, ms: pearson.ms || null, data: pearson.data || null, extras: pearson.extras || [] };
+    return { qp: pearson.qp || null, ms: pearson.ms || null, data: pearson.data || null, examinerReport: pearson.examinerReport || null, extras: pearson.extras || [] };
   }
 
-  return { qp: null, ms: null, data: null, extras: [] };
+  return { qp: null, ms: null, data: null, examinerReport: null, extras: [] };
 };
 
 const PaperOptions = () => {
@@ -82,6 +82,18 @@ const PaperOptions = () => {
             icon: FolderArchive,
             type: "data",
             href: paths.data,
+          },
+        ]
+      : []),
+    // Examiner reports are only shown where Pearson has a public one
+    ...(paths.examinerReport
+      ? [
+          {
+            title: "Examiner Report",
+            description: "Click to open the examiner's feedback on this paper",
+            icon: ClipboardList,
+            type: "examiner-report",
+            href: paths.examinerReport,
           },
         ]
       : []),

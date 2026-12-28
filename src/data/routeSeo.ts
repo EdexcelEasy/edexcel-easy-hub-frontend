@@ -44,8 +44,8 @@ const IGCSE_PAPER_EXTRAS: Record<string, { files: string; keywords: string[] }> 
     keywords: ["IGCSE ICT past papers", "4IT1 past papers", "IGCSE ICT data files", "IGCSE ICT Paper 2 data files", "IGCSE ICT mark schemes"],
   },
   "computer-science": {
-    files: "question papers and mark schemes, including the Paper 2 programming mark schemes",
-    keywords: ["IGCSE Computer Science past papers", "4CP0 past papers", "IGCSE Computer Science mark schemes", "IGCSE CS Paper 2"],
+    files: "question papers, mark schemes and examiner reports, including the Paper 2 programming mark schemes",
+    keywords: ["IGCSE Computer Science past papers", "4CP0 past papers", "IGCSE Computer Science mark schemes", "IGCSE Computer Science examiner reports", "IGCSE CS Paper 2"],
   },
   physics: {
     files: "question papers and mark schemes for Paper 1 and Paper 2, including the R papers",
