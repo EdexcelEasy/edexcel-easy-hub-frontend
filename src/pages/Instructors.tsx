@@ -69,22 +69,24 @@ const Instructors = () => (
                 />
 
                 <div>
-                  <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-x-8 gap-y-4">
+                  <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-x-8 gap-y-4">
                     <div>
                       <h2 className="font-heading text-2xl md:text-3xl font-bold text-brand leading-tight">
                         {teacher.name}
                       </h2>
                       <p className="mt-1 text-base md:text-lg text-foreground/80">{teacher.role}</p>
                     </div>
-                    <p className="flex items-center gap-3 text-brand">
-                      <span className="font-heading text-4xl md:text-5xl font-bold leading-none">
-                        {teacher.experience}
-                      </span>
-                      <span className="text-sm leading-tight text-muted-foreground">
-                        years of <br />
-                        experience
-                      </span>
-                    </p>
+                    <ul className="flex flex-wrap gap-x-8 gap-y-3">
+                      {teacher.experience.map(({ years, label }) => (
+                        <li key={label} className="flex items-center gap-3 text-brand">
+                          <span className="font-heading text-4xl md:text-5xl font-bold leading-none">{years}</span>
+                          <span className="max-w-[9rem] text-sm leading-tight text-muted-foreground">
+                            years of <br />
+                            {label}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
 
                   {teacher.bio && (

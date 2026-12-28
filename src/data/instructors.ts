@@ -17,7 +17,8 @@ export interface Instructor {
   /** Used in "Follow ..." */
   shortName: string;
   role: string;
-  experience: string;
+  /** One entry per kind of experience, e.g. { years: "10+", label: "teaching experience" } */
+  experience: { years: string; label: string }[];
   /** Optional: what they teach, shown as a list under their name */
   subjects?: string[];
   /** Optional: a sentence or two about them */
@@ -33,7 +34,7 @@ export const instructors: Instructor[] = [
     name: "Mohima Ahmed Sneha",
     shortName: "Mohima",
     role: "Physics & Maths Teacher",
-    experience: "7+",
+    experience: [{ years: "7+", label: "experience" }],
     image: mohima,
     links: {
       youtube: "https://www.youtube.com/@EdexcelEasy_MohimaAhmedSneha",
@@ -48,7 +49,10 @@ export const instructors: Instructor[] = [
     name: "Mrimmoaee Ahmed",
     shortName: "Mrimmoaee",
     role: "Software Engineer & Teacher",
-    experience: "10+",
+    experience: [
+      { years: "10+", label: "teaching experience" },
+      { years: "8+", label: "software engineering experience" },
+    ],
     subjects: ["IGCSE ICT", "IGCSE Computer Science", "IAL Computer Science", "IAL IT", "Chemistry"],
     bio: "Mrimmoaee is a software engineer who teaches Edexcel students online. She makes video lessons on YouTube and shares coding tricks, exam tips and common mistakes to help students prepare for their exams.",
     image: mrimmoaee,
@@ -65,7 +69,7 @@ export const instructors: Instructor[] = [
     name: "Tabeeb Hussain",
     shortName: "Tabeeb",
     role: "Biology Teacher",
-    experience: "4+",
+    experience: [{ years: "4+", label: "experience" }],
     image: tabeeb,
     links: {
       youtube: "",
