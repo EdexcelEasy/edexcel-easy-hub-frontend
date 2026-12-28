@@ -5,6 +5,8 @@
 
 export interface PaidWorksheet {
   slug: string;
+  /** Also list it on the Predicted papers page */
+  isPredictedPaper?: boolean;
   /** Standard numbered worksheet cards (1, 2, 3) to hide on this unit's page while this one is shown */
   hidesWorksheets?: number[];
   /** Browser tab and search title (site name is added after it) */
@@ -76,6 +78,7 @@ export const paidWorksheets: Record<string, PaidWorksheet[]> = {
   "ial/information-technology/1": [
     {
       slug: "predicted-paper",
+      isPredictedPaper: true,
       seoTitle: "IAL IT Unit 1 Predicted Paper (WIT11)",
       ogImage: "/og/ial-it-unit-1-predicted-paper.png",
       eyebrow: "Pearson Edexcel IAL · Information Technology · WIT11",
@@ -156,6 +159,13 @@ export const getAllPaidWorksheets = (): PaidWorksheetEntry[] =>
       ws,
     }));
   });
+
+/** Level and subject of a worksheet, e.g. "IAL Information Technology" */
+export const subjectLabelOf = ({ curriculum, subject }: PaidWorksheetEntry) =>
+  `${CURRICULUM_LABELS[curriculum] || curriculum.toUpperCase()} ${SUBJECT_LABELS[subject] || titleCase(subject)}`;
+
+export const getPredictedPapers = (): PaidWorksheetEntry[] =>
+  getAllPaidWorksheets().filter((entry) => entry.ws.isPredictedPaper);
 
 export interface PaidWorksheetGroup {
   /** Anchor id on the Worksheets page, e.g. "ial-physics" */

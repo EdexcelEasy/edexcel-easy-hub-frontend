@@ -23,8 +23,10 @@ const IALPastPaperDetail = lazy(() => import("./pages/IALPastPaperDetail"));
 const Pricing = lazy(() => import("./pages/Pricing"));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 const TermsAndConditions = lazy(() => import("./pages/TermsAndConditions"));
-const BuyCourses = lazy(() => import("./pages/BuyCourses"));
+const RecordedCourses = lazy(() => import("./pages/RecordedCourses"));
+const LiveCourses = lazy(() => import("./pages/LiveCourses"));
 const RecordedCourseDetail = lazy(() => import("./pages/RecordedCourseDetail"));
+const PredictedPapers = lazy(() => import("./pages/PredictedPapers"));
 const Booklets = lazy(() => import("./pages/Booklets"));
 const Instructors = lazy(() => import("./pages/Instructors"));
 const Blog = lazy(() => import("./pages/Blog"));
@@ -57,8 +59,11 @@ const App = () => (
         <Suspense fallback={<div className="min-h-screen bg-background" />}>
         <Routes>
           <Route path="/" element={<Index />} />
-          <Route path="/buy-courses" element={<BuyCourses />} />
-          <Route path="/buy-courses/:slug" element={<RecordedCourseDetail />} />
+          <Route path="/recorded-courses" element={<RecordedCourses />} />
+          <Route path="/recorded-courses/:slug" element={<RecordedCourseDetail />} />
+          <Route path="/live-courses" element={<LiveCourses />} />
+          {/* The single courses page this replaced */}
+          <Route path="/buy-courses" element={<Navigate to="/recorded-courses" replace />} />
           <Route path="/igcse-subjects" element={<IGCSESubjects />} />
           <Route path="/igcse/:subject" element={<IGCSESubjectDetail />} />
           <Route path="/ial-subjects" element={<IALSubjects />} />
@@ -76,6 +81,7 @@ const App = () => (
           <Route path="/pricing" element={<Pricing />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
+          <Route path="/predicted-papers" element={<PredictedPapers />} />
           <Route path="/booklets" element={<Booklets />} />
           <Route path="/instructors" element={<Instructors />} />
           <Route path="/blog" element={<Blog />} />

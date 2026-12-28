@@ -68,8 +68,8 @@ const CourseDetail = ({ course }: { course: RecordedCourse }) => {
         <div className="container mx-auto px-4">
           <div className="max-w-6xl mx-auto">
             <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-1.5 text-sm text-white/80">
-              <Link to="/buy-courses" className={`rounded hover:text-white hover:underline underline-offset-4 ${focusRing}`}>
-                Courses
+              <Link to="/recorded-courses" className={`rounded hover:text-white hover:underline underline-offset-4 ${focusRing}`}>
+                Recorded courses
               </Link>
               <ChevronRight className="w-4 h-4" aria-hidden="true" />
               <span aria-current="page">{name}</span>

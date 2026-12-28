@@ -54,7 +54,10 @@ const ialPastPaperSubjects = [
 const studyResources = [
   { name: "Booklets", to: "/booklets" },
   { name: "Worksheets", to: "/worksheets" },
-  { name: "Courses", to: "/buy-courses" },
+  { name: "Recorded courses", to: "/recorded-courses" },
+  { name: "Live courses", to: "/live-courses" },
+  { name: "Predicted papers", to: "/predicted-papers" },
+  { name: "Cheat sheets and formulas", to: "/cheatsheets" },
 ];
 
 type MenuSection = "home" | "subjects" | "papers" | "study" | "instructors" | "blog";
@@ -353,7 +356,7 @@ const Navbar = () => {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 10 }}
                     transition={{ duration: 0.2 }}
-                    className="absolute top-full left-0 w-56 bg-card border border-border rounded-xl shadow-lg z-50 overflow-hidden"
+                    className="absolute top-full left-0 w-64 bg-card border border-border rounded-xl shadow-lg z-50 overflow-hidden"
                   >
                     <div className="p-2">
                       {studyResources.map((item) => (

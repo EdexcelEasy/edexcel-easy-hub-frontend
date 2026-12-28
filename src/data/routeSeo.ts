@@ -435,12 +435,16 @@ export const getRouteSeo = (rawPath: string): SeoOptions => {
         return simple("/pricing", "Pricing: Revision Booklets & Cheatsheets", "Plans and prices for Edexcel Easy revision booklets and cheatsheets for Edexcel IGCSE and IAL subjects.", "Pricing");
       case "booklets":
         return simple("/booklets", "Chapterwise IAL Maths Booklets: P1, P2, P3 & P4", "Chapterwise worksheet booklets for Edexcel IAL Pure Mathematics 1, 2, 3 and 4. Choose a booklet to see pricing.", "Booklets");
-      case "buy-courses":
-        return simple("/buy-courses", "Edexcel IGCSE & IAL Online Courses", "Recorded courses and live classes for Edexcel IGCSE and International A Level subjects. Choose your subject, see the courses and chat with Edexcel Easy on WhatsApp.", "Courses");
+      case "recorded-courses":
+        return simple("/recorded-courses", "Edexcel IGCSE & IAL Recorded Courses", "Recorded video courses for Edexcel IGCSE and International A Level subjects. Choose your subject to see each course's price, video list and free videos.", "Recorded courses");
+      case "predicted-papers":
+        return simple("/predicted-papers", "Edexcel IGCSE & IAL Predicted Papers", "Predicted papers for Edexcel IGCSE and International A Level subjects, written in the style of the real exam so you can practise before the day.", "Predicted papers");
+      case "live-courses":
+        return simple("/live-courses", "Edexcel IGCSE & IAL Live Online Courses", "Live online classes for Edexcel IGCSE and International A Level subjects. Choose your subject and ask about class times and fees on WhatsApp.", "Live courses");
       case "instructors":
         return simple("/instructors", "Meet Our Instructors", "Meet the Edexcel Easy teachers for IGCSE and IAL Physics, Maths, Biology, Chemistry, ICT, IT and Computer Science, see their teaching experience and follow them online.", "Instructors");
       case "cheatsheets":
-        return simple("/cheatsheets", "IGCSE & IAL Cheatsheets", "Quick-reference cheatsheets to help you revise key concepts for Edexcel IGCSE and IAL efficiently.", "Cheatsheets");
+        return simple("/cheatsheets", "IGCSE & IAL Cheat Sheets and Formulas", "Quick-reference cheat sheets and formulas to help you revise key concepts for Edexcel IGCSE and IAL efficiently.", "Cheat sheets and formulas");
       case "privacy-policy":
         return simple("/privacy-policy", "Privacy Policy", "How Edexcel Easy handles information, cookies and advertising.", "Privacy Policy");
       case "terms-and-conditions":
@@ -468,7 +472,7 @@ export const getRouteSeo = (rawPath: string): SeoOptions => {
         [home, { name: "IGCSE Modular Past Papers", path: "/igcse-modular-past-papers" }, { name: `${m.name} (Modular)`, path }],
       );
     }
-    if (a === "buy-courses") {
+    if (a === "recorded-courses") {
       const course = getRecordedCourse(b);
       if (!course) return notFound(path);
       const name = `${course.level} ${course.title}`;
@@ -478,7 +482,7 @@ export const getRouteSeo = (rawPath: string): SeoOptions => {
           description: `Recorded video course for Edexcel ${name}. ${course.description} Watch the first ${FREE_LESSONS} videos free.`,
           path,
         },
-        [home, { name: "Courses", path: "/buy-courses" }, { name, path }],
+        [home, { name: "Recorded courses", path: "/recorded-courses" }, { name, path }],
       );
     }
     if (a === "blog") return blogPostSeo(b) || notFound(path);
@@ -538,8 +542,11 @@ export const getPrerenderPaths = (): string[] => [
   "/booklets",
   "/blog",
   ...blogPosts.map((p) => `/blog/${p.slug}`),
-  "/buy-courses",
+  "/recorded-courses",
   ...recordedCourses.map(getCoursePath),
+  "/live-courses",
+  "/predicted-papers",
+  "/cheatsheets",
   "/instructors",
   "/pricing",
   "/privacy-policy",

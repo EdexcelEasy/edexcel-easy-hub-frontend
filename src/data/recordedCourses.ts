@@ -1,5 +1,5 @@
 export interface RecordedCourse {
-  /** Last part of the course page's address: /buy-courses/<slug> */
+  /** Last part of the course page's address: /recorded-courses/<slug> */
   slug: string;
   level: "IGCSE" | "IAL";
   title: string;
@@ -172,4 +172,4 @@ export const recordedCourses = recordedCourseGroups.flatMap((group) => group.cou
 
 export const getRecordedCourse = (slug?: string) => recordedCourses.find((course) => course.slug === slug);
 
-export const getCoursePath = (course: RecordedCourse) => `/buy-courses/${course.slug}`;
+export const getCoursePath = (course: RecordedCourse) => `/recorded-courses/${course.slug}`;

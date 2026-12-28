@@ -53,7 +53,7 @@ const CourseCard = ({ course }: { course: RecordedCourse }) => {
 };
 
 /** Subject filter with the matching recorded courses below it */
-const RecordedCourses = () => {
+const RecordedCourseList = () => {
   // Kept in the address, so going back from a course page returns to the same subject
   const [params, setParams] = useSearchParams();
   const selected =
@@ -95,4 +95,4 @@ const RecordedCourses = () => {
   );
 };
 
-export default RecordedCourses;
+export default RecordedCourseList;
