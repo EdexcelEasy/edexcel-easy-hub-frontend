@@ -29,6 +29,7 @@ const RecordedCourseDetail = lazy(() => import("./pages/RecordedCourseDetail"));
 const PredictedPapers = lazy(() => import("./pages/PredictedPapers"));
 const Booklets = lazy(() => import("./pages/Booklets"));
 const Instructors = lazy(() => import("./pages/Instructors"));
+const Contact = lazy(() => import("./pages/Contact"));
 const Blog = lazy(() => import("./pages/Blog"));
 const BlogPost = lazy(() => import("./pages/BlogPost"));
 const NotFound = lazy(() => import("./pages/NotFound"));
@@ -84,6 +85,7 @@ const App = () => (
           <Route path="/predicted-papers" element={<PredictedPapers />} />
           <Route path="/booklets" element={<Booklets />} />
           <Route path="/instructors" element={<Instructors />} />
+          <Route path="/contact" element={<Contact />} />
           <Route path="/blog" element={<Blog />} />
           <Route path="/blog/:slug" element={<BlogPost />} />
           <Route path="/resources/:curriculum/:subject" element={<SubjectResources />} />

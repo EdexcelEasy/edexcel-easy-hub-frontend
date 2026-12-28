@@ -441,6 +441,8 @@ export const getRouteSeo = (rawPath: string): SeoOptions => {
         return simple("/predicted-papers", "Edexcel IGCSE & IAL Predicted Papers", "Predicted papers for Edexcel IGCSE and International A Level subjects, written in the style of the real exam so you can practise before the day.", "Predicted papers");
       case "live-courses":
         return simple("/live-courses", "Edexcel IGCSE & IAL Live Online Courses", "Live online classes for Edexcel IGCSE and International A Level subjects. Choose your subject and ask about class times and fees on WhatsApp.", "Live courses");
+      case "contact":
+        return simple("/contact", "Contact Us", "Send Edexcel Easy a message about IGCSE and IAL IT, ICT, Computer Science, Chemistry, Physics, Biology or Maths, or chat with us on WhatsApp.", "Contact");
       case "instructors":
         return simple("/instructors", "Meet Our Instructors", "Meet the Edexcel Easy teachers for IGCSE and IAL Physics, Maths, Biology, Chemistry, ICT, IT and Computer Science, see their teaching experience and follow them online.", "Instructors");
       case "cheatsheets":
@@ -548,6 +550,7 @@ export const getPrerenderPaths = (): string[] => [
   "/predicted-papers",
   "/cheatsheets",
   "/instructors",
+  "/contact",
   "/pricing",
   "/privacy-policy",
   "/terms-and-conditions",
