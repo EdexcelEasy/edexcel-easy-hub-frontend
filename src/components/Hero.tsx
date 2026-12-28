@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, Star, Users, Award } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
+import SocialLinks from "@/components/SocialLinks";
 
 const Hero = () => {
   return (
@@ -101,6 +102,8 @@ const Hero = () => {
                 </motion.div>
               ))}
             </div>
+
+            <SocialLinks className="mt-12" />
           </motion.div>
         </div>
       </div>

@@ -1,185 +1,205 @@
-import { motion } from "framer-motion";
-import { ArrowLeft, GraduationCap, BookOpen, Atom, FlaskConical, Calculator, Pi, Monitor, Code, Dna, ArrowRight } from "lucide-react";
-import { Link } from "react-router-dom";
-import { Button } from "@/components/ui/button";
+import {
+  Atom,
+  Calculator,
+  Code,
+  Dna,
+  FlaskConical,
+  MessageCircle,
+  Monitor,
+  Pi,
+  Play,
+  type LucideIcon,
+} from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { getCourseWhatsAppLink } from "@/lib/whatsapp";
 
-const WHATSAPP_NUMBER = "8801842900265";
-
-const igcseSubjects = [
-  { name: "Physics", icon: Atom },
-  { name: "Chemistry", icon: FlaskConical },
-  { name: "Maths B", icon: Calculator },
-  { name: "Maths A", icon: Calculator },
-  { name: "Further Pure Maths", icon: Pi },
-  { name: "ICT", icon: Monitor },
-  { name: "Computer Science", icon: Code },
+const recordedCourses = [
+  {
+    level: "IGCSE",
+    title: "IT Fundamentals",
+    description:
+      "Master the foundations of IT, from hardware basics to software concepts and data representation.",
+    videos: 24,
+  },
+  {
+    level: "IGCSE",
+    title: "ICT Essentials",
+    description:
+      "Comprehensive coverage of information systems, networking, and digital communication principles.",
+    videos: 28,
+  },
+  {
+    level: "IAL",
+    title: "IT Advanced Topics",
+    description: "Deep dive into programming, databases, cybersecurity, and emerging technologies.",
+    videos: 32,
+  },
 ];
 
-const ialSubjects = [
-  { name: "Physics", icon: Atom },
-  { name: "Maths", icon: Calculator },
-  { name: "Chemistry", icon: FlaskConical },
-  { name: "IT", icon: Monitor },
-  { name: "Biology", icon: Dna },
+const levels: { id: string; name: string; note: string; subjects: { name: string; icon: LucideIcon }[] }[] = [
+  {
+    id: "IGCSE",
+    name: "IGCSE courses",
+    note: "For students aged 14 to 16",
+    subjects: [
+      { name: "Physics", icon: Atom },
+      { name: "Chemistry", icon: FlaskConical },
+      { name: "Maths B", icon: Calculator },
+      { name: "Maths A", icon: Calculator },
+      { name: "Further Pure Maths", icon: Pi },
+      { name: "ICT", icon: Monitor },
+      { name: "Computer Science", icon: Code },
+    ],
+  },
+  {
+    id: "IAL",
+    name: "IAL courses",
+    note: "International A Level",
+    subjects: [
+      { name: "Physics", icon: Atom },
+      { name: "Maths", icon: Calculator },
+      { name: "Chemistry", icon: FlaskConical },
+      { name: "IT", icon: Monitor },
+      { name: "Biology", icon: Dna },
+    ],
+  },
 ];
 
-const BuyCourses = () => {
-  const getWhatsAppLink = (curriculum: string, subject: string) => {
-    const text = encodeURIComponent(
-      `Hi! I would like to buy the ${curriculum} - ${subject} course. Could you please share the enrolment details and pricing?`
-    );
-    return `https://wa.me/${WHATSAPP_NUMBER}?text=${text}`;
-  };
+const focusRing = "focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#FACC15]";
 
-  return (
-    <div className="min-h-screen bg-background relative overflow-hidden">
-      <Navbar />
-      
-      {/* Dynamic Background */}
-      <div className="absolute inset-0 bg-pattern-grid bg-pattern-fade pointer-events-none" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_hsl(222_72%_33%_/_0.06)_0%,_transparent_60%)] pointer-events-none" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,_hsl(48_96%_53%_/_0.06)_0%,_transparent_60%)] pointer-events-none" />
+const BuyCourses = () => (
+  <div className="min-h-screen bg-background">
+    <Navbar />
 
-      <main className="pt-28 pb-24 relative z-10">
-        <div className="container mx-auto px-4">
-          
-          {/* Back Button */}
-          <Button asChild variant="ghost" className="mb-8 text-primary hover:text-primary/80 group">
-            <Link to="/">
-              <ArrowLeft className="w-4 h-4 mr-2 group-hover:-translate-x-1 transition-transform" />
-              Back to Home
-            </Link>
-          </Button>
-
-          {/* Page Title & Subtitle */}
-          <motion.div
-            initial={{ opacity: 0, y: 25 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-10 md:mb-16"
-          >
-            <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary font-semibold text-xs uppercase tracking-wider mb-4 border border-primary/20">
-              Premium Courses
+    {/* Header band, in the same style as the blog */}
+    <header className="pt-28 pb-14 md:pb-16 bg-gradient-to-br from-[#1E3A8A] via-[#1E40AF] to-[#2563EB]">
+      <div className="container mx-auto px-4">
+        <div className="max-w-6xl mx-auto">
+          <h1 className="font-heading text-4xl md:text-5xl font-bold text-white leading-tight mb-4">
+            IGCSE and IAL{" "}
+            <span className="inline-block px-3 py-1 border-2 border-[#FACC15] rounded-lg text-[#FACC15]">
+              Courses
             </span>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-heading font-extrabold text-brand mb-6 tracking-tight leading-none">
-              Explore & Buy{" "}
-              <span className="inline-block px-4 py-2 border-3 border-[#FACC15] bg-[#FACC15]/10 rounded-2xl shadow-inner">
-                Courses
-              </span>
-            </h1>
-            <p className="text-muted-foreground max-w-2xl mx-auto text-base md:text-lg">
-              Unlock top scores with our comprehensive exam preparation courses. Select a subject below to enroll and chat with us on WhatsApp.
-            </p>
-          </motion.div>
-
-          {/* Cards Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-            
-            {/* IGCSE Card */}
-            <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              className="bg-card/75 backdrop-blur-md border border-border/80 rounded-3xl p-6 md:p-8 flex flex-col justify-between hover:border-brand hover:shadow-[0_20px_50px_rgba(30,58,138,0.15)] transition-all group"
+          </h1>
+          <p className="text-white/85 text-base md:text-lg max-w-2xl mb-8">
+            Watch recorded IT and ICT lessons at your own pace, or pick your subject and message us on WhatsApp to
+            enrol.
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <a
+              href="#recorded"
+              className={`inline-flex items-center gap-2 rounded-lg bg-[#FACC15] px-5 py-3 text-sm font-semibold text-[#1E3A8A] hover:bg-[#FDE047] transition-colors ${focusRing}`}
             >
-              <div>
-                <div className="flex items-center gap-4 mb-6">
-                  <div className="w-12 h-12 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary group-hover:bg-brand-solid group-hover:text-white transition-all duration-300">
-                    <GraduationCap className="w-6 h-6" />
-                  </div>
-                  <div>
-                    <h2 className="font-heading font-extrabold text-2xl md:text-3xl text-brand">
-                      IGCSE Courses
-                    </h2>
-                    <p className="text-xs text-muted-foreground mt-0.5">Aged 14-16 Syllabus prep</p>
-                  </div>
-                </div>
-
-                <p className="text-muted-foreground text-sm mb-6 leading-relaxed">
-                  Excel in your International General Certificate of Secondary Education exams with our deep-dive worksheets, expert-vetted notes, and full syllabus courses.
-                </p>
-
-                <div className="h-px bg-border/60 mb-6" />
-
-                <div className="space-y-3">
-                  <h3 className="text-xs font-semibold text-foreground uppercase tracking-widest mb-3">
-                    Available Subjects (Click to enroll):
-                  </h3>
-                  <div className="flex flex-wrap gap-2">
-                    {igcseSubjects.map((subj) => (
-                      <a
-                        key={subj.name}
-                        href={getWhatsAppLink("IGCSE", subj.name)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs md:text-sm font-medium bg-background hover:bg-brand-solid border border-border hover:border-brand hover:text-white hover:scale-105 shadow-sm hover:shadow-md transition-all duration-200 cursor-pointer"
-                      >
-                        <subj.icon className="w-3.5 h-3.5" />
-                        {subj.name}
-                      </a>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-
-            {/* IAL Card */}
-            <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              className="bg-card/75 backdrop-blur-md border border-border/80 rounded-3xl p-6 md:p-8 flex flex-col justify-between hover:border-brand hover:shadow-[0_20px_50px_rgba(30,58,138,0.15)] transition-all group"
+              <Play className="w-4 h-4" fill="currentColor" aria-hidden="true" />
+              Recorded courses
+            </a>
+            <a
+              href="#subjects"
+              className={`inline-flex items-center rounded-lg border-2 border-white/40 px-5 py-3 text-sm font-semibold text-white hover:border-white transition-colors ${focusRing}`}
             >
-              <div>
-                <div className="flex items-center gap-4 mb-6">
-                  <div className="w-12 h-12 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary group-hover:bg-brand-solid group-hover:text-white transition-all duration-300">
-                    <BookOpen className="w-6 h-6" />
-                  </div>
-                  <div>
-                    <h2 className="font-heading font-extrabold text-2xl md:text-3xl text-brand">
-                      IAL Courses
-                    </h2>
-                    <p className="text-xs text-muted-foreground mt-0.5">International A-Levels prep</p>
-                  </div>
-                </div>
-
-                <p className="text-muted-foreground text-sm mb-6 leading-relaxed">
-                  Prepare comprehensively for your university entrance exams with top-tier subject courses, mock questions, and highly structured topic breakdowns.
-                </p>
-
-                <div className="h-px bg-border/60 mb-6" />
-
-                <div className="space-y-3">
-                  <h3 className="text-xs font-semibold text-foreground uppercase tracking-widest mb-3">
-                    Available Subjects (Click to enroll):
-                  </h3>
-                  <div className="flex flex-wrap gap-2">
-                    {ialSubjects.map((subj) => (
-                      <a
-                        key={subj.name}
-                        href={getWhatsAppLink("IAL", subj.name)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs md:text-sm font-medium bg-background hover:bg-brand-solid border border-border hover:border-brand hover:text-white hover:scale-105 shadow-sm hover:shadow-md transition-all duration-200 cursor-pointer"
-                      >
-                        <subj.icon className="w-3.5 h-3.5" />
-                        {subj.name}
-                      </a>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-
+              Courses by subject
+            </a>
           </div>
         </div>
-      </main>
+      </div>
+    </header>
 
-      <Footer />
-    </div>
-  );
-};
+    <main className="container mx-auto px-4">
+      <div className="max-w-6xl mx-auto">
+        {/* Recorded courses, each shown as a paused video */}
+        <section id="recorded" aria-labelledby="recorded-heading" className="scroll-mt-16 pt-14 md:pt-20">
+          <h2 id="recorded-heading" className="font-heading text-2xl md:text-3xl font-bold text-brand mb-2">
+            Recorded IT and ICT courses
+          </h2>
+          <p className="text-muted-foreground max-w-2xl mb-8">
+            Video lessons covering the IGCSE and IAL IT and ICT curricula.
+          </p>
+
+          <div className="grid gap-x-6 gap-y-10 md:grid-cols-3">
+            {recordedCourses.map((course) => {
+              const name = `${course.level} ${course.title}`;
+              return (
+                <article key={name} className="flex flex-col">
+                  <div className="relative aspect-video md:aspect-[4/3] lg:aspect-video rounded-xl overflow-hidden bg-[#172E6E] text-white p-5 flex flex-col justify-between">
+                    <div className="flex items-start justify-between gap-3">
+                      <h3 className="font-heading font-bold text-xl md:text-lg lg:text-2xl leading-tight">
+                        <span className="block text-[#FACC15]">{course.level}</span>
+                        {course.title}
+                      </h3>
+                      <Play className="shrink-0 w-7 h-7 text-[#FACC15]" fill="currentColor" aria-hidden="true" />
+                    </div>
+                    <div>
+                      <p className="text-sm font-medium text-white/90 mb-2">{course.videos} videos</p>
+                      <div aria-hidden="true" className="relative h-1 rounded-full bg-white/25">
+                        <span className="absolute -top-1 left-0 w-3 h-3 rounded-full bg-[#FACC15]" />
+                      </div>
+                    </div>
+                  </div>
+
+                  <p className="text-muted-foreground text-sm leading-relaxed mt-4 mb-5 flex-1">
+                    {course.description}
+                  </p>
+                  <a
+                    href={getCourseWhatsAppLink(`recorded ${name}`)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Enrol in ${name} on WhatsApp`}
+                    className={`inline-flex items-center justify-center gap-2 rounded-lg bg-brand-solid px-5 py-3 text-sm font-semibold text-white hover:bg-brand-solid/90 transition-colors ${focusRing}`}
+                  >
+                    <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                    Enrol on WhatsApp
+                  </a>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* Every subject, one tap from a WhatsApp enquiry */}
+        <section id="subjects" aria-labelledby="subjects-heading" className="scroll-mt-16 pt-16 md:pt-24 pb-20 md:pb-24">
+          <h2 id="subjects-heading" className="font-heading text-2xl md:text-3xl font-bold text-brand mb-2">
+            Courses by subject
+          </h2>
+          <p className="text-muted-foreground max-w-2xl mb-8">
+            Choose your subject to open WhatsApp and ask about enrolment and pricing.
+          </p>
+
+          <div className="grid gap-x-12 gap-y-12 md:grid-cols-2">
+            {levels.map((level) => (
+              <div key={level.id}>
+                <div className="flex flex-wrap items-baseline justify-between gap-x-4 border-b-2 border-brand pb-3">
+                  <h3 className="font-heading text-xl font-bold text-brand">{level.name}</h3>
+                  <span className="text-sm text-muted-foreground">{level.note}</span>
+                </div>
+                <ul>
+                  {level.subjects.map((subject) => (
+                    <li key={subject.name} className="border-b border-border">
+                      <a
+                        href={getCourseWhatsAppLink(`${level.id} - ${subject.name}`)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Enrol in ${level.id} ${subject.name} on WhatsApp`}
+                        className={`group flex items-center gap-4 px-2 py-3.5 rounded-md hover:bg-[#FACC15]/10 transition-colors ${focusRing}`}
+                      >
+                        <subject.icon className="w-5 h-5 text-brand shrink-0" aria-hidden="true" />
+                        <span className="flex-1 font-medium text-foreground">{subject.name}</span>
+                        <span className="text-sm font-semibold text-brand group-hover:underline underline-offset-4">
+                          Enrol
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <Footer />
+  </div>
+);
 
 export default BuyCourses;
