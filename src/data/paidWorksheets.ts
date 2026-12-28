@@ -77,6 +77,7 @@ export const paidWorksheets: Record<string, PaidWorksheet[]> = {
       whatYouGet: [
         "A full predicted Unit 1 paper in the style of the real exam",
         "Questions across hardware, networks, IT systems and data",
+        "Video solution",
       ],
       buyMessage: "Hi, I want to buy the IAL IT Unit 1 Predicted Paper.",
     },
