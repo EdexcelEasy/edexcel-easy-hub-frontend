@@ -47,7 +47,7 @@ export const instructors: Instructor[] = [
     experience: "10+",
     image: mrimmoaee,
     links: {
-      youtube: "",
+      youtube: "https://www.youtube.com/@edexceleasyict",
       facebook: "https://www.facebook.com/240937902433689",
       instagram: "https://www.instagram.com/mrimmoaeeahmed/",
       tiktok: "",
