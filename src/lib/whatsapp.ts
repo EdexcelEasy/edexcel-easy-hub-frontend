@@ -20,3 +20,7 @@ export const getLiveClassWhatsAppLink = (level: string, subject: string) =>
 /** Opens a WhatsApp chat with one teacher, greeting them by first name. The number has the country code and no +. */
 export const getTeacherWhatsAppLink = (number: string, name: string) =>
   whatsAppLink(`Hi ${name.split(" ")[0]}! I have a question about Edexcel Easy.`, number);
+
+/** Opens a WhatsApp chat asking to hear when a recorded course that is not ready yet comes out */
+export const getComingSoonWhatsAppLink = (course: string) =>
+  whatsAppLink(`Hi! Please tell me when the recorded ${course} course is ready.`);

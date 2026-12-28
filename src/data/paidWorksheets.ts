@@ -1,11 +1,11 @@
 // Paid worksheets sold by Edexcel Easy (the site's own products, not Pearson files).
 // Key format: "curriculum/subject/unit". Each one is shown in its own section on its unit's
-// worksheet page (book-cover card) and has its own page at
-// /worksheets/<curriculum>/<subject>/unit/<unit>/<slug>.
+// worksheet page (book-cover card), or on the Predicted papers page if it is a predicted paper,
+// and has its own page at /worksheets/<curriculum>/<subject>/unit/<unit>/<slug>.
 
 export interface PaidWorksheet {
   slug: string;
-  /** Also list it on the Predicted papers page */
+  /** List it on the Predicted papers page instead of the Worksheets pages */
   isPredictedPaper?: boolean;
   /** Standard numbered worksheet cards (1, 2, 3) to hide on this unit's page while this one is shown */
   hidesWorksheets?: number[];
@@ -22,20 +22,6 @@ export interface PaidWorksheet {
   intro: string;
   /** Short line at the bottom of the cover card */
   coverFacts: string;
-  /**
-   * Draw the cover as a white exam-paper front page (in the Edexcel paper style, with the
-   * Edexcel Easy name, never Pearson's logo) instead of the blue asterisk cover.
-   */
-  examCover?: {
-    /** e.g. "International Advanced Level" */
-    level: string;
-    /** e.g. "Information Technology" */
-    subject: string;
-    /** e.g. "Unit 1" */
-    unit: string;
-    /** Paper code it is modelled on, e.g. "WIT11" */
-    paperRef: string;
-  };
   whatYouGet: string[];
   /** Price shown on the card badge and beside "Click to buy", e.g. "$10 USD". Leave out to show none. */
   price?: string;
@@ -74,7 +60,7 @@ export const paidWorksheets: Record<string, PaidWorksheet[]> = {
       buyMessage: "Hi, I want to buy the IAL Physics Unit 1 Asterisk Questions worksheet.",
     },
   ],
-  // Added 21 Dec 2026. Cover drawn in code (user: "create a cover image following edexcel brand style"). Price $10 USD (user, 21 Dec). Contents still to confirm.
+  // Added 21 Dec 2026. Same blue cover as the worksheets with a page symbol, and no price shown (user, 28 Dec). Contents still to confirm.
   "ial/information-technology/1": [
     {
       slug: "predicted-paper",
@@ -87,18 +73,12 @@ export const paidWorksheets: Record<string, PaidWorksheet[]> = {
       headingRest: "Paper",
       intro:
         "A full predicted paper for IAL Information Technology Unit 1, written in the style of the real exam so you can practise under exam conditions before the day.",
-      coverFacts: "Full predicted paper · Edexcel Easy",
-      examCover: {
-        level: "International Advanced Level",
-        subject: "Information Technology",
-        unit: "Unit 1",
-        paperRef: "WIT11",
-      },
+      coverFacts: "Full paper · Real exam style",
       whatYouGet: [
         "A full predicted Unit 1 paper in the style of the real exam",
-        "Questions across hardware, networks, IT systems and data",
+        "The question paper and its mark scheme",
+        "A full video solution for the whole paper",
       ],
-      price: "$10 USD",
       buyMessage: "Hi, I want to buy the IAL IT Unit 1 Predicted Paper.",
     },
   ],
@@ -107,6 +87,10 @@ export const paidWorksheets: Record<string, PaidWorksheet[]> = {
 export const getPaidWorksheets = (curriculum?: string, subject?: string, unit?: string) =>
   paidWorksheets[`${curriculum}/${subject}/${unit}`] || [];
 
+/** The unit's worksheets without predicted papers, for its worksheet page */
+export const getUnitWorksheets = (curriculum?: string, subject?: string, unit?: string) =>
+  getPaidWorksheets(curriculum, subject, unit).filter((ws) => !ws.isPredictedPaper);
+
 export const getPaidWorksheet = (
   curriculum?: string,
   subject?: string,
@@ -114,10 +98,10 @@ export const getPaidWorksheet = (
   slug?: string,
 ) => getPaidWorksheets(curriculum, subject, unit).find((w) => w.slug === slug);
 
-/** Course level names, shown on the Worksheets page */
+/** Course level names, shown on the Worksheets and Predicted papers pages */
 export const CURRICULUM_LABELS: Record<string, string> = { igcse: "IGCSE", ial: "IAL" };
 
-/** Subject names, shown on the Worksheets page. Add one here when a worksheet for a new subject is added. */
+/** Subject names, shown on the Worksheets and Predicted papers pages. Add one here when a worksheet for a new subject is added. */
 export const SUBJECT_LABELS: Record<string, string> = {
   physics: "Physics",
   chemistry: "Chemistry",
@@ -146,7 +130,7 @@ export interface PaidWorksheetEntry {
   ws: PaidWorksheet;
 }
 
-/** Every paid worksheet, in the order of the list above. */
+/** Every paid worksheet and predicted paper, in the order of the list above. */
 export const getAllPaidWorksheets = (): PaidWorksheetEntry[] =>
   Object.entries(paidWorksheets).flatMap(([key, list]) => {
     const [curriculum, subject, unit] = key.split("/");
@@ -160,15 +144,15 @@ export const getAllPaidWorksheets = (): PaidWorksheetEntry[] =>
     }));
   });
 
-/** Level and subject of a worksheet, e.g. "IAL Information Technology" */
-export const subjectLabelOf = ({ curriculum, subject }: PaidWorksheetEntry) =>
-  `${CURRICULUM_LABELS[curriculum] || curriculum.toUpperCase()} ${SUBJECT_LABELS[subject] || titleCase(subject)}`;
-
 export const getPredictedPapers = (): PaidWorksheetEntry[] =>
   getAllPaidWorksheets().filter((entry) => entry.ws.isPredictedPaper);
 
+/** Every paid worksheet except the predicted papers, for the Worksheets page */
+export const getListedWorksheets = (): PaidWorksheetEntry[] =>
+  getAllPaidWorksheets().filter((entry) => !entry.ws.isPredictedPaper);
+
 export interface PaidWorksheetGroup {
-  /** Anchor id on the Worksheets page, e.g. "ial-physics" */
+  /** Anchor id on its page, e.g. "ial-physics" */
   id: string;
   curriculum: string;
   subject: string;
@@ -179,10 +163,10 @@ export interface PaidWorksheetGroup {
   worksheets: PaidWorksheetEntry[];
 }
 
-/** Worksheets grouped by level and subject (IAL Physics, IGCSE Chemistry...). Subjects with none are left out. */
-export const getPaidWorksheetGroups = (): PaidWorksheetGroup[] => {
+/** Worksheets or papers grouped by level and subject (IAL Physics, IGCSE Chemistry...). Subjects with none are left out. */
+export const groupBySubject = (entries: PaidWorksheetEntry[]): PaidWorksheetGroup[] => {
   const groups: PaidWorksheetGroup[] = [];
-  for (const entry of getAllPaidWorksheets()) {
+  for (const entry of entries) {
     const id = `${entry.curriculum}-${entry.subject}`;
     let group = groups.find((g) => g.id === id);
     if (!group) {

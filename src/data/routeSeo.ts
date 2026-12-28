@@ -8,7 +8,7 @@ import { getSubjectSeo, subjectSlugs } from "./subjectSeo";
 import { blogPosts } from "./blogPosts";
 import { getPearsonPaperLinks } from "./pearsonPapers";
 import { FREE_LESSONS, getCoursePath, getRecordedCourse, recordedCourses } from "./recordedCourses";
-import { getAllPaidWorksheets, getPaidWorksheet, getPaidWorksheetGroups, getPaidWorksheetPaths } from "./paidWorksheets";
+import { getListedWorksheets, getPaidWorksheet, getPaidWorksheetPaths, groupBySubject } from "./paidWorksheets";
 import { getModularSubject, igcseModularSubjects } from "./modularPastPapers";
 import {
   getIalUnits,
@@ -375,7 +375,7 @@ const blogPostSeo = (slug: string): SeoOptions | null => {
 };
 
 const worksheetListSeo = (): SeoOptions => {
-  const subjects = getPaidWorksheetGroups().map((g) => `${g.levelLabel} ${g.subjectLabel}`);
+  const subjects = groupBySubject(getListedWorksheets()).map((g) => `${g.levelLabel} ${g.subjectLabel}`);
   return page(
     {
       title: `Edexcel IGCSE & IAL Worksheets by Subject | ${SITE_NAME}`,
@@ -387,7 +387,7 @@ const worksheetListSeo = (): SeoOptions => {
       jsonLd: [
         itemList(
           "Edexcel Easy worksheets",
-          getAllPaidWorksheets().map((e) => ({ name: e.ws.seoTitle, path: e.path })),
+          getListedWorksheets().map((e) => ({ name: e.ws.seoTitle, path: e.path })),
         ),
       ],
     },
@@ -442,7 +442,7 @@ export const getRouteSeo = (rawPath: string): SeoOptions => {
       case "booklets":
         return simple("/booklets", "Chapter-wise IAL Maths Booklets: P1, P2, P3 & P4", "Chapter-wise worksheet booklets for Edexcel IAL Pure Mathematics 1, 2, 3 and 4. Choose a booklet to see pricing.", "Chapter-wise booklets");
       case "recorded-courses":
-        return simple("/recorded-courses", "Edexcel IGCSE & IAL Recorded Courses", "Recorded video courses for Edexcel IGCSE and International A Level subjects. Choose your subject to see each course's price, video list and free videos.", "Recorded courses");
+        return simple("/recorded-courses", "Edexcel IGCSE & IAL Recorded Courses", "Recorded video courses for Edexcel IGCSE and International A Level subjects. Choose your subject to see each course and its price.", "Recorded courses");
       case "predicted-papers":
         return simple("/predicted-papers", "Edexcel IGCSE & IAL Predicted Papers", "Predicted papers for Edexcel IGCSE and International A Level subjects, written in the style of the real exam so you can practise before the day.", "Predicted papers");
       case "live-courses":
@@ -487,7 +487,9 @@ export const getRouteSeo = (rawPath: string): SeoOptions => {
       return page(
         {
           title: `${name} Recorded Course | ${SITE_NAME}`,
-          description: `Recorded video course for Edexcel ${name}. ${course.description} Watch the first ${FREE_LESSONS} videos free.`,
+          description: `Recorded video course for Edexcel ${name}. ${course.description} ${
+            course.isAvailable ? `Watch the first ${FREE_LESSONS} videos free.` : "Coming soon."
+          }`,
           path,
         },
         [home, { name: "Recorded courses", path: "/recorded-courses" }, { name, path }],

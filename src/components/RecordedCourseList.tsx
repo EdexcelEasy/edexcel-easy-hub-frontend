@@ -1,5 +1,5 @@
 import { Link, useSearchParams } from "react-router-dom";
-import { MessageCircle, Play } from "lucide-react";
+import { Clock, MessageCircle, Play } from "lucide-react";
 import { getCoursePath, recordedCourseGroups, type RecordedCourse } from "@/data/recordedCourses";
 import { getCourseWhatsAppLink } from "@/lib/whatsapp";
 
@@ -8,6 +8,7 @@ const focusRing = "focus-visible:outline-none focus-visible:ring-4 focus-visible
 /** A recorded course, shown as a paused video with its price below */
 const CourseCard = ({ course }: { course: RecordedCourse }) => {
   const name = `${course.level} ${course.title}`;
+  const enrolClass = `inline-flex items-center justify-center gap-2 rounded-lg bg-brand-solid px-5 py-3 text-sm font-semibold text-white hover:bg-brand-solid/90 transition-colors ${focusRing}`;
   return (
     <article className="flex flex-col rounded-2xl border-2 border-brand bg-card p-4">
       <div className="relative aspect-video md:aspect-square lg:aspect-video rounded-xl overflow-hidden bg-[#172E6E] text-white p-5 flex flex-col justify-between">
@@ -17,8 +18,17 @@ const CourseCard = ({ course }: { course: RecordedCourse }) => {
         </h3>
         <div>
           <p className="flex items-center gap-2 text-sm font-medium text-white/90 mb-3">
-            <Play className="w-4 h-4 text-[#FACC15]" fill="currentColor" aria-hidden="true" />
-            {course.videos ? `${course.videos} videos` : "Video lessons"}
+            {course.isAvailable ? (
+              <>
+                <Play className="w-4 h-4 text-[#FACC15]" fill="currentColor" aria-hidden="true" />
+                {course.videos ? `${course.videos} videos` : "Video lessons"}
+              </>
+            ) : (
+              <span className="inline-flex items-center gap-1.5 rounded-md bg-[#FACC15] px-2.5 py-1 font-semibold text-[#1E3A8A]">
+                <Clock className="w-4 h-4" aria-hidden="true" />
+                Coming soon
+              </span>
+            )}
           </p>
           <div aria-hidden="true" className="relative h-1 rounded-full bg-white/25">
             <span className="absolute -top-1 left-0 w-3 h-3 rounded-full bg-[#FACC15]" />
@@ -38,16 +48,22 @@ const CourseCard = ({ course }: { course: RecordedCourse }) => {
       >
         Course description
       </Link>
-      <a
-        href={getCourseWhatsAppLink(`recorded ${name}`)}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`Enrol in the recorded ${name} course on WhatsApp`}
-        className={`inline-flex items-center justify-center gap-2 rounded-lg bg-brand-solid px-5 py-3 text-sm font-semibold text-white hover:bg-brand-solid/90 transition-colors ${focusRing}`}
-      >
-        <MessageCircle className="w-4 h-4" aria-hidden="true" />
-        Enrol
-      </a>
+      {course.isAvailable ? (
+        <a
+          href={getCourseWhatsAppLink(`recorded ${name}`)}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Enrol in the recorded ${name} course on WhatsApp`}
+          className={enrolClass}
+        >
+          <MessageCircle className="w-4 h-4" aria-hidden="true" />
+          Enrol
+        </a>
+      ) : (
+        <Link to={getCoursePath(course)} aria-label={`Enrol in the recorded ${name} course`} className={enrolClass}>
+          Enrol
+        </Link>
+      )}
     </article>
   );
 };

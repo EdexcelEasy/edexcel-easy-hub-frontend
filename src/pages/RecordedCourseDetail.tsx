@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { ChevronRight, Lock, MessageCircle, Play } from "lucide-react";
+import { ChevronRight, Clock, Lock, MessageCircle, Play } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -8,7 +8,7 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/compone
 import NotFound from "./NotFound";
 import { FREE_LESSONS, getRecordedCourse, type RecordedCourse } from "@/data/recordedCourses";
 import { getCourseSections, type Lesson } from "@/lib/courseLessons";
-import { getCourseWhatsAppLink } from "@/lib/whatsapp";
+import { getComingSoonWhatsAppLink, getCourseWhatsAppLink } from "@/lib/whatsapp";
 
 const focusRing = "focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#FACC15]";
 
@@ -47,6 +47,69 @@ const LessonRow = ({ lesson, onPlay }: { lesson: Lesson; onPlay: () => void }) =
     </div>
   );
 
+const CourseBreadcrumb = ({ name }: { name: string }) => (
+  <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-1.5 text-sm text-white/80">
+    <Link to="/recorded-courses" className={`rounded hover:text-white hover:underline underline-offset-4 ${focusRing}`}>
+      Recorded courses
+    </Link>
+    <ChevronRight className="w-4 h-4" aria-hidden="true" />
+    <span aria-current="page">{name}</span>
+  </nav>
+);
+
+/** Shown in place of the video list and Enrol button until the course's videos are ready */
+const ComingSoonCourse = ({ course }: { course: RecordedCourse }) => {
+  const name = `${course.level} ${course.title}`;
+  return (
+    <div className="min-h-screen bg-background">
+      <Navbar />
+
+      <header className="pt-24 pb-10 md:pb-14 bg-gradient-to-br from-[#1E3A8A] via-[#1E40AF] to-[#2563EB]">
+        <div className="container mx-auto px-4">
+          <div className="max-w-6xl mx-auto">
+            <CourseBreadcrumb name={name} />
+            <h1 className="font-heading text-3xl md:text-5xl font-bold text-white leading-tight mb-4">
+              <span className="block text-[#FACC15]">{course.level}</span>
+              {course.title}
+            </h1>
+            <p className="text-white/85 text-base md:text-lg max-w-2xl">{course.description}</p>
+          </div>
+        </div>
+      </header>
+
+      <main className="container mx-auto px-4 py-12 md:py-16">
+        <div className="mx-auto max-w-xl rounded-2xl border-2 border-brand bg-card p-6 text-center sm:p-10">
+          <Clock className="mx-auto mb-4 h-12 w-12 rounded-full bg-[#FACC15] p-3 text-[#1E3A8A]" aria-hidden="true" />
+          <h2 className="font-heading text-2xl md:text-3xl font-bold text-brand mb-3">Coming soon</h2>
+          <p className="text-muted-foreground mb-6">
+            The videos for this course are not ready yet. It will cost {course.price}. Message us on WhatsApp and we
+            will tell you when it is out.
+          </p>
+          <div className="flex flex-col justify-center gap-3 sm:flex-row">
+            <a
+              href={getComingSoonWhatsAppLink(name)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`inline-flex items-center justify-center gap-2 rounded-lg border-2 border-transparent bg-brand-solid px-5 py-3 text-sm font-semibold text-white hover:bg-brand-solid/90 transition-colors ${focusRing}`}
+            >
+              <MessageCircle className="w-4 h-4" aria-hidden="true" />
+              Tell me when it's ready
+            </a>
+            <Link
+              to="/live-courses"
+              className={`inline-flex items-center justify-center rounded-lg border-2 border-brand/40 px-5 py-3 text-sm font-semibold text-brand hover:border-brand transition-colors ${focusRing}`}
+            >
+              See live courses
+            </Link>
+          </div>
+        </div>
+      </main>
+
+      <Footer />
+    </div>
+  );
+};
+
 const CourseDetail = ({ course }: { course: RecordedCourse }) => {
   const [playing, setPlaying] = useState<Lesson | null>(null);
   const name = `${course.level} ${course.title}`;
@@ -67,13 +130,7 @@ const CourseDetail = ({ course }: { course: RecordedCourse }) => {
       <header className="pt-24 pb-10 md:pb-14 lg:pb-16 bg-gradient-to-br from-[#1E3A8A] via-[#1E40AF] to-[#2563EB]">
         <div className="container mx-auto px-4">
           <div className="max-w-6xl mx-auto">
-            <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-1.5 text-sm text-white/80">
-              <Link to="/recorded-courses" className={`rounded hover:text-white hover:underline underline-offset-4 ${focusRing}`}>
-                Recorded courses
-              </Link>
-              <ChevronRight className="w-4 h-4" aria-hidden="true" />
-              <span aria-current="page">{name}</span>
-            </nav>
+            <CourseBreadcrumb name={name} />
             <div className="lg:pr-[25rem]">
               <h1 className="font-heading text-3xl md:text-5xl font-bold text-white leading-tight mb-4">
                 <span className="block text-[#FACC15]">{course.level}</span>
@@ -176,8 +233,10 @@ const CourseDetail = ({ course }: { course: RecordedCourse }) => {
 const RecordedCourseDetail = () => {
   const { slug } = useParams<{ slug: string }>();
   const course = getRecordedCourse(slug);
+  if (!course) return <NotFound />;
+  if (!course.isAvailable) return <ComingSoonCourse course={course} />;
   // The key resets the open sections when moving from one course to another
-  return course ? <CourseDetail key={course.slug} course={course} /> : <NotFound />;
+  return <CourseDetail key={course.slug} course={course} />;
 };
 
 export default RecordedCourseDetail;
