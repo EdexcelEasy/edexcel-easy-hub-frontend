@@ -51,7 +51,7 @@ export const instructors: Instructor[] = [
     role: "Software Engineer & Teacher",
     experience: [
       { years: "10+", label: "teaching experience" },
-      { years: "8+", label: "software engineering experience" },
+      { years: "8+", label: "software engineering" },
     ],
     subjects: ["IGCSE ICT", "IGCSE Computer Science", "IAL Computer Science", "IAL IT", "Chemistry"],
     bio: "Mrimmoaee is a software engineer who teaches Edexcel students online. She makes video lessons on YouTube and shares coding tricks, exam tips and common mistakes to help students prepare for their exams.",
@@ -69,7 +69,7 @@ export const instructors: Instructor[] = [
     name: "Tabeeb Hussain",
     shortName: "Tabeeb",
     role: "Biology Teacher",
-    experience: [{ years: "4+", label: "experience" }],
+    experience: [{ years: "6+", label: "experience" }],
     image: tabeeb,
     links: {
       youtube: "",

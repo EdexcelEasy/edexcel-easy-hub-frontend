@@ -58,37 +58,39 @@ const Instructors = () => (
           const links = linkTypes.filter(({ key }) => teacher.links[key]);
           return (
             <li key={teacher.name}>
-              <article className="grid gap-x-10 gap-y-6 py-10 md:py-12 sm:grid-cols-[10rem_1fr] items-start">
+              <article className="grid gap-x-10 py-10 md:py-12 items-start sm:grid-cols-[10rem_1fr] sm:grid-rows-[auto_auto_1fr] lg:grid-cols-[10rem_1fr_auto] lg:grid-rows-[auto_1fr]">
                 <img
                   src={teacher.image}
                   alt={teacher.name}
                   width={160}
                   height={160}
                   decoding="async"
-                  className="h-36 w-36 sm:h-40 sm:w-40 rounded-full object-cover bg-muted ring-4 ring-[#FACC15] ring-offset-4 ring-offset-background"
+                  className="mb-6 sm:mb-0 sm:row-span-3 lg:row-span-2 h-36 w-36 sm:h-40 sm:w-40 rounded-full object-cover bg-muted ring-4 ring-[#FACC15] ring-offset-4 ring-offset-background"
                 />
 
                 <div>
-                  <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-x-8 gap-y-4">
-                    <div>
-                      <h2 className="font-heading text-2xl md:text-3xl font-bold text-brand leading-tight">
-                        {teacher.name}
-                      </h2>
-                      <p className="mt-1 text-base md:text-lg text-foreground/80">{teacher.role}</p>
-                    </div>
-                    <ul className="flex flex-wrap gap-x-8 gap-y-3">
-                      {teacher.experience.map(({ years, label }) => (
-                        <li key={label} className="flex items-center gap-3 text-brand">
-                          <span className="font-heading text-4xl md:text-5xl font-bold leading-none">{years}</span>
-                          <span className="max-w-[9rem] text-sm leading-tight text-muted-foreground">
-                            years of <br />
-                            {label}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+                  <h2 className="font-heading text-2xl md:text-3xl font-bold text-brand leading-tight">
+                    {teacher.name}
+                  </h2>
+                  <p className="mt-1 text-base md:text-lg text-foreground/80">{teacher.role}</p>
+                </div>
 
+                {/* Fixed columns, so the figures line up with each other and from teacher to teacher */}
+                <ul className="mt-4 space-y-4 sm:col-start-2 lg:mt-0 lg:col-start-3 lg:row-start-1 lg:row-span-2">
+                  {teacher.experience.map(({ years, label }) => (
+                    <li key={label} className="grid grid-cols-[4rem_9rem] md:grid-cols-[5.25rem_9rem] items-center gap-3">
+                      <span className="font-heading text-4xl md:text-5xl font-bold leading-none text-brand lg:text-right">
+                        {years}
+                      </span>
+                      <span className="text-sm leading-tight text-muted-foreground">
+                        years of <br />
+                        {label}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="sm:col-start-2">
                   {teacher.bio && (
                     <p className="mt-4 max-w-2xl leading-relaxed text-muted-foreground">{teacher.bio}</p>
                   )}
