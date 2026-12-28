@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>Contact forms</title>
+  </head>
+  <body>
+    <!-- Netlify reads the forms in this file when the site is deployed. The visible form is src/pages/Contact.tsx.
+         Keep the form and field names the same in both. Who gets each form's emails is set in Netlify:
+         Forms > Submission notifications. -->
+    <form name="contact-it-chemistry" data-netlify="true" netlify-honeypot="website" hidden>
+      <input type="hidden" name="form-name" value="contact-it-chemistry" />
+      <input type="hidden" name="subject" />
+      <input name="website" />
+      <input name="name" type="text" />
+      <input name="email" type="email" />
+      <input name="course-subject" type="text" />
+      <textarea name="message"></textarea>
+    </form>
+    <form name="contact-physics-biology-maths" data-netlify="true" netlify-honeypot="website" hidden>
+      <input type="hidden" name="form-name" value="contact-physics-biology-maths" />
+      <input type="hidden" name="subject" />
+      <input name="website" />
+      <input name="name" type="text" />
+      <input name="email" type="email" />
+      <input name="course-subject" type="text" />
+      <textarea name="message"></textarea>
+    </form>
+  </body>
+</html>

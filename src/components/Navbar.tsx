@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, ChevronDown } from "lucide-react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import logo from "@/assets/logo.webp";
 import { igcseModularSubjects } from "@/data/modularPastPapers";
 import ThemeToggle from "@/components/ThemeToggle";
@@ -54,10 +54,13 @@ const ialPastPaperSubjects = [
 const studyResources = [
   { name: "Booklets", to: "/booklets" },
   { name: "Worksheets", to: "/worksheets" },
-  { name: "Courses", to: "/buy-courses" },
+  { name: "Recorded courses", to: "/recorded-courses" },
+  { name: "Live courses", to: "/live-courses" },
+  { name: "Predicted papers", to: "/predicted-papers" },
+  { name: "Cheat sheets and formulas", to: "/cheatsheets" },
 ];
 
-type MenuSection = "home" | "subjects" | "papers" | "study" | "instructors" | "blog";
+type MenuSection = "home" | "subjects" | "papers" | "study" | "instructors" | "blog" | "contact";
 
 /** Which menu item the current page belongs to, so the menu can show where the visitor is */
 const getActiveSection = (pathname: string): MenuSection | null => {
@@ -70,6 +73,7 @@ const getActiveSection = (pathname: string): MenuSection | null => {
   if (studyResources.some((item) => item.to === `/${first}`)) return "study";
   if (first === "instructors") return "instructors";
   if (first === "blog") return "blog";
+  if (first === "contact") return "contact";
   return null;
 };
 
@@ -77,7 +81,6 @@ const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const location = useLocation();
-  const navigate = useNavigate();
   const activeSection = getActiveSection(location.pathname);
 
   const desktopItemClass = (section?: MenuSection) =>
@@ -114,19 +117,6 @@ const Navbar = () => {
       document.body.style.overflow = "";
     };
   }, [isOpen]);
-
-  const handleSectionClick = (sectionId: string) => (e: React.MouseEvent) => {
-    e.preventDefault();
-    setIsOpen(false);
-    if (location.pathname === "/") {
-      // The open mobile menu locks page scrolling, so wait until it has been released
-      setTimeout(() => {
-        document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth", block: "start" });
-      }, 50);
-    } else {
-      navigate(`/#${sectionId}`);
-    }
-  };
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-card/80 backdrop-blur-md border-b border-border">
@@ -353,7 +343,7 @@ const Navbar = () => {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 10 }}
                     transition={{ duration: 0.2 }}
-                    className="absolute top-full left-0 w-56 bg-card border border-border rounded-xl shadow-lg z-50 overflow-hidden"
+                    className="absolute top-full left-0 w-64 bg-card border border-border rounded-xl shadow-lg z-50 overflow-hidden"
                   >
                     <div className="p-2">
                       {studyResources.map((item) => (
@@ -394,13 +384,9 @@ const Navbar = () => {
             </Link>
 
             {/* Contact */}
-            <a
-              href="/#contact"
-              onClick={handleSectionClick("contact")}
-              className={desktopItemClass()}
-            >
+            <Link to="/contact" aria-current={currentPage("contact")} className={desktopItemClass("contact")}>
               Contact
-            </a>
+            </Link>
           </div>
 
           <div className="flex items-center gap-1 lg:gap-0">
@@ -548,13 +534,14 @@ const Navbar = () => {
                 </div>
               </div>
 
-              <a
-                href="/#contact"
-                className={mobileItemClass()}
-                onClick={handleSectionClick("contact")}
+              <Link
+                to="/contact"
+                aria-current={currentPage("contact")}
+                className={mobileItemClass("contact")}
+                onClick={() => setIsOpen(false)}
               >
                 Contact
-              </a>
+              </Link>
             </div>
           </motion.div>
         )}

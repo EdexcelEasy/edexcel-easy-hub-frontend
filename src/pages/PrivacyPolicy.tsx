@@ -4,7 +4,7 @@ import LegalPage, { LegalSection, LEGAL_CONTACT_EMAIL } from "@/components/Legal
 const ext = "text-brand underline hover:text-primary";
 
 const PrivacyPolicy = () => (
-  <LegalPage title="Privacy Policy" lastUpdated="22 December 2026">
+  <LegalPage title="Privacy Policy" lastUpdated="28 December 2026">
     <LegalSection title="About this policy">
       <p>
         This Privacy Policy explains what information is collected when you use Edexcel Easy
@@ -17,12 +17,22 @@ const PrivacyPolicy = () => (
     <LegalSection title="Information we collect">
       <p>
         You can use Edexcel Easy without creating an account, and the site has no sign-up or
-        login. We do not ask for your name, email address or payment details on this website.
+        login. We never ask for payment details on this website, and we ask for your name and email
+        address only if you write to us with the contact form.
       </p>
       <p>
-        <strong>Messages you send us.</strong> The chat button and the buy buttons open
-        WhatsApp with a message ready for you to send. The website itself does not store what
-        you type. If you choose to send the message, WhatsApp delivers it to us, and we see the
+        <strong>Contact form.</strong> When you send a message from the{" "}
+        <Link to="/contact" className={ext}>
+          Contact page
+        </Link>
+        , we receive your name, email address, subject and message. Netlify, which hosts this
+        site, stores the message and emails it to the teacher for your subject. We use it only
+        to answer you.
+      </p>
+      <p>
+        <strong>WhatsApp messages.</strong> The chat button and the buy buttons open
+        WhatsApp with a message ready for you to send. The website itself does not store
+        these messages. If you choose to send the message, WhatsApp delivers it to us, and we see the
         details you share there (such as your name, phone number and message). We use them only
         to answer you and to arrange any course or worksheet you ask about.
       </p>
@@ -97,7 +107,7 @@ const PrivacyPolicy = () => (
 
     <LegalSection title="How long we keep information and your choices">
       <p>
-        We keep WhatsApp conversations only as long as we need them to help you. You can ask us
+        We keep contact form messages and WhatsApp conversations only as long as we need them to help you. You can ask us
         to see, correct or delete the information you have sent us at any time.
       </p>
     </LegalSection>

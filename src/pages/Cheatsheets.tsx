@@ -31,10 +31,10 @@ const Cheatsheets = () => {
             className="text-center mb-6"
           >
             <h1 className="font-heading text-4xl md:text-5xl font-bold text-foreground mb-4">
-              Cheatsheets
+              Cheat sheets and formulas
             </h1>
             <p className="text-muted-foreground text-base md:text-lg max-w-2xl mx-auto">
-              Quick-reference cheatsheets to help you revise key concepts efficiently.
+              Quick-reference cheat sheets and formulas to help you revise key concepts efficiently.
             </p>
           </motion.div>
 

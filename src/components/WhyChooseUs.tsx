@@ -7,7 +7,7 @@ const features = [
     icon: BookOpen,
     title: "Buy Courses",
     description: "Enroll in IGCSE & IAL exam preparation courses for expert guidance.",
-    link: "/buy-courses",
+    link: "/recorded-courses",
   },
   {
     icon: FileText,
