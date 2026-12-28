@@ -433,8 +433,14 @@ export const getRouteSeo = (rawPath: string): SeoOptions => {
         return blogListSeo();
       case "pricing":
         return simple("/pricing", "Pricing: Revision Booklets & Cheatsheets", "Plans and prices for Edexcel Easy revision booklets and cheatsheets for Edexcel IGCSE and IAL subjects.", "Pricing");
+      case "year-wise-booklets":
+        // Kept out of search until the first booklet is added; then drop noindex and list it in getPrerenderPaths
+        return {
+          ...simple("/year-wise-booklets", "Year-wise Booklets", "Year-wise booklets for Edexcel IGCSE and International A Level subjects.", "Year-wise booklets"),
+          noindex: true,
+        };
       case "booklets":
-        return simple("/booklets", "Chapterwise IAL Maths Booklets: P1, P2, P3 & P4", "Chapterwise worksheet booklets for Edexcel IAL Pure Mathematics 1, 2, 3 and 4. Choose a booklet to see pricing.", "Booklets");
+        return simple("/booklets", "Chapter-wise IAL Maths Booklets: P1, P2, P3 & P4", "Chapter-wise worksheet booklets for Edexcel IAL Pure Mathematics 1, 2, 3 and 4. Choose a booklet to see pricing.", "Chapter-wise booklets");
       case "recorded-courses":
         return simple("/recorded-courses", "Edexcel IGCSE & IAL Recorded Courses", "Recorded video courses for Edexcel IGCSE and International A Level subjects. Choose your subject to see each course's price, video list and free videos.", "Recorded courses");
       case "predicted-papers":

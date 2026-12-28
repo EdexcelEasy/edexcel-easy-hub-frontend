@@ -9,6 +9,10 @@ export const getCourseWhatsAppLink = (course: string) =>
     `Hi! I would like to buy the ${course} course. Could you please share the enrolment details and pricing?`,
   );
 
+/** Opens a WhatsApp chat asking about year-wise booklets */
+export const getYearWiseBookletWhatsAppLink = () =>
+  whatsAppLink("Hi! I am interested in the year-wise booklets. My subject is ");
+
 /** Opens a WhatsApp chat asking to join a subject's live classes */
 export const getLiveClassWhatsAppLink = (level: string, subject: string) =>
   whatsAppLink(`Hi! I would like to join the ${level} ${subject} live classes. Could you please share the class times and fees?`);
