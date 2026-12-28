@@ -41,7 +41,7 @@ export const instructors: Instructor[] = [
     },
   },
   {
-    name: "Mrimmoaee Ahmed Shamee",
+    name: "Mrimmoaee Ahmed",
     shortName: "Mrimmoaee",
     role: "ICT & IT Teacher",
     experience: "10+",
