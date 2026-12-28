@@ -52,7 +52,8 @@ const ialPastPaperSubjects = [
 
 // Grouped under "Study Resources"
 const studyResources = [
-  { name: "Booklets", to: "/booklets" },
+  { name: "Chapter-wise booklets", to: "/booklets" },
+  { name: "Year-wise booklets", to: "/year-wise-booklets" },
   { name: "Worksheets", to: "/worksheets" },
   { name: "Recorded courses", to: "/recorded-courses" },
   { name: "Live courses", to: "/live-courses" },
