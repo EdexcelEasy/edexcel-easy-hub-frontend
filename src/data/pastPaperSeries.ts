@@ -225,6 +225,10 @@ export const getIgcsePaperYears = (subject: string | undefined) => {
 
 // ---------- IAL ----------
 
+// IAL Computer Science is a new subject: Pearson has no past papers for it yet, so we link the specification instead
+export const IAL_COMPUTER_SCIENCE_SPEC_URL =
+  "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/computer-science/2026/specification-and-sample-assessments/ial-computer-science-specification.pdf";
+
 export const ialSubjectNames: Record<string, string> = {
   "physics": "Physics",
   "mathematics": "Mathematics",

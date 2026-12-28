@@ -153,7 +153,7 @@ export const morePearsonPaperPaths: Record<string, MorePaperEntry> = {
   "igcse/human-biology/2019-jun/paper2": ["International GCSE/Human Biology/2017/Exam-materials/4HB1_02_que_20190510.pdf", "International GCSE/Human Biology/2017/Exam-materials/4HB1_02_rms_20190822.pdf"],
   "igcse/human-biology/2019-jun-r/paper1": ["International GCSE/Human Biology/2017/Exam-materials/4HB1_01R_que_20190508.pdf", "International GCSE/Human Biology/2017/Exam-materials/4HB1_01R_rms_20190822.pdf"],
   "igcse/human-biology/2019-jun-r/paper2": ["International GCSE/Human Biology/2017/Exam-materials/4HB1_02R_que_20190510.pdf", "International GCSE/Human Biology/2017/Exam-materials/4HB1_02R_rms_20190822.pdf"],
-  // IGCSE Computer Science (4CP0). Paper 2 has a mark scheme for each language (2A, 2B, 2C); data files only where Pearson has them unlocked.
+  // IGCSE Computer Science (4CP0). Paper 2 has a mark scheme for each language (2A, 2B, 2C); data files for 2023 onwards need a Pearson teacher login.
   // The last item is the examiner report; none found for June 2021, and for November 2021 Paper 2
   // Pearson only published a notice saying there is no report
   "igcse/computer-science/2025-jun/paper1": ["International-GCSE/Computer-science/2017/Exam-materials/4cp0-01-que-20250510.pdf", "International-GCSE/Computer-science/2017/Exam-materials/4cp0-01-rms-20250821.pdf", "", [], "International-GCSE/Computer-science/2017/Exam-materials/4cp0-01-pef-20250821.pdf"],

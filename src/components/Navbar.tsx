@@ -1,3 +1,4 @@
+import { IAL_COMPUTER_SCIENCE_SPEC_URL } from "@/data/pastPaperSeries";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, ChevronDown } from "lucide-react";
@@ -249,6 +250,14 @@ const Navbar = () => {
                               {subject.name}
                             </Link>
                           ))}
+                          <a
+                            href={IAL_COMPUTER_SCIENCE_SPEC_URL}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="block text-sm text-muted-foreground hover:text-brand hover:underline transition-all py-1"
+                          >
+                            Computer Science (Specification)
+                          </a>
                         </div>
                       </div>
 
@@ -396,6 +405,15 @@ const Navbar = () => {
                         {subject.name}
                       </Link>
                     ))}
+                    <a
+                      href={IAL_COMPUTER_SCIENCE_SPEC_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => setIsOpen(false)}
+                      className="block py-1.5 text-sm text-muted-foreground hover:text-brand"
+                    >
+                      Computer Science (Specification)
+                    </a>
                   </div>
                   <Link to="/igcse-modular-past-papers" onClick={() => setIsOpen(false)} className="block py-1.5 text-sm font-bold text-brand mt-2">IGCSE Modular</Link>
                   <div className="pl-3">
