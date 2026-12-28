@@ -46,6 +46,7 @@ const ialPastPaperSubjects = [
   { name: "Mathematics", slug: "mathematics" },
   { name: "Biology", slug: "biology" },
   { name: "Information Technology", slug: "information-technology" },
+  { name: "Computer Science", slug: "computer-science" },
 ];
 
 

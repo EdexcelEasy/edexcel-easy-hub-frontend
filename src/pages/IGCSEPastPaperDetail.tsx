@@ -42,7 +42,8 @@ const IGCSEPastPaperDetail = () => {
             <p className="text-muted-foreground max-w-2xl mx-auto text-base md:text-lg">
               Edexcel International GCSE {subjectName}
               {subject && IGCSE_CODES[subject] ? ` (${IGCSE_CODES[subject]})` : ""} past papers and mark schemes
-              {subject === "ict" ? ", with the Paper 2 data files" : ""}. Every file opens on Pearson's official website.
+              {subject === "ict" ? ", with the Paper 2 data files" : ""}
+              {subject === "computer-science" ? ", with examiner reports" : ""}. Every file opens on Pearson's official website.
             </p>
             {subject && subjectNames[subject] && (
               <p className="mt-3 text-sm">

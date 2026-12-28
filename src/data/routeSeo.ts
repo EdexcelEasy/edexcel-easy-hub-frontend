@@ -35,6 +35,7 @@ const IAL_UNIT_CODES: Record<string, string> = {
   biology: "WBI11–WBI16",
   mathematics: "WMA11–WMA14, WME01, WST01",
   "information-technology": "WIT11–WIT14",
+  "computer-science": "WCP01–WCP04",
 };
 
 // Extra words for the subjects students search for most (IT, Computer Science, ICT, Physics and Maths)
@@ -44,8 +45,8 @@ const IGCSE_PAPER_EXTRAS: Record<string, { files: string; keywords: string[] }> 
     keywords: ["IGCSE ICT past papers", "4IT1 past papers", "IGCSE ICT data files", "IGCSE ICT Paper 2 data files", "IGCSE ICT mark schemes"],
   },
   "computer-science": {
-    files: "question papers and mark schemes, including the Paper 2 programming mark schemes",
-    keywords: ["IGCSE Computer Science past papers", "4CP0 past papers", "IGCSE Computer Science mark schemes", "IGCSE CS Paper 2"],
+    files: "question papers, mark schemes and examiner reports, including the Paper 2 programming mark schemes",
+    keywords: ["IGCSE Computer Science past papers", "4CP0 past papers", "IGCSE Computer Science mark schemes", "IGCSE Computer Science examiner reports", "IGCSE CS Paper 2"],
   },
   physics: {
     files: "question papers and mark schemes for Paper 1 and Paper 2, including the R papers",
@@ -73,6 +74,10 @@ const IAL_PAPER_EXTRAS: Record<string, { files: string; keywords: string[] }> = 
   physics: {
     files: "question papers and mark schemes for Units 1 to 6",
     keywords: ["IAL Physics past papers", "Edexcel IAL Physics past papers", "WPH11 past papers", "IAL Physics mark schemes"],
+  },
+  "computer-science": {
+    files: "Pearson's official sample papers and mark schemes for Units 1 to 4, with the Unit 2 and Unit 4 data files",
+    keywords: ["IAL Computer Science sample papers", "WCP01 sample paper", "IAL Computer Science data files", "IAL Computer Science mark schemes"],
   },
   mathematics: {
     files: "question papers and mark schemes for Pure P1 to P4, Mechanics M1 and Statistics S1",
@@ -134,6 +139,7 @@ const ialUnitCode = (subject: string, unit: string): string | undefined => {
   if (n && subject === "physics") return `WPH1${n}`;
   if (n && subject === "biology") return `WBI1${n}`;
   if (n && subject === "information-technology") return `WIT1${n}`;
+  if (n && subject === "computer-science") return `WCP0${n}`;
   if (subject === "mathematics") {
     const maths: Record<string, string> = { P1: "WMA11", P2: "WMA12", P3: "WMA13", P4: "WMA14", M1: "WME01", S1: "WST01" };
     return maths[unit.toUpperCase()];
@@ -188,11 +194,11 @@ const pastPaperListSeo = (curriculum: Curriculum): SeoOptions => {
   const title =
     curriculum === "igcse"
       ? `Edexcel IGCSE Past Papers & Mark Schemes: Physics, Maths, ICT, Computer Science | ${SITE_NAME}`
-      : `Edexcel IAL Past Papers & Mark Schemes: IT, Physics, Maths, Biology | ${SITE_NAME}`;
+      : `Edexcel IAL Past Papers & Mark Schemes: IT, Physics, Maths, Biology, Computer Science | ${SITE_NAME}`;
   const description =
     curriculum === "igcse"
       ? "Free Edexcel International GCSE past papers and mark schemes for Physics, Maths A, Maths B, Further Pure Maths, ICT, Computer Science, Chemistry and Biology. Every file opens on Pearson's official website."
-      : "Free Edexcel International A Level past papers and mark schemes for Information Technology, Physics, Mathematics and Biology, unit by unit. Every file opens on Pearson's official website.";
+      : "Free Edexcel International A Level past papers and mark schemes for Information Technology, Physics, Mathematics and Biology, unit by unit, plus Computer Science sample papers. Every file opens on Pearson's official website.";
   return page(
     {
       title,
