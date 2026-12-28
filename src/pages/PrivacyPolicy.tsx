@@ -17,15 +17,16 @@ const PrivacyPolicy = () => (
     <LegalSection title="Information we collect">
       <p>
         You can use Edexcel Easy without creating an account, and the site has no sign-up or
-        login. We never ask for payment details on this website, and we ask for your name and email
-        address only if you write to us with the contact form.
+        login. We never ask for payment details on this website, and we ask for your email
+        address and WhatsApp number only if you write to us with the contact form.
       </p>
       <p>
         <strong>Contact form.</strong> When you send a message from the{" "}
         <Link to="/contact" className={ext}>
           Contact page
         </Link>
-        , we receive your name, email address, subject and message. Netlify, which hosts this
+        , we receive your email address, WhatsApp number, subject and message, and your name if you
+        give it. Netlify, which hosts this
         site, stores the message and emails it to the teacher for your subject. We use it only
         to answer you.
       </p>

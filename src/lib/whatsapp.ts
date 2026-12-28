@@ -1,7 +1,7 @@
 const WHATSAPP_NUMBER = "8801842900265";
 
-const whatsAppLink = (message: string) =>
-  `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+const whatsAppLink = (message: string, number = WHATSAPP_NUMBER) =>
+  `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
 
 /** Opens a WhatsApp chat with an enrolment message for the given course already written */
 export const getCourseWhatsAppLink = (course: string) =>
@@ -13,5 +13,6 @@ export const getCourseWhatsAppLink = (course: string) =>
 export const getLiveClassWhatsAppLink = (level: string, subject: string) =>
   whatsAppLink(`Hi! I would like to join the ${level} ${subject} live classes. Could you please share the class times and fees?`);
 
-/** Opens a WhatsApp chat with a general question started */
-export const getGeneralWhatsAppLink = () => whatsAppLink("Hi! I have a question about Edexcel Easy.");
+/** Opens a WhatsApp chat with one teacher, greeting them by first name. The number has the country code and no +. */
+export const getTeacherWhatsAppLink = (number: string, name: string) =>
+  whatsAppLink(`Hi ${name.split(" ")[0]}! I have a question about Edexcel Easy.`, number);
