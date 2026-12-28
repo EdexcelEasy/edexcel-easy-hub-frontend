@@ -76,8 +76,8 @@ export const paidWorksheets: Record<string, PaidWorksheet[]> = {
       coverFacts: "Full paper · Real exam style",
       whatYouGet: [
         "A full predicted Unit 1 paper in the style of the real exam",
-        "Questions across hardware, networks, IT systems and data",
-        "Video solution",
+        "The question paper and its mark scheme",
+        "A full video solution for the whole paper",
       ],
       buyMessage: "Hi, I want to buy the IAL IT Unit 1 Predicted Paper.",
     },
