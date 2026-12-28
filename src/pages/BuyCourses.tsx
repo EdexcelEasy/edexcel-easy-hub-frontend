@@ -1,31 +1,8 @@
-import { MessageCircle, Play } from "lucide-react";
+import { Play } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import SubjectChooser from "@/components/SubjectChooser";
-import { getCourseWhatsAppLink } from "@/lib/whatsapp";
-
-const recordedCourses = [
-  {
-    level: "IGCSE",
-    title: "IT Fundamentals",
-    description:
-      "Master the foundations of IT, from hardware basics to software concepts and data representation.",
-    videos: 24,
-  },
-  {
-    level: "IGCSE",
-    title: "ICT Essentials",
-    description:
-      "Comprehensive coverage of information systems, networking, and digital communication principles.",
-    videos: 28,
-  },
-  {
-    level: "IAL",
-    title: "IT Advanced Topics",
-    description: "Deep dive into programming, databases, cybersecurity, and emerging technologies.",
-    videos: 32,
-  },
-];
+import LiveClassChooser from "@/components/LiveClassChooser";
+import RecordedCourses from "@/components/RecordedCourses";
 
 const focusRing = "focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#FACC15]";
 
@@ -55,10 +32,10 @@ const BuyCourses = () => (
               Recorded courses
             </a>
             <a
-              href="#subjects"
+              href="#live"
               className={`inline-flex items-center rounded-lg border-2 border-white/40 px-5 py-3 text-sm font-semibold text-white hover:border-white transition-colors ${focusRing}`}
             >
-              Choose your subject
+              Live classes
             </a>
           </div>
         </div>
@@ -68,72 +45,34 @@ const BuyCourses = () => (
     <main>
       <div className="container mx-auto px-4">
         <div className="max-w-6xl mx-auto">
-          {/* Recorded courses, each shown as a paused video */}
+          {/* Recorded courses, filtered by subject */}
           <section id="recorded" aria-labelledby="recorded-heading" className="scroll-mt-16 pt-14 md:pt-20">
             <h2 id="recorded-heading" className="font-heading text-2xl md:text-3xl font-bold text-brand mb-2">
               Recorded courses
             </h2>
-            <p className="text-muted-foreground max-w-2xl mb-8">
-              Video lessons to watch whenever you like. Start with one of these, or choose your subject below.
+            <p className="text-muted-foreground max-w-2xl mb-6">
+              Video lessons to watch whenever you like. Choose a subject to see its courses and prices.
             </p>
-
-            <div className="grid gap-6 md:grid-cols-3">
-              {recordedCourses.map((course) => {
-                const name = `${course.level} ${course.title}`;
-                return (
-                  <article key={name} className="flex flex-col rounded-2xl border-2 border-brand bg-card p-4">
-                    <div className="relative aspect-video md:aspect-square lg:aspect-video rounded-xl overflow-hidden bg-[#172E6E] text-white p-5 flex flex-col justify-between">
-                      <h3 className="font-heading font-bold text-xl md:text-lg lg:text-2xl leading-tight">
-                        <span className="block text-[#FACC15]">{course.level}</span>
-                        {course.title}
-                      </h3>
-                      <div>
-                        <p className="flex items-center gap-2 text-sm font-medium text-white/90 mb-3">
-                          <Play className="w-4 h-4 text-[#FACC15]" fill="currentColor" aria-hidden="true" />
-                          {course.videos} videos
-                        </p>
-                        <div aria-hidden="true" className="relative h-1 rounded-full bg-white/25">
-                          <span className="absolute -top-1 left-0 w-3 h-3 rounded-full bg-[#FACC15]" />
-                        </div>
-                      </div>
-                    </div>
-
-                    <p className="text-muted-foreground text-sm leading-relaxed mt-4 mb-5 flex-1">
-                      {course.description}
-                    </p>
-                    <a
-                      href={getCourseWhatsAppLink(`recorded ${name}`)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`Enrol in ${name} on WhatsApp`}
-                      className={`inline-flex items-center justify-center gap-2 rounded-lg bg-brand-solid px-5 py-3 text-sm font-semibold text-white hover:bg-brand-solid/90 transition-colors ${focusRing}`}
-                    >
-                      <MessageCircle className="w-4 h-4" aria-hidden="true" />
-                      Enrol
-                    </a>
-                  </article>
-                );
-              })}
-            </div>
+            <RecordedCourses />
           </section>
         </div>
       </div>
 
-      {/* Every subject, as a recorded course or as live classes */}
+      {/* Live classes, on a yellow tint so the two ways to learn read as separate choices */}
       <section
-        id="subjects"
-        aria-labelledby="subjects-heading"
+        id="live"
+        aria-labelledby="live-heading"
         className="scroll-mt-16 mt-14 md:mt-20 py-12 md:py-16 bg-[#FACC15]/15 dark:bg-[#FACC15]/5 border-t-4 border-[#FACC15]"
       >
         <div className="container mx-auto px-4">
           <div className="max-w-6xl mx-auto">
-            <h2 id="subjects-heading" className="font-heading text-2xl md:text-3xl font-bold text-brand mb-2">
-              Find your subject
+            <h2 id="live-heading" className="font-heading text-2xl md:text-3xl font-bold text-brand mb-2">
+              Live classes
             </h2>
             <p className="text-foreground/80 max-w-2xl mb-6">
-              Choose a subject, then buy the recorded course or join the live classes.
+              Learn with a teacher in real time. Choose your subject to ask about class times and fees on WhatsApp.
             </p>
-            <SubjectChooser />
+            <LiveClassChooser />
           </div>
         </div>
       </section>

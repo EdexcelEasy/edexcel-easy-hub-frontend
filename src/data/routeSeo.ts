@@ -7,6 +7,7 @@ import { breadcrumbJsonLd, SITE_NAME, SITE_URL, type Crumb, type SeoOptions } fr
 import { getSubjectSeo, subjectSlugs } from "./subjectSeo";
 import { blogPosts } from "./blogPosts";
 import { getPearsonPaperLinks } from "./pearsonPapers";
+import { FREE_LESSONS, getCoursePath, getRecordedCourse, recordedCourses } from "./recordedCourses";
 import { getAllPaidWorksheets, getPaidWorksheet, getPaidWorksheetGroups, getPaidWorksheetPaths } from "./paidWorksheets";
 import { getModularSubject, igcseModularSubjects } from "./modularPastPapers";
 import {
@@ -435,7 +436,7 @@ export const getRouteSeo = (rawPath: string): SeoOptions => {
       case "booklets":
         return simple("/booklets", "Chapterwise IAL Maths Booklets: P1, P2, P3 & P4", "Chapterwise worksheet booklets for Edexcel IAL Pure Mathematics 1, 2, 3 and 4. Choose a booklet to see pricing.", "Booklets");
       case "buy-courses":
-        return simple("/buy-courses", "Edexcel IGCSE & IAL Online Courses", "Recorded courses and live classes for Edexcel IGCSE and International A Level subjects. Choose your subject to enrol and chat with Edexcel Easy on WhatsApp.", "Courses");
+        return simple("/buy-courses", "Edexcel IGCSE & IAL Online Courses", "Recorded courses and live classes for Edexcel IGCSE and International A Level subjects. Choose your subject, see the courses and chat with Edexcel Easy on WhatsApp.", "Courses");
       case "instructors":
         return simple("/instructors", "Meet Our Instructors", "Meet the Edexcel Easy teachers for IGCSE and IAL Physics, Maths, Biology, Chemistry, ICT, IT and Computer Science, see their teaching experience and follow them online.", "Instructors");
       case "cheatsheets":
@@ -465,6 +466,19 @@ export const getRouteSeo = (rawPath: string): SeoOptions => {
           path,
         },
         [home, { name: "IGCSE Modular Past Papers", path: "/igcse-modular-past-papers" }, { name: `${m.name} (Modular)`, path }],
+      );
+    }
+    if (a === "buy-courses") {
+      const course = getRecordedCourse(b);
+      if (!course) return notFound(path);
+      const name = `${course.level} ${course.title}`;
+      return page(
+        {
+          title: `${name} Recorded Course | ${SITE_NAME}`,
+          description: `Recorded video course for Edexcel ${name}. ${course.description} Watch the first ${FREE_LESSONS} videos free.`,
+          path,
+        },
+        [home, { name: "Courses", path: "/buy-courses" }, { name, path }],
       );
     }
     if (a === "blog") return blogPostSeo(b) || notFound(path);
@@ -525,6 +539,7 @@ export const getPrerenderPaths = (): string[] => [
   "/blog",
   ...blogPosts.map((p) => `/blog/${p.slug}`),
   "/buy-courses",
+  ...recordedCourses.map(getCoursePath),
   "/instructors",
   "/pricing",
   "/privacy-policy",

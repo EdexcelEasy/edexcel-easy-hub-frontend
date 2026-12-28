@@ -24,6 +24,7 @@ const Pricing = lazy(() => import("./pages/Pricing"));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 const TermsAndConditions = lazy(() => import("./pages/TermsAndConditions"));
 const BuyCourses = lazy(() => import("./pages/BuyCourses"));
+const RecordedCourseDetail = lazy(() => import("./pages/RecordedCourseDetail"));
 const Booklets = lazy(() => import("./pages/Booklets"));
 const Instructors = lazy(() => import("./pages/Instructors"));
 const Blog = lazy(() => import("./pages/Blog"));
@@ -57,6 +58,7 @@ const App = () => (
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/buy-courses" element={<BuyCourses />} />
+          <Route path="/buy-courses/:slug" element={<RecordedCourseDetail />} />
           <Route path="/igcse-subjects" element={<IGCSESubjects />} />
           <Route path="/igcse/:subject" element={<IGCSESubjectDetail />} />
           <Route path="/ial-subjects" element={<IALSubjects />} />

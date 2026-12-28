@@ -111,7 +111,7 @@ export const llmsTxt = () => {
     ["Past papers", pick((p) => /^\/(igcse|ial|igcse-modular)-past-papers(\/|$)/.test(p))],
     ["Subject specifications", pick((p) => /^\/(igcse|ial)-subjects$/.test(p) || /^\/(igcse|ial)\/[^/]+$/.test(p))],
     ["Worksheets and booklets", pick((p) => p === "/worksheets" || p === "/booklets" || p.startsWith("/worksheets/"))],
-    ["Courses and classes", pick((p) => p === "/buy-courses" || p === "/pricing" || p === "/instructors")],
+    ["Courses and classes", pick((p) => p.startsWith("/buy-courses") || p === "/pricing" || p === "/instructors")],
     ["Blog", pick((p) => p.startsWith("/blog"))],
   ];
   return [
