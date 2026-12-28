@@ -4,8 +4,8 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-
-const WHATSAPP_NUMBER = "8801842900265";
+import RecordedCoursesSection from "@/components/RecordedCoursesSection";
+import { getCourseWhatsAppLink } from "@/lib/whatsapp";
 
 const igcseSubjects = [
   { name: "Physics", icon: Atom },
@@ -26,13 +26,6 @@ const ialSubjects = [
 ];
 
 const BuyCourses = () => {
-  const getWhatsAppLink = (curriculum: string, subject: string) => {
-    const text = encodeURIComponent(
-      `Hi! I would like to buy the ${curriculum} - ${subject} course. Could you please share the enrolment details and pricing?`
-    );
-    return `https://wa.me/${WHATSAPP_NUMBER}?text=${text}`;
-  };
-
   return (
     <div className="min-h-screen bg-background relative overflow-hidden">
       <Navbar />
@@ -58,7 +51,7 @@ const BuyCourses = () => {
             initial={{ opacity: 0, y: 25 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="text-center mb-10 md:mb-16"
+            className="text-center"
           >
             <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary font-semibold text-xs uppercase tracking-wider mb-4 border border-primary/20">
               Premium Courses
@@ -73,6 +66,15 @@ const BuyCourses = () => {
               Unlock top scores with our comprehensive exam preparation courses. Select a subject below to enroll and chat with us on WhatsApp.
             </p>
           </motion.div>
+
+        </div>
+
+        <RecordedCoursesSection />
+
+        <div className="container mx-auto px-4">
+          <h2 className="text-center font-heading text-3xl md:text-4xl font-bold text-foreground mb-10">
+            Courses by Subject
+          </h2>
 
           {/* Cards Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
@@ -90,9 +92,9 @@ const BuyCourses = () => {
                     <GraduationCap className="w-6 h-6" />
                   </div>
                   <div>
-                    <h2 className="font-heading font-extrabold text-2xl md:text-3xl text-brand">
+                    <h3 className="font-heading font-extrabold text-2xl md:text-3xl text-brand">
                       IGCSE Courses
-                    </h2>
+                    </h3>
                     <p className="text-xs text-muted-foreground mt-0.5">Aged 14-16 Syllabus prep</p>
                   </div>
                 </div>
@@ -104,14 +106,14 @@ const BuyCourses = () => {
                 <div className="h-px bg-border/60 mb-6" />
 
                 <div className="space-y-3">
-                  <h3 className="text-xs font-semibold text-foreground uppercase tracking-widest mb-3">
+                  <h4 className="text-xs font-semibold text-foreground uppercase tracking-widest mb-3">
                     Available Subjects (Click to enroll):
-                  </h3>
+                  </h4>
                   <div className="flex flex-wrap gap-2">
                     {igcseSubjects.map((subj) => (
                       <a
                         key={subj.name}
-                        href={getWhatsAppLink("IGCSE", subj.name)}
+                        href={getCourseWhatsAppLink(`IGCSE - ${subj.name}`)}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs md:text-sm font-medium bg-background hover:bg-brand-solid border border-border hover:border-brand hover:text-white hover:scale-105 shadow-sm hover:shadow-md transition-all duration-200 cursor-pointer"
@@ -138,9 +140,9 @@ const BuyCourses = () => {
                     <BookOpen className="w-6 h-6" />
                   </div>
                   <div>
-                    <h2 className="font-heading font-extrabold text-2xl md:text-3xl text-brand">
+                    <h3 className="font-heading font-extrabold text-2xl md:text-3xl text-brand">
                       IAL Courses
-                    </h2>
+                    </h3>
                     <p className="text-xs text-muted-foreground mt-0.5">International A-Levels prep</p>
                   </div>
                 </div>
@@ -152,14 +154,14 @@ const BuyCourses = () => {
                 <div className="h-px bg-border/60 mb-6" />
 
                 <div className="space-y-3">
-                  <h3 className="text-xs font-semibold text-foreground uppercase tracking-widest mb-3">
+                  <h4 className="text-xs font-semibold text-foreground uppercase tracking-widest mb-3">
                     Available Subjects (Click to enroll):
-                  </h3>
+                  </h4>
                   <div className="flex flex-wrap gap-2">
                     {ialSubjects.map((subj) => (
                       <a
                         key={subj.name}
-                        href={getWhatsAppLink("IAL", subj.name)}
+                        href={getCourseWhatsAppLink(`IAL - ${subj.name}`)}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs md:text-sm font-medium bg-background hover:bg-brand-solid border border-border hover:border-brand hover:text-white hover:scale-105 shadow-sm hover:shadow-md transition-all duration-200 cursor-pointer"

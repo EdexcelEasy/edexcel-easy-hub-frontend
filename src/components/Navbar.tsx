@@ -70,7 +70,10 @@ const Navbar = () => {
     e.preventDefault();
     setIsOpen(false);
     if (location.pathname === "/") {
-      document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth", block: "start" });
+      // The open mobile menu locks page scrolling, so wait until it has been released
+      setTimeout(() => {
+        document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 50);
     } else {
       navigate(`/#${sectionId}`);
     }
@@ -88,7 +91,7 @@ const Navbar = () => {
                 Edexcel Easy
               </span>
             </Link>
-            <div className="hidden sm:flex items-center gap-2">
+            <div className="hidden sm:flex lg:hidden xl:flex items-center gap-2">
               <a href="https://www.facebook.com/edexceleasy" aria-label="Edexcel Easy on Facebook" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-[#1877F2] transition-colors">
                 <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
               </a>
@@ -105,7 +108,7 @@ const Navbar = () => {
           </div>
 
           {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center gap-6 xl:gap-8 whitespace-nowrap">
+          <div className="hidden lg:flex items-center gap-4 xl:gap-8 whitespace-nowrap">
             {/* Home */}
             <Link
               to="/"
@@ -281,14 +284,13 @@ const Navbar = () => {
               </AnimatePresence>
             </div>
 
-            {/* Instructors */}
-            <a
-              href="/#instructors"
-              onClick={handleSectionClick("instructors")}
+            {/* Booklets */}
+            <Link
+              to="/booklets"
               className="text-sm font-medium text-foreground/80 hover:text-primary transition-colors"
             >
-              Instructors
-            </a>
+              Booklets
+            </Link>
 
             {/* Worksheets */}
             <Link
@@ -297,6 +299,31 @@ const Navbar = () => {
             >
               Worksheets
             </Link>
+
+            {/* Courses */}
+            <Link
+              to="/buy-courses"
+              className="text-sm font-medium text-foreground/80 hover:text-primary transition-colors"
+            >
+              Courses
+            </Link>
+
+            {/* Blog */}
+            <Link
+              to="/blog"
+              className="text-sm font-medium text-foreground/80 hover:text-primary transition-colors"
+            >
+              Blog
+            </Link>
+
+            {/* Instructors */}
+            <a
+              href="/#instructors"
+              onClick={handleSectionClick("instructors")}
+              className="text-sm font-medium text-foreground/80 hover:text-primary transition-colors"
+            >
+              Instructors
+            </a>
 
             {/* Contact */}
             <a
@@ -309,7 +336,7 @@ const Navbar = () => {
           </div>
 
           <div className="flex items-center gap-1 lg:gap-0">
-          <ThemeToggle className="lg:ml-6 xl:ml-8 shrink-0" />
+          <ThemeToggle className="lg:ml-4 xl:ml-8 shrink-0" />
 
           {/* Mobile Menu Button */}
           <button
@@ -367,6 +394,35 @@ const Navbar = () => {
                 </div>
               </div>
 
+              <Link
+                to="/booklets"
+                onClick={() => setIsOpen(false)}
+                className="text-sm font-medium text-foreground/80 hover:text-primary transition-colors py-2"
+              >
+                Booklets
+              </Link>
+              <Link
+                to="/worksheets"
+                onClick={() => setIsOpen(false)}
+                className="text-sm font-medium text-foreground/80 hover:text-primary transition-colors py-2"
+              >
+                Worksheets
+              </Link>
+              <Link
+                to="/buy-courses"
+                onClick={() => setIsOpen(false)}
+                className="text-sm font-medium text-foreground/80 hover:text-primary transition-colors py-2"
+              >
+                Courses
+              </Link>
+              <Link
+                to="/blog"
+                onClick={() => setIsOpen(false)}
+                className="text-sm font-medium text-foreground/80 hover:text-primary transition-colors py-2"
+              >
+                Blog
+              </Link>
+
               {/* Mobile Past Papers */}
               <div className="py-2">
                 <span className="text-sm font-medium text-foreground/80">Past Papers</span>
@@ -420,13 +476,6 @@ const Navbar = () => {
               >
                 Instructors
               </a>
-              <Link
-                to="/worksheets"
-                onClick={() => setIsOpen(false)}
-                className="text-sm font-medium text-foreground/80 hover:text-primary transition-colors py-2"
-              >
-                Worksheets
-              </Link>
               <a
                 href="/#contact"
                 className="text-sm font-medium text-foreground/80 hover:text-primary transition-colors py-2"

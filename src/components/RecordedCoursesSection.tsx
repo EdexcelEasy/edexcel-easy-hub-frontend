@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
-import { Link } from "react-router-dom";
 import { Play, Database, Monitor } from "lucide-react";
+import { getCourseWhatsAppLink } from "@/lib/whatsapp";
 
 const courses = [
   {
@@ -35,9 +35,6 @@ const courses = [
 const RecordedCoursesSection = () => {
   return (
     <section className="py-20 relative overflow-hidden">
-      {/* Background accent */}
-      <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-accent/5" />
-      
       <div className="container mx-auto px-4 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -121,38 +118,21 @@ const RecordedCoursesSection = () => {
                   </div>
 
                   {/* Button */}
-                  <motion.button
+                  <motion.a
+                    href={getCourseWhatsAppLink(`recorded ${course.title}`)}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
-                    className="w-full py-3 rounded-lg bg-gradient-to-r from-[#1E3A8A] to-[#3B82F6] text-white font-heading font-semibold transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/30"
+                    className="block text-center w-full py-3 rounded-lg bg-gradient-to-r from-[#1E3A8A] to-[#3B82F6] text-white font-heading font-semibold transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/30"
                   >
                     View Course
-                  </motion.button>
+                  </motion.a>
                 </div>
               </motion.div>
             );
           })}
         </div>
-
-        {/* CTA Button */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.3 }}
-          className="text-center"
-        >
-          <Link to="/recorded-courses">
-            <motion.div
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.98 }}
-              className="inline-flex items-center gap-3 px-6 py-3.5 sm:px-8 sm:py-4 rounded-xl bg-card border-2 border-brand text-foreground font-heading font-bold text-base sm:text-lg shadow-md hover:shadow-[0_8px_30px_rgba(250,204,21,0.3)] transition-all duration-300 cursor-pointer"
-            >
-              <Play className="w-5 h-5 text-[#FACC15]" fill="#FACC15" />
-              Browse All Courses
-            </motion.div>
-          </Link>
-        </motion.div>
       </div>
     </section>
   );
