@@ -18,6 +18,10 @@ export interface Instructor {
   shortName: string;
   role: string;
   experience: string;
+  /** Optional: what they teach, shown as a list under their name */
+  subjects?: string[];
+  /** Optional: a sentence or two about them */
+  bio?: string;
   image: string;
   links: InstructorLinks;
 }
@@ -43,8 +47,10 @@ export const instructors: Instructor[] = [
   {
     name: "Mrimmoaee Ahmed",
     shortName: "Mrimmoaee",
-    role: "ICT & IT Teacher",
+    role: "Software Engineer & Teacher",
     experience: "10+",
+    subjects: ["IGCSE ICT", "IGCSE Computer Science", "IAL Computer Science", "IAL IT", "Chemistry"],
+    bio: "Mrimmoaee is a software engineer who teaches Edexcel students online. She makes video lessons on YouTube and shares coding tricks, exam tips and common mistakes to help students prepare for their exams.",
     image: mrimmoaee,
     links: {
       youtube: "https://www.youtube.com/@edexceleasyict",

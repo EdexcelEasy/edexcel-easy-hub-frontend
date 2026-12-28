@@ -437,7 +437,7 @@ export const getRouteSeo = (rawPath: string): SeoOptions => {
       case "buy-courses":
         return simple("/buy-courses", "Edexcel IGCSE & IAL Online Courses", "Recorded IT and ICT courses and exam preparation courses for Edexcel IGCSE and International A Level subjects. Choose one to enrol and chat with Edexcel Easy on WhatsApp.", "Courses");
       case "instructors":
-        return simple("/instructors", "Meet Our Instructors", "Meet the Edexcel Easy teachers for IGCSE and IAL Physics, Maths, Biology, ICT and IT, see their teaching experience and follow them online.", "Instructors");
+        return simple("/instructors", "Meet Our Instructors", "Meet the Edexcel Easy teachers for IGCSE and IAL Physics, Maths, Biology, Chemistry, ICT, IT and Computer Science, see their teaching experience and follow them online.", "Instructors");
       case "cheatsheets":
         return simple("/cheatsheets", "IGCSE & IAL Cheatsheets", "Quick-reference cheatsheets to help you revise key concepts for Edexcel IGCSE and IAL efficiently.", "Cheatsheets");
       case "privacy-policy":

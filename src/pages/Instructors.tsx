@@ -58,7 +58,7 @@ const Instructors = () => (
           const links = linkTypes.filter(({ key }) => teacher.links[key]);
           return (
             <li key={teacher.name}>
-              <article className="grid gap-x-10 gap-y-6 py-10 md:py-12 sm:grid-cols-[10rem_1fr] items-center">
+              <article className="grid gap-x-10 gap-y-6 py-10 md:py-12 sm:grid-cols-[10rem_1fr] items-start">
                 <img
                   src={teacher.image}
                   alt={teacher.name}
@@ -86,6 +86,26 @@ const Instructors = () => (
                       </span>
                     </p>
                   </div>
+
+                  {teacher.bio && (
+                    <p className="mt-4 max-w-2xl leading-relaxed text-muted-foreground">{teacher.bio}</p>
+                  )}
+
+                  {teacher.subjects && (
+                    <div className="mt-4">
+                      <h3 className="text-sm font-medium text-muted-foreground mb-2">Teaches</h3>
+                      <ul className="flex flex-wrap gap-2">
+                        {teacher.subjects.map((subject) => (
+                          <li
+                            key={subject}
+                            className="rounded-md bg-[#FACC15]/20 px-2.5 py-1 text-sm font-medium text-foreground"
+                          >
+                            {subject}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
 
                   {links.length > 0 && (
                     <div className="mt-6">
