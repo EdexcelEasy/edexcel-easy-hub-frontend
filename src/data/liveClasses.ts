@@ -9,7 +9,12 @@ export interface LiveSubject {
   subject: string;
   /** The weekly class routine, shown when the subject is chosen. Subjects without one show no routine. */
   routine?: ClassSession[];
+  /** WhatsApp number the Join button opens, with the country code and no +. Left out, Join opens the site's main number. */
+  whatsapp?: string;
 }
+
+// Mrimmoaee's number, for the ICT, IT, Computer Science and Chemistry classes
+const MRIMMOAEE_WHATSAPP = "8801953303300";
 
 // Placeholder until the real times are known. To fill in a subject, replace this with its classes, e.g.
 // routine: [{ day: "Sunday", time: "7:00 PM to 8:30 PM (Bangladesh time)" }]
@@ -21,12 +26,12 @@ export const liveClassLevels: { name: "IGCSE" | "IAL"; subjects: LiveSubject[] }
     name: "IGCSE",
     subjects: [
       { subject: "Physics" },
-      { subject: "Chemistry", routine: timesNeeded },
+      { subject: "Chemistry", routine: timesNeeded, whatsapp: MRIMMOAEE_WHATSAPP },
       { subject: "Maths B" },
       { subject: "Maths A" },
       { subject: "Further Pure Maths" },
-      { subject: "ICT", routine: timesNeeded },
-      { subject: "Computer Science" },
+      { subject: "ICT", routine: timesNeeded, whatsapp: MRIMMOAEE_WHATSAPP },
+      { subject: "Computer Science", whatsapp: MRIMMOAEE_WHATSAPP },
     ],
   },
   {
@@ -34,9 +39,9 @@ export const liveClassLevels: { name: "IGCSE" | "IAL"; subjects: LiveSubject[] }
     subjects: [
       { subject: "Physics" },
       { subject: "Maths" },
-      { subject: "Chemistry", routine: timesNeeded },
-      { subject: "IT", routine: timesNeeded },
-      { subject: "Computer Science", routine: timesNeeded },
+      { subject: "Chemistry", routine: timesNeeded, whatsapp: MRIMMOAEE_WHATSAPP },
+      { subject: "IT", routine: timesNeeded, whatsapp: MRIMMOAEE_WHATSAPP },
+      { subject: "Computer Science", routine: timesNeeded, whatsapp: MRIMMOAEE_WHATSAPP },
       { subject: "Biology" },
     ],
   },

@@ -14,11 +14,12 @@ import { liveClassLevels } from "@/data/liveClasses";
 import { getLiveClassWhatsAppLink } from "@/lib/whatsapp";
 
 const options = liveClassLevels.flatMap((level) =>
-  level.subjects.map(({ subject, routine }) => ({
+  level.subjects.map(({ subject, routine, whatsapp }) => ({
     value: `${level.name} ${subject}`,
     level: level.name,
     subject,
     routine,
+    whatsapp,
   })),
 );
 
@@ -62,7 +63,7 @@ const LiveClassChooser = () => {
 
         {chosen ? (
           <a
-            href={getLiveClassWhatsAppLink(chosen.level, chosen.subject)}
+            href={getLiveClassWhatsAppLink(chosen.level, chosen.subject, chosen.whatsapp)}
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Join ${chosen.value} live classes on WhatsApp`}
