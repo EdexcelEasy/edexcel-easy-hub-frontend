@@ -118,7 +118,7 @@ const Footer = () => {
           </div>
 
           {/* Bottom bar. Room on the right keeps the chat button off the links. */}
-          <div className="mt-12 flex flex-col gap-2 border-t border-primary-foreground/15 pt-6 pr-20 md:flex-row md:items-center md:justify-between xl:pr-0">
+          <div className="mt-12 flex flex-col gap-2 border-t border-primary-foreground/15 pt-6 pr-20 md:flex-row md:items-center md:justify-between min-[1400px]:pr-0">
             <p className="text-sm text-primary-foreground/75">© {currentYear} Edexcel Easy. All rights reserved.</p>
             <div className="flex flex-wrap gap-x-6">
               <Link to="/privacy-policy" className={`inline-block py-2 ${linkClass}`}>
