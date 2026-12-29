@@ -1,6 +1,4 @@
-import mohima from "@/assets/instructor-mohima-portrait.webp";
-import tabeeb from "@/assets/instructor-tabeeb-portrait.webp";
-import mrimmoaee from "@/assets/instructor-mrimmoaee-ahmed.webp";
+// No picture imports here: the build step (scripts/pageText.ts) uses this list too.
 
 export interface InstructorLinks {
   youtube: string;
@@ -23,7 +21,8 @@ export interface Instructor {
   subjects?: string[];
   /** Optional: a sentence or two about them */
   bio?: string;
-  image: string;
+  /** Which picture to show, from instructorPhotos.ts */
+  photo: "mohima" | "mrimmoaee" | "tabeeb";
   links: InstructorLinks;
 }
 
@@ -35,7 +34,7 @@ export const instructors: Instructor[] = [
     shortName: "Mohima",
     role: "Physics & Maths Teacher",
     experience: [{ years: "7+", label: "experience" }],
-    image: mohima,
+    photo: "mohima",
     links: {
       youtube: "https://www.youtube.com/@EdexcelEasy_MohimaAhmedSneha",
       facebook: "",
@@ -55,7 +54,7 @@ export const instructors: Instructor[] = [
     ],
     subjects: ["IGCSE ICT", "IGCSE Computer Science", "IAL Computer Science", "IAL IT", "Chemistry"],
     bio: "Mrimmoaee is a software engineer who teaches Edexcel students online. She makes video lessons on YouTube and shares coding tricks, exam tips and common mistakes to help students prepare for their exams.",
-    image: mrimmoaee,
+    photo: "mrimmoaee",
     links: {
       youtube: "https://www.youtube.com/@edexceleasyict",
       facebook: "https://www.facebook.com/240937902433689",
@@ -70,7 +69,7 @@ export const instructors: Instructor[] = [
     shortName: "Tabeeb",
     role: "Biology Teacher",
     experience: [{ years: "6+", label: "experience" }],
-    image: tabeeb,
+    photo: "tabeeb",
     links: {
       youtube: "",
       facebook: "",
