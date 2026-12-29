@@ -21,6 +21,8 @@ import {
   formatSeries,
   IGCSE_CODES,
   igcseSubjectNames,
+  paperPath,
+  resolvePaper,
 } from "./pastPaperSeries";
 
 type Curriculum = "igcse" | "ial";
@@ -118,9 +120,6 @@ const seriesRange = (series: string[]) => {
   if (!years.length) return "";
   return `${Math.min(...years)} to ${Math.max(...years)}`;
 };
-
-export const paperPath = (curriculum: string, subject: string, paper: string, series: string) =>
-  `/${curriculum}/${subject}/${encodeURIComponent(paper)}/${encodeURIComponent(series)}`;
 
 const paperLinks = (curriculum: string, subject: string, paper: string, series: string) => {
   const folder = getYearFolder(series);
@@ -266,7 +265,8 @@ const pastPaperSubjectSeo = (curriculum: Curriculum, slug: string): SeoOptions |
   );
 };
 
-const paperSeo = (curriculum: Curriculum, slug: string, paper: string, series: string): SeoOptions | null => {
+const paperSeo = (curriculum: Curriculum, slug: string, paperInUrl: string, seriesInUrl: string): SeoOptions | null => {
+  const { paper, series } = resolvePaper(curriculum, slug, paperInUrl, seriesInUrl);
   const names = curriculum === "igcse" ? igcseSubjectNames : ialSubjectNames;
   const name = names[slug];
   if (!name) return null;

@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { getPearsonPaperLinks } from "@/data/pearsonPapers";
-import { formatSeries, getPaperPrefix, getYearFolder, ialSubjectNames, igcseSubjectNames } from "@/data/pastPaperSeries";
+import { formatSeries, getPaperPrefix, getYearFolder, ialSubjectNames, igcseSubjectNames, resolvePaper } from "@/data/pastPaperSeries";
 
 // External URLs for papers (when not stored locally)
 // Check if a paper has available PDFs
@@ -68,8 +68,12 @@ const PaperOptions = () => {
 
   const subjectNames = curriculum === "igcse" ? igcseSubjectNames : ialSubjectNames;
   const subjectName = subjectNames[subject || ""] || subject;
-  const decodedYear = decodeURIComponent(year || "");
-  const decodedPaper = decodeURIComponent(paper || "");
+  const { paper: decodedPaper, series: decodedYear } = resolvePaper(
+    curriculum || "",
+    subject || "",
+    decodeURIComponent(paper || ""),
+    decodeURIComponent(year || ""),
+  );
   const backPath = curriculum === "igcse" ? `/igcse-past-papers/${subject}` : `/ial-past-papers/${subject}`;
   const curriculumLabel = curriculum === "igcse" ? "IGCSE" : "IAL";
 
