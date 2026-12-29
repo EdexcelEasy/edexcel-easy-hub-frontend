@@ -13,17 +13,23 @@ export const getCourseWhatsAppLink = (course: string) =>
 export const getYearWiseBookletWhatsAppLink = () =>
   whatsAppLink("Hi! I am interested in the year-wise booklets. My subject is ");
 
-/** Opens a WhatsApp chat asking to join a subject's live classes */
-export const getLiveClassWhatsAppLink = (level: string, subject: string) =>
-  whatsAppLink(`Hi! I would like to join the ${level} ${subject} live classes. Could you please share the class times and fees?`);
+/** Opens a WhatsApp chat asking to join a subject's live classes, with that subject's teacher if a number is given */
+export const getLiveClassWhatsAppLink = (level: string, subject: string, number?: string) =>
+  whatsAppLink(
+    `Hi! I would like to join the ${level} ${subject} live classes. Could you please share the class times and fees?`,
+    number,
+  );
+
+/** Opens a WhatsApp chat asking for a trial class in a live subject, with that subject's teacher if a number is given */
+export const getTrialClassWhatsAppLink = (level: string, subject: string, number?: string) =>
+  whatsAppLink(
+    `Hi! I would like to book a trial class for ${level} ${subject}. Could you please tell me when it can be?`,
+    number,
+  );
 
 /** Opens a WhatsApp chat with one teacher, greeting them by first name. The number has the country code and no +. */
 export const getTeacherWhatsAppLink = (number: string, name: string) =>
   whatsAppLink(`Hi ${name.split(" ")[0]}! I have a question about Edexcel Easy.`, number);
-
-/** Opens a WhatsApp chat with the subject's teacher, for a student to send in their review */
-export const getReviewWhatsAppLink = (subject: string, number: string) =>
-  whatsAppLink(`Hi! I learned ${subject} with Edexcel Easy and would like to share a review: `, number);
 
 /** Opens a WhatsApp chat asking to hear when a recorded course that is not ready yet comes out */
 export const getComingSoonWhatsAppLink = (course: string) =>
