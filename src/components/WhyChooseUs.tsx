@@ -1,31 +1,43 @@
 import { motion } from "framer-motion";
-import { BookOpen, FileText, Zap, Mail, CheckCircle } from "lucide-react";
+import { BookOpen, CheckCircle, FileText, GraduationCap, ListChecks, Users, Zap } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const features = [
   {
-    icon: BookOpen,
-    title: "Buy Courses",
-    description: "Enroll in IGCSE & IAL exam preparation courses for expert guidance.",
-    link: "/recorded-courses",
+    icon: GraduationCap,
+    title: "Teachers who know their subject",
+    description: "Every teacher has 6+ years of experience. See who they are and what they teach.",
+    link: "/instructors",
   },
   {
     icon: FileText,
-    title: "Past Papers",
-    description: "Get all the Past Papers & Mark Schemes all in one place.",
+    title: "Free past papers and mark schemes",
+    description: "Practise with real Edexcel papers, sorted by subject. Each file opens on Pearson's official website.",
     link: "/igcse-past-papers",
   },
   {
-    icon: Zap,
-    title: "Cheatsheets & Important Questions",
-    description: "Get formulas, definitions, diagrams and important questions all in one place.",
-    link: "/cheatsheets",
+    icon: ListChecks,
+    title: "Know what your exam covers",
+    description: "See each subject's specification topic by topic, so you know what to study.",
+    link: "/igcse-subjects",
   },
   {
-    icon: Mail,
-    title: "Inbox for Pricing",
-    description: "Get the price and fees for our classes and paid work.",
-    link: "/pricing",
+    icon: Users,
+    title: "Live classes with a teacher",
+    description: "Learn IGCSE and IAL subjects in real time. Choose your subject and join through WhatsApp.",
+    link: "/live-courses",
+  },
+  {
+    icon: BookOpen,
+    title: "Courses for IGCSE and IAL",
+    description: "See what each recorded course covers and what it costs before you enrol.",
+    link: "/recorded-courses",
+  },
+  {
+    icon: Zap,
+    title: "Quicker revision",
+    description: "Cheat sheets bring formulas, definitions and diagrams together for the days before your exam.",
+    link: "/cheatsheets",
   },
 ];
 
@@ -54,12 +66,12 @@ const WhyChooseUs = () => {
           
           {/* Subtitle */}
           <p className="text-muted-foreground max-w-2xl mx-auto text-base md:text-lg">
-            Our comprehensive learning platform provides all the tools and resources you need to excel in your Edexcel examinations.
+            Teachers, past papers and revision help for Edexcel IGCSE and International A Level, all in one place.
           </p>
         </motion.div>
 
         {/* Feature Cards */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
           {features.map((feature, index) => {
             const isExternal = feature.link.startsWith("#");
             const Wrapper = isExternal ? "a" : Link;
