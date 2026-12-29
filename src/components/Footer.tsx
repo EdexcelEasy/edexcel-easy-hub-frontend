@@ -1,6 +1,7 @@
-import { Mail, MessageCircle, MapPin, Facebook, Instagram, Youtube } from "lucide-react";
+import { Mail, MapPin, Facebook, Instagram, Youtube } from "lucide-react";
 import { Link } from "react-router-dom";
 import logo from "@/assets/logo.webp";
+import { socialIcons } from "@/components/socialIcons";
 import { teacherContacts } from "@/data/contacts";
 import { getTeacherWhatsAppLink } from "@/lib/whatsapp";
 
@@ -15,6 +16,17 @@ const GoogleIcon = () => (
 
 const focusRing = "focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent";
 
+const linkClass = `rounded text-sm text-primary-foreground/75 hover:text-accent transition-colors ${focusRing}`;
+const headingClass = "font-heading text-base font-bold";
+
+const pageLinks = [
+  { to: "/igcse-past-papers", label: "IGCSE past papers" },
+  { to: "/ial-past-papers", label: "IAL past papers" },
+  { to: "/worksheets", label: "Worksheets" },
+  { to: "/live-courses", label: "Live courses" },
+  { to: "/blog", label: "Blog" },
+];
+
 const Footer = () => {
   const currentYear = new Date().getFullYear();
 
@@ -27,84 +39,96 @@ const Footer = () => {
 
   return (
     <footer id="contact" className="navy-surface bg-[hsl(222_72%_16%)] dark:bg-card text-primary-foreground">
-      <div className="container mx-auto px-4 py-16">
-        <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16">
-          {/* Brand */}
-          <div>
-            <Link to="/" className={`inline-flex items-center gap-2 rounded ${focusRing}`}>
-              <img src={logo} alt="" width={48} height={48} className="w-12 h-12 object-contain" />
-              <span className="font-heading text-xl font-bold">
-                Edexcel <span className="text-accent">Easy</span>
-              </span>
-            </Link>
-            <p className="mt-4 max-w-md text-primary-foreground/75">
-              Past papers, worksheets and online classes for Edexcel IGCSE and International A Level students.
-            </p>
-            <p className="mt-4 flex items-center gap-2 text-sm text-primary-foreground/75">
-              <MapPin className="w-4 h-4 shrink-0" aria-hidden="true" />
-              Dhaka, Bangladesh
-            </p>
-            <ul className="mt-6 flex gap-3">
-              {socialLinks.map((social) => (
-                <li key={social.label}>
-                  <a
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Edexcel Easy on ${social.label}`}
-                    className={`w-11 h-11 rounded-full bg-primary-foreground/10 flex items-center justify-center hover:bg-accent hover:text-accent-foreground transition-colors ${focusRing}`}
-                  >
-                    <social.icon className="w-5 h-5" />
-                  </a>
-                </li>
-              ))}
-            </ul>
+      <div className="container mx-auto px-4 pt-14 pb-8">
+        <div className="mx-auto max-w-6xl">
+          <div className="grid gap-x-10 gap-y-10 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] xl:grid-cols-[minmax(0,4fr)_minmax(0,2fr)_minmax(0,6fr)]">
+            {/* Brand */}
+            <div>
+              <Link to="/" className={`inline-flex items-center gap-2 rounded ${focusRing}`}>
+                <img src={logo} alt="" width={48} height={48} className="w-12 h-12 object-contain" />
+                <span className="font-heading text-xl font-bold">
+                  Edexcel <span className="text-accent">Easy</span>
+                </span>
+              </Link>
+              <p className="mt-4 max-w-sm text-sm leading-6 text-primary-foreground/75">
+                Past papers, worksheets and online classes for Edexcel IGCSE and International A Level students.
+              </p>
+              <p className="mt-4 flex items-center gap-3 text-sm text-primary-foreground/75">
+                <MapPin className="w-4 h-4 shrink-0 text-accent" aria-hidden="true" />
+                Dhaka, Bangladesh
+              </p>
+              <ul className="mt-6 flex gap-3">
+                {socialLinks.map((social) => (
+                  <li key={social.label}>
+                    <a
+                      href={social.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Edexcel Easy on ${social.label}`}
+                      className={`w-11 h-11 rounded-full bg-primary-foreground/10 flex items-center justify-center hover:bg-accent hover:text-accent-foreground transition-colors ${focusRing}`}
+                    >
+                      <social.icon className="w-5 h-5" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Main pages */}
+            <nav aria-label="Footer">
+              <h2 className={headingClass}>Explore</h2>
+              <ul className="mt-3">
+                {pageLinks.map((page) => (
+                  <li key={page.to}>
+                    <Link to={page.to} className={`inline-block py-2 ${linkClass}`}>
+                      {page.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+
+            {/* Contact */}
+            <div className="md:col-span-2 xl:col-span-1">
+              <h2 className={headingClass}>Contact us</h2>
+              <ul className="mt-5 grid gap-x-8 gap-y-6 sm:grid-cols-2">
+                {teacherContacts.map((teacher) => (
+                  <li key={teacher.name}>
+                    <p className="font-semibold">{teacher.name}</p>
+                    <a href={`mailto:${teacher.email}`} className={`mt-1 flex min-h-11 items-center gap-3 ${linkClass}`}>
+                      <Mail className="w-4 h-4 shrink-0 text-accent" aria-hidden="true" />
+                      <span className="min-w-0 break-all">{teacher.email}</span>
+                    </a>
+                    <a
+                      href={getTeacherWhatsAppLink(teacher.number, teacher.name)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`WhatsApp ${teacher.name}, ${teacher.displayNumber}`}
+                      className={`flex min-h-11 items-center gap-3 ${linkClass}`}
+                    >
+                      <svg viewBox="0 0 24 24" className="w-4 h-4 shrink-0 text-accent" aria-hidden="true">
+                        {socialIcons.whatsapp}
+                      </svg>
+                      {teacher.displayNumber}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
 
-          {/* One contact for each group of subjects */}
-          <div>
-            <h2 className="font-heading text-lg font-bold">Ask the teacher for your subject</h2>
-            <ul className="mt-4 grid gap-4 sm:grid-cols-2">
-              {teacherContacts.map((teacher) => (
-                <li key={teacher.name} className="rounded-2xl border border-primary-foreground/20 p-5">
-                  <p className="font-heading font-bold text-accent">{teacher.subjects}</p>
-                  <p className="mt-1 text-sm text-primary-foreground/75">{teacher.name}</p>
-                  <a
-                    href={getTeacherWhatsAppLink(teacher.number, teacher.name)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`WhatsApp ${teacher.name}, ${teacher.displayNumber}`}
-                    className={`mt-3 flex min-h-11 items-center gap-3 rounded text-sm font-medium hover:text-accent transition-colors ${focusRing}`}
-                  >
-                    <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
-                    {teacher.displayNumber}
-                  </a>
-                  <a
-                    href={`mailto:${teacher.email}`}
-                    className={`flex min-h-11 items-center gap-3 rounded text-sm font-medium hover:text-accent transition-colors ${focusRing}`}
-                  >
-                    <Mail className="w-4 h-4 shrink-0" aria-hidden="true" />
-                    <span className="min-w-0 break-all">{teacher.email}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
+          {/* Bottom bar. Room on the right keeps the chat button off the links. */}
+          <div className="mt-12 flex flex-col gap-2 border-t border-primary-foreground/15 pt-6 pr-20 md:flex-row md:items-center md:justify-between xl:pr-0">
+            <p className="text-sm text-primary-foreground/75">© {currentYear} Edexcel Easy. All rights reserved.</p>
+            <div className="flex flex-wrap gap-x-6">
+              <Link to="/privacy-policy" className={`inline-block py-2 ${linkClass}`}>
+                Privacy Policy
+              </Link>
+              <Link to="/terms-and-conditions" className={`inline-block py-2 ${linkClass}`}>
+                Terms and Conditions
+              </Link>
+            </div>
           </div>
-        </div>
-
-        {/* Bottom Bar */}
-        <div className="border-t border-primary-foreground/10 mt-12 pt-8 text-center">
-          <div className="flex items-center justify-center flex-wrap gap-x-6 mb-2 text-sm">
-            <Link to="/privacy-policy" className="inline-block py-2 text-primary-foreground/70 hover:text-accent transition-colors">
-              Privacy Policy
-            </Link>
-            <Link to="/terms-and-conditions" className="inline-block py-2 text-primary-foreground/70 hover:text-accent transition-colors">
-              Terms and Conditions
-            </Link>
-          </div>
-          <p className="text-sm text-primary-foreground/60">
-            © {currentYear} Edexcel Easy. All rights reserved.
-          </p>
         </div>
       </div>
     </footer>
