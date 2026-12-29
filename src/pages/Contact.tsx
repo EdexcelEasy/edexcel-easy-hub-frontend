@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 import { ChevronDown, MapPin, MessageCircle, Send } from "lucide-react";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
+import { teacherContacts } from "@/data/contacts";
 import { getTeacherWhatsAppLink } from "@/lib/whatsapp";
 
 // Each subject's messages go to one of two Netlify forms, and each form emails a different teacher.
@@ -20,21 +21,6 @@ const formBySubject: Record<string, string> = {
   IT: "contact-it-chemistry",
   "Computer Science": "contact-it-chemistry",
 };
-
-const whatsAppContacts = [
-  {
-    name: "Mohima Ahmed",
-    subjects: "Physics, Biology, Human Biology and all Maths",
-    number: "8801842900265",
-    displayNumber: "+880 1842 900265",
-  },
-  {
-    name: "Mrimmoaee Ahmed",
-    subjects: "IT, ICT, Computer Science and Chemistry",
-    number: "8801953303300",
-    displayNumber: "+880 1953 303300",
-  },
-];
 
 const fieldClass =
   "w-full rounded-xl border-2 border-brand/40 bg-background px-4 py-3 text-base text-foreground placeholder:text-muted-foreground hover:border-brand focus-visible:outline-none focus-visible:border-brand focus-visible:ring-4 focus-visible:ring-[#FACC15]/60";
@@ -216,7 +202,7 @@ const Contact = () => (
           </h2>
           <p className="text-muted-foreground mb-4">Message the teacher for your subject directly.</p>
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
-            {whatsAppContacts.map((teacher) => (
+            {teacherContacts.map((teacher) => (
               <li key={teacher.name} className="flex flex-col rounded-2xl border-2 border-brand/30 bg-card p-5">
                 <h3 className="font-heading font-bold text-brand">{teacher.name}</h3>
                 <p className="mt-1 flex-1 text-sm text-muted-foreground">{teacher.subjects}</p>

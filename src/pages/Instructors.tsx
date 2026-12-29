@@ -3,6 +3,7 @@ import { Globe } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { socialIcons } from "@/components/socialIcons";
+import { instructorPhotos } from "@/data/instructorPhotos";
 import { instructors, type InstructorLinks } from "@/data/instructors";
 
 const logo = (icon: ReactNode) => (
@@ -60,7 +61,7 @@ const Instructors = () => (
             <li key={teacher.name}>
               <article className="grid gap-x-10 py-10 md:py-12 items-start sm:grid-cols-[10rem_1fr] sm:grid-rows-[auto_auto_1fr] lg:grid-cols-[10rem_1fr_auto] lg:grid-rows-[auto_1fr]">
                 <img
-                  src={teacher.image}
+                  src={instructorPhotos[teacher.photo]}
                   alt={teacher.name}
                   width={160}
                   height={160}

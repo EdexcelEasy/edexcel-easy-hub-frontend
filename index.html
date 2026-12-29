@@ -8,7 +8,15 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&family=Roboto:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&family=Roboto:wght@400;500;600;700&display=swap" media="print" id="site-fonts" />
+    <!-- Turns the fonts on once they load, so they never hold up the page. Kept out of an onload attribute: the security rules block those -->
+    <script>
+      (function () {
+        var fonts = document.getElementById("site-fonts");
+        var show = function () { fonts.media = "all"; };
+        if (fonts.sheet) show(); else fonts.addEventListener("load", show);
+      })();
+    </script>
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&family=Roboto:wght@400;500;600;700&display=swap" /></noscript>
     <link rel="canonical" href="https://edexceleasy.org/" />
     <meta property="og:url" content="https://edexceleasy.org/" />
@@ -59,6 +67,10 @@
             "logo": "https://edexceleasy.org/logo.png",
             "description": "Online tutoring and free study resources for Pearson Edexcel International GCSE and International A Level students.",
             "address": { "@type": "PostalAddress", "addressLocality": "Dhaka", "addressCountry": "BD" },
+            "contactPoint": [
+              { "@type": "ContactPoint", "contactType": "Physics, Biology, Human Biology and Maths", "telephone": "+8801842900265", "email": "mohimaahmed01@gmail.com" },
+              { "@type": "ContactPoint", "contactType": "IT, ICT, Computer Science and Chemistry", "telephone": "+8801953303300", "email": "mrimmoaeeahmed@gmail.com" }
+            ],
             "sameAs": [
               "https://www.instagram.com/edexceleasy_/",
               "https://www.facebook.com/edexceleasy",
