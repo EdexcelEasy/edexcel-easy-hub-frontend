@@ -1,90 +1,124 @@
-import { useState } from "react";
-import { MessageCircle } from "lucide-react";
-import {
-  Select,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-  SelectLabel,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import { getLiveClassWhatsAppLink } from "@/lib/whatsapp";
+import { useEffect, useRef, useState } from "react";
+import { CalendarDays, MessageCircle } from "lucide-react";
+import ClassRoutine from "@/components/ClassRoutine";
+import { liveClassLevels, type LiveLevel, type LiveSubject } from "@/data/liveClasses";
+import { getLiveClassWhatsAppLink, getTrialClassWhatsAppLink } from "@/lib/whatsapp";
 
-// Every subject with live classes
-const levels = [
-  {
-    name: "IGCSE",
-    subjects: ["Physics", "Chemistry", "Maths B", "Maths A", "Further Pure Maths", "ICT", "Computer Science"],
-  },
-  {
-    name: "IAL",
-    subjects: ["Physics", "Maths", "Chemistry", "IT", "Biology"],
-  },
-];
+// IGCSE is navy and IAL is yellow everywhere on this page, so students can tell them apart
+const levelColors: Record<LiveLevel["name"], { solid: string; border: string }> = {
+  IGCSE: { solid: "bg-brand-solid text-white", border: "border-brand-solid dark:border-brand" },
+  IAL: { solid: "bg-[#FACC15] text-[#1E3A8A]", border: "border-[#FACC15]" },
+};
 
-const options = levels.flatMap((level) =>
-  level.subjects.map((subject) => ({ value: `${level.name} ${subject}`, level: level.name, subject })),
-);
+const focusRing =
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+const actionClass = `inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl border-2 px-5 py-2 text-base font-semibold transition-colors ${focusRing}`;
 
-const focusRing = "focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#FACC15]";
-const buttonClass = `inline-flex h-14 items-center justify-center gap-2 rounded-xl border-2 px-8 text-base font-semibold transition-colors ${focusRing}`;
+interface Choice extends LiveSubject {
+  level: LiveLevel["name"];
+}
 
-/** Subject dropdown with a button that asks to join that subject's live classes */
+/** IGCSE and IAL subject buttons beside the chosen subject's class routine, Join and trial class buttons */
 const LiveClassChooser = () => {
-  const [value, setValue] = useState("");
-  const [open, setOpen] = useState(false);
-  const chosen = options.find((option) => option.value === value);
+  const [chosen, setChosen] = useState<Choice | null>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+
+  // On small screens the routine is below the subjects, so bring it into view, clear of the chat button
+  useEffect(() => {
+    if (!chosen) return;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    panelRef.current?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "nearest" });
+  }, [chosen]);
 
   return (
-    <div className="flex flex-col gap-4 sm:flex-row sm:items-end">
-      <div className="w-full sm:max-w-md">
-        <label htmlFor="live-subject" className="mb-2 block text-sm font-semibold text-foreground">
-          Subject
-        </label>
-        <Select value={value} onValueChange={setValue} open={open} onOpenChange={setOpen}>
-          <SelectTrigger
-            id="live-subject"
-            className="h-14 rounded-xl border-2 border-brand bg-card px-4 text-base font-medium text-foreground"
+    <div className="grid items-start gap-6 lg:grid-cols-2">
+      <div className="grid gap-6">
+        {liveClassLevels.map((level) => (
+          <section
+            key={level.name}
+            aria-labelledby={`live-${level.name}`}
+            className={`overflow-hidden rounded-2xl border-2 bg-card ${levelColors[level.name].border}`}
           >
-            <SelectValue placeholder="Choose your subject" />
-          </SelectTrigger>
-          <SelectContent className="max-h-[min(36rem,var(--radix-select-content-available-height))] rounded-xl border-2 border-brand/40">
-            {levels.map((level) => (
-              <SelectGroup key={level.name}>
-                <SelectLabel className="text-brand">{level.name}</SelectLabel>
-                {level.subjects.map((subject) => (
-                  <SelectItem key={subject} value={`${level.name} ${subject}`} className="py-2 text-base">
-                    {level.name} {subject}
-                  </SelectItem>
-                ))}
-              </SelectGroup>
-            ))}
-          </SelectContent>
-        </Select>
+            <h3
+              id={`live-${level.name}`}
+              className={`flex flex-wrap items-baseline gap-x-3 px-5 py-3 font-heading text-xl font-bold ${levelColors[level.name].solid}`}
+            >
+              {level.name} <span className="font-sans text-sm font-medium">{level.fullName}</span>
+            </h3>
+            <div className="flex flex-wrap gap-2 p-4 sm:p-5">
+              {level.subjects.map((subject) => {
+                const isChosen = chosen?.level === level.name && chosen.subject === subject.subject;
+                return (
+                  <button
+                    key={subject.subject}
+                    type="button"
+                    aria-pressed={isChosen}
+                    aria-label={`${level.name} ${subject.subject}`}
+                    onClick={() => setChosen({ ...subject, level: level.name })}
+                    className={`min-h-11 rounded-lg border-2 px-4 py-2 text-base font-medium transition-colors ${focusRing} ${levelColors[level.name].border} ${
+                      isChosen ? levelColors[level.name].solid : "bg-background text-foreground hover:bg-brand/10"
+                    }`}
+                  >
+                    {subject.subject}
+                  </button>
+                );
+              })}
+            </div>
+          </section>
+        ))}
       </div>
 
-      {chosen ? (
-        <a
-          href={getLiveClassWhatsAppLink(chosen.level, chosen.subject)}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`Join ${chosen.value} live classes on WhatsApp`}
-          className={`${buttonClass} border-transparent bg-brand-solid text-white hover:bg-brand-solid/90`}
-        >
-          <MessageCircle className="w-5 h-5" aria-hidden="true" />
-          Join
-        </a>
-      ) : (
-        // Without a subject there is nothing to join yet, so the button opens the dropdown
-        <button
-          type="button"
-          onClick={() => setOpen(true)}
-          className={`${buttonClass} border-transparent bg-brand-solid text-white hover:bg-brand-solid/90`}
-        >
-          Join
-        </button>
-      )}
+      <div
+        ref={panelRef}
+        aria-live="polite"
+        className={`scroll-mb-24 scroll-mt-24 lg:scroll-mb-6 overflow-hidden rounded-2xl border-2 bg-card lg:sticky lg:top-24 ${
+          chosen ? levelColors[chosen.level].border : "border-dashed border-brand/40"
+        }`}
+      >
+        {chosen ? (
+          <>
+            <h3
+              className={`flex items-center gap-2 px-5 py-3 font-heading text-xl font-bold ${levelColors[chosen.level].solid}`}
+            >
+              <CalendarDays className="h-5 w-5 shrink-0" aria-hidden="true" />
+              {chosen.level} {chosen.subject} class routine
+            </h3>
+            <div className="p-5">
+              {chosen.routine ? (
+                <ClassRoutine sessions={chosen.routine} />
+              ) : (
+                <p className="text-base text-muted-foreground">Ask for this subject's class times on WhatsApp.</p>
+              )}
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+                <a
+                  href={getLiveClassWhatsAppLink(chosen.level, chosen.subject, chosen.whatsapp)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Join ${chosen.level} ${chosen.subject} live classes on WhatsApp`}
+                  className={`${actionClass} border-transparent bg-brand-solid text-white hover:bg-brand-solid/90`}
+                >
+                  <MessageCircle className="h-5 w-5" aria-hidden="true" />
+                  Join
+                </a>
+                <a
+                  href={getTrialClassWhatsAppLink(chosen.level, chosen.subject, chosen.whatsapp)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Book a trial class for ${chosen.level} ${chosen.subject} on WhatsApp`}
+                  className={`${actionClass} border-brand text-brand hover:bg-brand/10`}
+                >
+                  Book a trial class
+                </a>
+              </div>
+            </div>
+          </>
+        ) : (
+          <p className="flex items-center gap-3 px-5 py-8 text-base text-muted-foreground">
+            <CalendarDays className="h-6 w-6 shrink-0 text-brand" aria-hidden="true" />
+            Choose a subject to see its class routine.
+          </p>
+        )}
+      </div>
     </div>
   );
 };
