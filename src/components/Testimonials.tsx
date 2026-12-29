@@ -1,93 +1,87 @@
-import { motion } from "framer-motion";
-import { Star, Quote } from "lucide-react";
+import { Quote, Star } from "lucide-react";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
+import { reviews, reviewSubjects } from "@/data/reviews";
 
-const testimonials = [
-  {
-    name: "Sarah Ahmed",
-    role: "A-Level Student",
-    content: "Edexcel Easy helped me achieve an A* in Mathematics. The study materials are incredibly well-organized and the past paper explanations are so clear!",
-    rating: 5,
-    avatar: "SA",
-  },
-  {
-    name: "Mohammed Khan",
-    role: "IGCSE Student",
-    content: "I was struggling with Physics until I found this platform. The video lessons made everything click. Scored an A in my finals!",
-    rating: 5,
-    avatar: "MK",
-  },
-  {
-    name: "Emily Chen",
-    role: "A-Level Student",
-    content: "The progress tracking feature is amazing. I could see exactly where I needed to improve and focused my revision accordingly. Highly recommend!",
-    rating: 5,
-    avatar: "EC",
-  },
-];
+// Local and Netlify preview copies show a marked placeholder for each subject that has no review yet.
+// Visitors to the live site never see one.
+const isPreview = () => /^(localhost$|deploy-preview-)/.test(window.location.hostname);
+
+const arrowClass =
+  "static h-11 w-11 translate-x-0 translate-y-0 border-primary-foreground/40 bg-transparent text-primary-foreground hover:bg-accent hover:text-accent-foreground";
 
 const Testimonials = () => {
+  const showPlaceholders = isPreview();
+  const cards = reviewSubjects.flatMap((subject) => {
+    const found = reviews.filter((review) => review.subject === subject);
+    if (found.length > 0) return found.map((review) => ({ subject, review }));
+    return showPlaceholders ? [{ subject, review: null }] : [];
+  });
+
+  if (cards.length === 0) return null;
+
   return (
     <section className="navy-surface py-20 bg-primary text-primary-foreground">
       <div className="container mx-auto px-4">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-10 md:mb-16"
-        >
-          <span className="inline-block px-4 py-1 rounded-full bg-accent text-accent-foreground font-medium text-sm mb-4">
-            Testimonials
-          </span>
-          <h2 className="text-3xl md:text-4xl font-heading font-bold mb-4">
-            What Our Students Say
-          </h2>
+        <div className="text-center mb-10 md:mb-12">
+          <h2 className="text-3xl md:text-4xl font-heading font-bold mb-4">What Our Students Say</h2>
           <p className="text-primary-foreground/80 max-w-2xl mx-auto">
-            Join thousands of students who have achieved their academic goals with Edexcel Easy.
+            Reviews from Edexcel Easy students, subject by subject.
           </p>
-        </motion.div>
-
-        <div className="grid md:grid-cols-3 gap-8">
-          {testimonials.map((testimonial, index) => (
-            <motion.div
-              key={testimonial.name}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.15 }}
-              whileHover={{ y: -8, scale: 1.02 }}
-              className="relative bg-primary-foreground/10 backdrop-blur-sm rounded-2xl p-6 border border-primary-foreground/20 hover:border-accent/60 hover:shadow-[0_8px_30px_rgba(250,204,21,0.25)] transition-colors"
-            >
-              {/* Quote Icon */}
-              <div className="absolute -top-3 -left-3 w-10 h-10 rounded-full bg-accent flex items-center justify-center">
-                <Quote className="w-5 h-5 text-accent-foreground" />
-              </div>
-
-              {/* Rating */}
-              <div className="flex gap-1 mb-4 mt-2">
-                {[...Array(testimonial.rating)].map((_, i) => (
-                  <Star key={i} className="w-4 h-4 text-accent fill-accent" />
-                ))}
-              </div>
-
-              {/* Content */}
-              <p className="text-primary-foreground/90 mb-6 leading-relaxed">
-                "{testimonial.content}"
-              </p>
-
-              {/* Author */}
-              <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-full bg-accent text-accent-foreground flex items-center justify-center font-bold">
-                  {testimonial.avatar}
-                </div>
-                <div>
-                  <p className="font-semibold">{testimonial.name}</p>
-                  <p className="text-sm text-primary-foreground/70">{testimonial.role}</p>
-                </div>
-              </div>
-            </motion.div>
-          ))}
         </div>
+
+        <Carousel opts={{ align: "start" }} aria-label="Student reviews" className="max-w-6xl mx-auto">
+          <CarouselContent>
+            {cards.map(({ subject, review }, index) => (
+              <CarouselItem key={`${subject}-${index}`} className="sm:basis-1/2 lg:basis-1/3">
+                <figure
+                  className={`flex h-full min-h-56 flex-col rounded-2xl border p-6 ${
+                    review
+                      ? "border-primary-foreground/20 bg-primary-foreground/10"
+                      : "border-dashed border-primary-foreground/50"
+                  }`}
+                >
+                  <div className="mb-4 flex items-center justify-between gap-3">
+                    <span className="rounded-md bg-accent px-2.5 py-1 text-sm font-semibold text-accent-foreground">
+                      {subject}
+                    </span>
+                    <Quote className="h-5 w-5 text-accent" aria-hidden="true" />
+                  </div>
+
+                  {review ? (
+                    <>
+                      {review.rating && (
+                        <div className="mb-3 flex gap-1" role="img" aria-label={`${review.rating} out of 5 stars`}>
+                          {Array.from({ length: review.rating }, (_, i) => (
+                            <Star key={i} className="h-4 w-4 fill-accent text-accent" />
+                          ))}
+                        </div>
+                      )}
+                      <blockquote className="mb-6 leading-relaxed text-primary-foreground/90">{review.text}</blockquote>
+                      <figcaption className="mt-auto">
+                        <p className="font-semibold">{review.name}</p>
+                        <p className="text-sm text-primary-foreground/70">{review.level}</p>
+                      </figcaption>
+                    </>
+                  ) : (
+                    <p className="my-auto text-primary-foreground/80">
+                      Placeholder: a real {subject} student review goes here. Only shown in the preview.
+                    </p>
+                  )}
+                </figure>
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+          <div className="mt-8 flex justify-center gap-3">
+            <CarouselPrevious className={arrowClass} />
+            <CarouselNext className={arrowClass} />
+          </div>
+        </Carousel>
       </div>
     </section>
   );
