@@ -21,7 +21,7 @@ const Footer = () => {
   ];
 
   return (
-    <footer id="contact" className="navy-surface bg-primary text-primary-foreground">
+    <footer id="contact" className="navy-surface bg-[hsl(222_72%_16%)] dark:bg-card text-primary-foreground">
       <div className="container mx-auto px-4 py-16">
         <div className="max-w-2xl mx-auto text-center">
           {/* Brand */}

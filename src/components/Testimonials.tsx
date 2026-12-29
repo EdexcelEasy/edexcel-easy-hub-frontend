@@ -7,31 +7,27 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 import { reviews, reviewSubjects } from "@/data/reviews";
+import { getReviewWhatsAppLink } from "@/lib/whatsapp";
 
-// Local and Netlify preview copies show a marked placeholder for each subject that has no review yet.
-// Visitors to the live site never see one.
-const isPreview = () => /^(localhost$|deploy-preview-)/.test(window.location.hostname);
+// One card per review. A subject without any gets a single "coming soon" card instead.
+const cards = reviewSubjects.flatMap((subject) => {
+  const found = reviews.filter((review) => review.subject === subject);
+  return found.length > 0 ? found.map((review) => ({ subject, review })) : [{ subject, review: null }];
+});
 
 const arrowClass =
   "static h-11 w-11 translate-x-0 translate-y-0 border-primary-foreground/40 bg-transparent text-primary-foreground hover:bg-accent hover:text-accent-foreground";
 
 const Testimonials = () => {
-  const showPlaceholders = isPreview();
-  const cards = reviewSubjects.flatMap((subject) => {
-    const found = reviews.filter((review) => review.subject === subject);
-    if (found.length > 0) return found.map((review) => ({ subject, review }));
-    return showPlaceholders ? [{ subject, review: null }] : [];
-  });
-
-  if (cards.length === 0) return null;
-
   return (
     <section className="navy-surface py-20 bg-primary text-primary-foreground">
       <div className="container mx-auto px-4">
         <div className="text-center mb-10 md:mb-12">
           <h2 className="text-3xl md:text-4xl font-heading font-bold mb-4">What Our Students Say</h2>
           <p className="text-primary-foreground/80 max-w-2xl mx-auto">
-            Reviews from Edexcel Easy students, subject by subject.
+            {reviews.length > 0
+              ? "Reviews from Edexcel Easy students, subject by subject."
+              : "Student reviews are coming soon. If you have learned with us, we would love to hear from you."}
           </p>
         </div>
 
@@ -39,13 +35,7 @@ const Testimonials = () => {
           <CarouselContent>
             {cards.map(({ subject, review }, index) => (
               <CarouselItem key={`${subject}-${index}`} className="sm:basis-1/2 lg:basis-1/3">
-                <figure
-                  className={`flex h-full min-h-56 flex-col rounded-2xl border p-6 ${
-                    review
-                      ? "border-primary-foreground/20 bg-primary-foreground/10"
-                      : "border-dashed border-primary-foreground/50"
-                  }`}
-                >
+                <figure className="flex h-full min-h-56 flex-col rounded-2xl border border-primary-foreground/20 bg-primary-foreground/10 p-6">
                   <div className="mb-4 flex items-center justify-between gap-3">
                     <span className="rounded-md bg-accent px-2.5 py-1 text-sm font-semibold text-accent-foreground">
                       {subject}
@@ -69,9 +59,22 @@ const Testimonials = () => {
                       </figcaption>
                     </>
                   ) : (
-                    <p className="my-auto text-primary-foreground/80">
-                      Placeholder: a real {subject} student review goes here. Only shown in the preview.
-                    </p>
+                    <>
+                      <h3 className="mb-2 text-xl">{subject} reviews coming soon</h3>
+                      <p className="mb-6 leading-relaxed text-primary-foreground/80">
+                        Learned {subject} with Edexcel Easy? Tell us what helped you most, and your review could appear
+                        here.
+                      </p>
+                      <a
+                        href={getReviewWhatsAppLink(subject)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Share your ${subject} review on WhatsApp`}
+                        className="mt-auto inline-flex min-h-11 items-center self-start font-semibold text-accent underline-offset-4 hover:underline"
+                      >
+                        Share your review
+                      </a>
+                    </>
                   )}
                 </figure>
               </CarouselItem>

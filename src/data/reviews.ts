@@ -15,5 +15,5 @@ export interface Review {
 export const reviewSubjects = ["Physics", "Maths", "Chemistry", "Biology", "ICT and IT", "Computer Science"];
 
 // Real student reviews only. Each one added here gets its own card in the home page carousel.
-// The live site hides subjects without a review, and the whole section while this list is empty.
+// A subject without one shows a "coming soon" card that invites students to send theirs.
 export const reviews: Review[] = [];
