@@ -21,9 +21,9 @@ export const getLiveClassWhatsAppLink = (level: string, subject: string) =>
 export const getTeacherWhatsAppLink = (number: string, name: string) =>
   whatsAppLink(`Hi ${name.split(" ")[0]}! I have a question about Edexcel Easy.`, number);
 
-/** Opens a WhatsApp chat for a student to send in their review of a subject */
-export const getReviewWhatsAppLink = (subject: string) =>
-  whatsAppLink(`Hi! I learned ${subject} with Edexcel Easy and would like to share a review: `);
+/** Opens a WhatsApp chat with the subject's teacher, for a student to send in their review */
+export const getReviewWhatsAppLink = (subject: string, number: string) =>
+  whatsAppLink(`Hi! I learned ${subject} with Edexcel Easy and would like to share a review: `, number);
 
 /** Opens a WhatsApp chat asking to hear when a recorded course that is not ready yet comes out */
 export const getComingSoonWhatsAppLink = (course: string) =>
