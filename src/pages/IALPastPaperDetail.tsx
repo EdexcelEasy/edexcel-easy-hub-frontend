@@ -5,7 +5,7 @@ import { Link, useParams } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { getIalUnits, getIalYears, ialSubjectNames as subjectNames } from "@/data/pastPaperSeries";
+import { getIalUnits, getIalYears, ialSubjectNames as subjectNames, paperPath } from "@/data/pastPaperSeries";
 
 const IALPastPaperDetail = () => {
   const { subject } = useParams<{ subject: string }>();
@@ -112,7 +112,7 @@ const IALPastPaperDetail = () => {
                           {years.map((year, yearIndex) => (
                             <Link
                               key={`${unit.id}-${yearIndex}`}
-                              to={`/ial/${subject}/${unit.name}/${encodeURIComponent(year)}`}
+                              to={paperPath("ial", subject || "", unit.name, year)}
                             >
                               <div className="flex items-center gap-3 p-3 rounded-lg border border-border hover:border-brand hover:bg-muted/30 transition-all cursor-pointer group">
                                 <span className="text-muted-foreground text-sm w-6">

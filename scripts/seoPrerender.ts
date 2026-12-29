@@ -104,7 +104,7 @@ export const llmsTxt = () => {
     "",
     "- Subjects: IGCSE Physics, Chemistry, Biology, Human Biology, ICT, Computer Science, Mathematics A, Mathematics B and Further Pure Mathematics; IAL Physics, Chemistry, Biology, Mathematics, Further Mathematics, Information Technology and Computer Science.",
     "- Every past paper, mark scheme and data file link opens Pearson's own free file on qualifications.pearson.com. Edexcel Easy does not host Pearson files.",
-    "- Past paper pages follow the pattern /igcse/{subject}/Paper 1/{series} and /ial/{subject}/{unit}/{series}; the full list is in the sitemap.",
+    "- Past paper pages follow the pattern /igcse/{subject}/paper 1/{series} and /ial/{subject}/{unit}/{series}; the full list is in the sitemap.",
     "",
     ...sections.filter(([, lines]) => lines.length).flatMap(([name, lines]) => [`## ${name}`, "", ...lines, ""]),
     "## Optional",

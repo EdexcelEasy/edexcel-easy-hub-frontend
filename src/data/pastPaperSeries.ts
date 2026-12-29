@@ -430,3 +430,17 @@ export const formatSeries = (series: string): string => {
   return `${months[monthKey]} ${year}${isR ? " (R paper)" : ""}`;
 };
 
+/** A past paper page's address. All lowercase, because Netlify redirects any other spelling to it. */
+export const paperPath = (curriculum: string, subject: string, paper: string, series: string) =>
+  `/${curriculum}/${subject}/${encodeURIComponent(paper.toLowerCase())}/${encodeURIComponent(series.toLowerCase())}`;
+
+/** The proper names for the paper and series in an address: "paper 1", "2025 - nov" -> "Paper 1", "2025 - Nov" */
+export const resolvePaper = (curriculum: string, subject: string, paper: string, series: string) => {
+  const find = (names: string[], value: string) =>
+    names.find((name) => name.toLowerCase() === value.trim().toLowerCase()) || value;
+  const isIgcse = curriculum === "igcse";
+  return {
+    paper: find(isIgcse ? igcsePapers : getIalUnits(subject).map((unit) => unit.name), paper),
+    series: find(isIgcse ? getIgcsePaperYears(subject) : getIalYears(subject), series),
+  };
+};

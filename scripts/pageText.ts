@@ -14,6 +14,7 @@ import {
   getYearFolder,
   ialSubjectNames,
   igcseSubjectNames,
+  resolvePaper,
 } from "../src/data/pastPaperSeries";
 import { getPearsonPaperLinks } from "../src/data/pearsonPapers";
 import { getCoursePath, recordedCourses } from "../src/data/recordedCourses";
@@ -115,7 +116,8 @@ const bodyFor = (path: string): string => {
     if (!b) return links(pastPaperLinks(curriculum));
     return links(
       (papersBySubject.get(`${curriculum}/${b}`) || []).map((path) => {
-        const [, , paper, series] = path.split("/").filter(Boolean).map(decodeURIComponent);
+        const [, , ...inUrl] = path.split("/").filter(Boolean).map(decodeURIComponent);
+        const { paper, series } = resolvePaper(curriculum, b, inUrl[0], inUrl[1]);
         return [path, `${subjectNames(curriculum)[b]} ${paper} ${formatSeries(series)}`];
       }),
     );

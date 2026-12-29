@@ -4,7 +4,7 @@ import { Link, useParams } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { getIgcsePaperYears, IGCSE_CODES, igcseSubjectNames as subjectNames } from "@/data/pastPaperSeries";
+import { getIgcsePaperYears, IGCSE_CODES, igcseSubjectNames as subjectNames, paperPath } from "@/data/pastPaperSeries";
 
 const IGCSEPastPaperDetail = () => {
   const { subject } = useParams<{ subject: string }>();
@@ -71,7 +71,7 @@ const IGCSEPastPaperDetail = () => {
               </h2>
               <div className="space-y-2">
                 {paperYears.map((year, index) => (
-                  <Link key={`paper1-${index}`} to={`/igcse/${subject}/Paper 1/${encodeURIComponent(year)}`}>
+                  <Link key={`paper1-${index}`} to={paperPath("igcse", subject || "", "Paper 1", year)}>
                     <motion.div
                       initial={{ opacity: 0, x: -10 }}
                       animate={{ opacity: 1, x: 0 }}
@@ -103,7 +103,7 @@ const IGCSEPastPaperDetail = () => {
               </h2>
               <div className="space-y-2">
                 {paperYears.map((year, index) => (
-                  <Link key={`paper2-${index}`} to={`/igcse/${subject}/Paper 2/${encodeURIComponent(year)}`}>
+                  <Link key={`paper2-${index}`} to={paperPath("igcse", subject || "", "Paper 2", year)}>
                     <motion.div
                       initial={{ opacity: 0, x: -10 }}
                       animate={{ opacity: 1, x: 0 }}
