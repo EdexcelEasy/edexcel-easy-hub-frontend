@@ -6,7 +6,7 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
-import { reviews, reviewSubjects } from "@/data/reviews";
+import { GOOGLE_REVIEWS_URL, reviews, reviewSubjects } from "@/data/reviews";
 import { getReviewWhatsAppLink } from "@/lib/whatsapp";
 
 // One card per review. A subject without any gets a single "What to expect" card instead.
@@ -93,6 +93,18 @@ const Testimonials = () => {
             <CarouselNext className={arrowClass} />
           </div>
         </Carousel>
+
+        <div className="mt-8 text-center">
+          <a
+            href={GOOGLE_REVIEWS_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-accent px-6 py-3 font-semibold text-accent-foreground transition-colors hover:bg-accent/90 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary-foreground"
+          >
+            <Star className="h-5 w-5 fill-current" aria-hidden="true" />
+            Read or leave a Google review
+          </a>
+        </div>
       </div>
     </section>
   );

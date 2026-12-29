@@ -11,6 +11,9 @@ export interface Review {
   rating?: number;
 }
 
+/** Edexcel Easy on Google, where students can read every review and leave their own */
+export const GOOGLE_REVIEWS_URL = "https://share.google/DQSmckNbW7JrUPPAc";
+
 // The same split as the Contact page: who answers for which subject
 const MOHIMA = "8801842900265";
 const MRIMMOAEE = "8801953303300";
